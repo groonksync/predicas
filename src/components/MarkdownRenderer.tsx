@@ -5,6 +5,22 @@ interface MarkdownRendererProps {
   className?: string;
 }
 
+const isTableRow = (line: string) => {
+  const t = line.trim();
+  return t.startsWith('|') && t.endsWith('|') && t.length > 2;
+};
+
+const isTableSeparator = (line: string) => {
+  const t = line.trim();
+  return isTableRow(t) && /^\|[\s:|-]+\|$/.test(t) && t.includes('-');
+};
+
+const parseTableCells = (line: string): string[] => {
+  const t = line.trim();
+  const inner = t.slice(1, -1);
+  return inner.split('|').map(cell => cell.trim());
+};
+
 export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className = '' }) => {
   if (!content) return null;
 
@@ -48,73 +64,164 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
     });
   };
 
+  // Agrupar líneas en bloques (permite renderizar tablas Markdown completas)
+  const nodes: React.ReactNode[] = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      nodes.push(<div key={`sp-${i}`} className="h-1.5" />);
+      i++;
+      continue;
+    }
+
+    // Tablas Markdown: cabecera + separador + filas
+    if (isTableRow(trimmed) && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+      const headers = parseTableCells(trimmed);
+      const rows: string[][] = [];
+      i += 2;
+      while (i < lines.length && isTableRow(lines[i])) {
+        rows.push(parseTableCells(lines[i]));
+        i++;
+      }
+
+      nodes.push(
+        <div key={`tbl-${i}`} className="my-2 overflow-x-auto rounded-xl border border-current/15">
+          <table className="w-full text-left border-collapse text-[0.92em]">
+            <thead>
+              <tr className="bg-current/[0.06] border-b border-current/15">
+                {headers.map((h, hIdx) => (
+                  <th key={hIdx} className="px-3 py-2 font-extrabold text-current whitespace-nowrap">
+                    {renderFormattedText(h)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, rIdx) => (
+                <tr key={rIdx} className="border-b last:border-b-0 border-current/10">
+                  {headers.map((_, cIdx) => (
+                    <td key={cIdx} className="px-3 py-2 text-current opacity-90 align-top">
+                      {renderFormattedText(row[cIdx] || '')}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      continue;
+    }
+
+    // Separador horizontal
+    if (/^---+$/.test(trimmed)) {
+      nodes.push(<hr key={`hr-${i}`} className="my-3 border-current/15" />);
+      i++;
+      continue;
+    }
+
+    // Encabezados
+    if (trimmed.startsWith('### ')) {
+      nodes.push(
+        <h4 key={i} className="text-current font-extrabold pt-2.5 pb-1 border-b border-current/10">
+          {renderFormattedText(trimmed.slice(4))}
+        </h4>
+      );
+      i++;
+      continue;
+    }
+    if (trimmed.startsWith('## ')) {
+      nodes.push(
+        <h3 key={i} className="text-current font-black pt-3 pb-1.5 border-b border-current/15">
+          {renderFormattedText(trimmed.slice(3))}
+        </h3>
+      );
+      i++;
+      continue;
+    }
+
+    // Citas tipo Blockquote
+    if (trimmed.startsWith('> ')) {
+      nodes.push(
+        <blockquote key={i} className="border-l-2 border-current/40 pl-3.5 py-1.5 my-1.5 text-current italic bg-current/[0.04] rounded-r-lg">
+          {renderFormattedText(trimmed.slice(2))}
+        </blockquote>
+      );
+      i++;
+      continue;
+    }
+
+    // Checklist: - [ ] / - [x]
+    const matchCheck = trimmed.match(/^[-*]\s+\[([ xX])\]\s+(.*)/);
+    if (matchCheck) {
+      const checked = matchCheck[1].toLowerCase() === 'x';
+      nodes.push(
+        <div key={i} className="flex items-start gap-2.5 pl-1.5">
+          <span
+            className={`mt-1 w-4 h-4 rounded flex items-center justify-center flex-shrink-0 text-[10px] font-black border ${
+              checked
+                ? 'bg-[#34D399] border-[#34D399] text-black'
+                : 'border-current/35 text-transparent'
+            }`}
+          >
+            ✓
+          </span>
+          <span className={`flex-1 text-current ${checked ? 'line-through opacity-55' : 'opacity-95'}`}>
+            {renderFormattedText(matchCheck[2])}
+          </span>
+        </div>
+      );
+      i++;
+      continue;
+    }
+
+    // Listas con viñeta
+    if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+      nodes.push(
+        <div key={i} className="flex items-start gap-2.5 pl-2">
+          <span className="text-current opacity-70 font-bold leading-none mt-1.5 text-base">•</span>
+          <span className="flex-1 text-current opacity-95">
+            {renderFormattedText(trimmed.slice(2))}
+          </span>
+        </div>
+      );
+      i++;
+      continue;
+    }
+
+    // Listas numeradas (1. 2. ...)
+    const matchNumbered = trimmed.match(/^(\d+)\.\s+(.*)/);
+    if (matchNumbered) {
+      nodes.push(
+        <div key={i} className="flex items-start gap-2.5 pl-2">
+          <span className="font-bold text-current opacity-70 text-xs mt-1 flex-shrink-0 min-w-[1.2em]">
+            {matchNumbered[1]}.
+          </span>
+          <span className="flex-1 text-current opacity-95">
+            {renderFormattedText(matchNumbered[2])}
+          </span>
+        </div>
+      );
+      i++;
+      continue;
+    }
+
+    // Párrafo estándar
+    nodes.push(
+      <p key={i} className="text-current opacity-95">
+        {renderFormattedText(line)}
+      </p>
+    );
+    i++;
+  }
+
   return (
-    <div className={`space-y-3 leading-relaxed text-current ${className}`}>
-      {lines.map((line, lineIdx) => {
-        const trimmed = line.trim();
-        if (!trimmed) {
-          return <div key={lineIdx} className="h-2" />;
-        }
-
-        // Encabezados
-        if (trimmed.startsWith('### ')) {
-          return (
-            <h4 key={lineIdx} className="text-current font-extrabold pt-3 pb-1 border-b border-current/10">
-              {renderFormattedText(trimmed.slice(4))}
-            </h4>
-          );
-        }
-        if (trimmed.startsWith('## ')) {
-          return (
-            <h3 key={lineIdx} className="text-current font-black pt-4 pb-1.5 border-b border-current/15">
-              {renderFormattedText(trimmed.slice(3))}
-            </h3>
-          );
-        }
-
-        // Citas tipo Blockquote (con borde y fondo sutil derivados de text-current, sin rojo)
-        if (trimmed.startsWith('> ')) {
-          return (
-            <blockquote key={lineIdx} className="border-l-2 border-current/40 pl-4 py-2 my-2 text-current italic bg-current/[0.04] rounded-r">
-              {renderFormattedText(trimmed.slice(2))}
-            </blockquote>
-          );
-        }
-
-        // Listas con viñeta (viñeta limpia derivada de text-current)
-        if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-          return (
-            <div key={lineIdx} className="flex items-start gap-2.5 pl-2">
-              <span className="text-current opacity-70 font-bold leading-none mt-1.5 text-base">•</span>
-              <span className="flex-1 text-current opacity-95">
-                {renderFormattedText(trimmed.slice(2))}
-              </span>
-            </div>
-          );
-        }
-
-        // Listas numeradas (ej. 1. 2. etc.)
-        const matchNumbered = trimmed.match(/^(\d+)\.\s+(.*)/);
-        if (matchNumbered) {
-          return (
-            <div key={lineIdx} className="flex items-start gap-2.5 pl-2">
-              <span className="font-bold text-current opacity-70 text-xs mt-1 flex-shrink-0">
-                {matchNumbered[1]}.
-              </span>
-              <span className="flex-1 text-current opacity-95">
-                {renderFormattedText(matchNumbered[2])}
-              </span>
-            </div>
-          );
-        }
-
-        // Párrafo estándar
-        return (
-          <p key={lineIdx} className="text-current opacity-95">
-            {renderFormattedText(line)}
-          </p>
-        );
-      })}
+    <div className={`space-y-2.5 leading-relaxed text-current ${className}`}>
+      {nodes}
     </div>
   );
 };

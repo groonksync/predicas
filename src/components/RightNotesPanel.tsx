@@ -1,16 +1,10 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { 
   FileText, 
   StickyNote, 
   ListOrdered, 
   Plus, 
   Trash2, 
-  Bold, 
-  Italic, 
-  Heading, 
-  List, 
-  Quote, 
-  Highlighter, 
   BookA, 
   Edit3, 
   X,
@@ -27,6 +21,7 @@ import {
 } from 'lucide-react';
 import { Study, OutlinePoint, QuickNote, BibleVerse } from '../types';
 import { MarkdownRenderer } from './MarkdownRenderer';
+import { SmartNotesEditor } from './SmartNotesEditor';
 
 interface RightNotesPanelProps {
   study: Study;
@@ -50,7 +45,6 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
   const [selectedRefVerse, setSelectedRefVerse] = useState<BibleVerse | null>(null);
   const [copiedVerseId, setCopiedVerseId] = useState<string | null>(null);
 
-  const exegesisTextareaRef = useRef<HTMLTextAreaElement>(null);
 
   const [newNoteText, setNewNoteText] = useState('');
   const [newNoteTag, setNewNoteTag] = useState<QuickNote['tag']>('Recordatorio');
@@ -114,46 +108,12 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
     });
   };
 
-  const handleInsertFormat = (before: string, after: string = '', defaultPlaceholder: string = '') => {
-    const textarea = exegesisTextareaRef.current;
-    const currentNotes = study.detailedNotes || '';
-
-    if (!textarea) {
-      onUpdateStudy({
-        ...study,
-        detailedNotes: currentNotes + before + defaultPlaceholder + after
-      });
-      return;
-    }
-
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
-    const selectedText = currentNotes.substring(start, end);
-    const textToInsert = selectedText || defaultPlaceholder;
-
-    const newContent = 
-      currentNotes.substring(0, start) +
-      before +
-      textToInsert +
-      after +
-      currentNotes.substring(end);
-
-    onUpdateStudy({
-      ...study,
-      detailedNotes: newContent
-    });
-
-    setTimeout(() => {
-      textarea.focus();
-      const newCursorStart = start + before.length;
-      const newCursorEnd = newCursorStart + textToInsert.length;
-      textarea.setSelectionRange(newCursorStart, newCursorEnd);
-    }, 10);
-  };
-
   const handleInsertLexicon = (lang: 'Griego' | 'Hebreo') => {
     const template = `\n\n**${lang} — [Término/Palabra]:** *transliteración* (Strong)\n- **Significado literal:** \n- **Contexto teológico:** \n`;
-    handleInsertFormat(template, '', '');
+    onUpdateStudy({
+      ...study,
+      detailedNotes: (study.detailedNotes || '') + template
+    });
     setIsEditingNotes(true);
   };
 
@@ -161,7 +121,10 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
     const snippet = type === 'ilustracion'
       ? `\n\n### Ilustración Homilética\n> Describe aquí la historia, metáfora o ejemplo cotidiano que conecta con la audiencia...\n`
       : `\n\n### Aplicación Práctica\n- **Para la mente:** ¿Qué verdad debemos creer hoy?\n- **Para el corazón:** ¿Qué actitud debemos entregar a Dios?\n- **Para las manos:** ¿Qué paso concreto daremos esta semana?\n`;
-    handleInsertFormat(snippet, '', '');
+    onUpdateStudy({
+      ...study,
+      detailedNotes: (study.detailedNotes || '') + snippet
+    });
     setIsEditingNotes(true);
   };
 
@@ -530,67 +493,12 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                 </div>
               </div>
 
-              {isEditingNotes && (
-                <div className="flex flex-wrap items-center gap-1 p-1.5 bg-[#F2F3F6] dark:bg-[#151515] rounded-xl">
-                  <button
-                    type="button"
-                    onClick={() => handleInsertFormat('**', '**', 'negrita')}
-                    className="p-1.5 rounded-lg text-[#5A5A64] dark:text-[#B4B4BE] hover:bg-black/[0.06] dark:hover:bg-white/[0.08]"
-                    title="Negrita"
-                  >
-                    <Bold size={13} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleInsertFormat('*', '*', 'cursiva')}
-                    className="p-1.5 rounded-lg text-[#5A5A64] dark:text-[#B4B4BE] hover:bg-black/[0.06] dark:hover:bg-white/[0.08]"
-                    title="Cursiva"
-                  >
-                    <Italic size={13} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleInsertFormat('\n### ', '\n', 'Subtítulo')}
-                    className="p-1.5 rounded-lg text-[#5A5A64] dark:text-[#B4B4BE] hover:bg-black/[0.06] dark:hover:bg-white/[0.08]"
-                    title="Encabezado"
-                  >
-                    <Heading size={13} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleInsertFormat('==', '==', 'texto clave')}
-                    className="p-1.5 rounded-lg text-[#5A5A64] dark:text-[#B4B4BE] hover:bg-black/[0.06] dark:hover:bg-white/[0.08]"
-                    title="Resaltado"
-                  >
-                    <Highlighter size={13} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleInsertFormat('\n- ', '', 'Elemento')}
-                    className="p-1.5 rounded-lg text-[#5A5A64] dark:text-[#B4B4BE] hover:bg-black/[0.06] dark:hover:bg-white/[0.08]"
-                    title="Viñeta"
-                  >
-                    <List size={13} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleInsertFormat('\n> "', '"', 'Cita teológica')}
-                    className="p-1.5 rounded-lg text-[#5A5A64] dark:text-[#B4B4BE] hover:bg-black/[0.06] dark:hover:bg-white/[0.08]"
-                    title="Cita"
-                  >
-                    <Quote size={13} />
-                  </button>
-                </div>
-              )}
-
               {isEditingNotes ? (
-                <textarea
-                  ref={exegesisTextareaRef}
+                <SmartNotesEditor
+                  study={study}
                   value={study.detailedNotes}
-                  onChange={(e) => onUpdateStudy({ ...study, detailedNotes: e.target.value })}
-                  rows={14}
-                  className="w-full text-xs sm:text-sm font-sans leading-relaxed text-[#1C1C1E] dark:text-[#E5E5EA] bg-[#F6F7F9] dark:bg-[#151515] p-4 rounded-2xl resize-y focus:outline-none"
-                  placeholder="Escribe aquí el estudio de palabras griegas/hebreas, trasfondo teológico, notas exegéticas o reflexiones..."
+                  onChange={(next) => onUpdateStudy({ ...study, detailedNotes: next })}
+                  rows={12}
                   autoFocus
                 />
               ) : (

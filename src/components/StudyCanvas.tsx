@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Trash2, 
   Copy, 
@@ -21,10 +21,6 @@ import {
   ChevronRight,
   BookA,
   Edit3,
-  Bold,
-  Italic,
-  Heading,
-  List,
   Plus,
   Clock,
   Layers,
@@ -40,6 +36,7 @@ import { Study, BibleVerse, OutlinePoint } from '../types';
 import { BigPreview, PreviewItem } from './QuickAccess';
 import { MarkdownRenderer } from './MarkdownRenderer';
 import { MediaGallery } from './MediaGallery';
+import { SmartNotesEditor } from './SmartNotesEditor';
 import { getChapterVerses, findBook } from '../services/bibleService';
 import { getDateInfo } from '../utils/dateInfo';
 
@@ -156,7 +153,6 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
   // Modo edición de notas exegéticas dentro del lienzo
   const [isEditingCanvasNotes, setIsEditingCanvasNotes] = useState(false);
-  const canvasNotesRef = useRef<HTMLTextAreaElement>(null);
 
   // Punto del bosquejo en edición rápida
   const [editingPointId, setEditingPointId] = useState<string | null>(null);
@@ -333,32 +329,6 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       detailedNotes: (study.detailedNotes || '') + templates[type]
     });
     setIsEditingCanvasNotes(true);
-  };
-
-  // Inserción de formato en notas del lienzo
-  const handleInsertFormat = (before: string, after: string = '', placeholder: string = '') => {
-    const textarea = canvasNotesRef.current;
-    const currentNotes = study.detailedNotes || '';
-
-    if (!textarea) {
-      onUpdateStudy({
-        ...study,
-        detailedNotes: currentNotes + before + placeholder + after
-      });
-      return;
-    }
-
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
-    const selected = currentNotes.substring(start, end) || placeholder;
-
-    const updated = currentNotes.substring(0, start) + before + selected + after + currentNotes.substring(end);
-    onUpdateStudy({ ...study, detailedNotes: updated });
-
-    setTimeout(() => {
-      textarea.focus();
-      textarea.setSelectionRange(start + before.length, start + before.length + selected.length);
-    }, 10);
   };
 
   // Gestión del Bosquejo directamente desde el lienzo
@@ -939,33 +909,15 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           </button>
         </div>
 
-        {/* Edición o Visualización Formateada */}
+        {/* Edición con comandos `/` o Visualización Formateada */}
         {isEditingCanvasNotes ? (
-          <div className="space-y-2.5 animate-fadeIn">
-            <div className="flex items-center gap-1 p-1 bg-[#F2F3F5] dark:bg-[#191919] rounded-xl w-fit">
-              <button onClick={() => handleInsertFormat('**', '**', 'negrita')} className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300" title="Negrita">
-                <Bold size={13} />
-              </button>
-              <button onClick={() => handleInsertFormat('*', '*', 'cursiva')} className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300" title="Cursiva">
-                <Italic size={13} />
-              </button>
-              <button onClick={() => handleInsertFormat('\n### ', '\n', 'Subtítulo')} className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300" title="Subtítulo">
-                <Heading size={13} />
-              </button>
-              <button onClick={() => handleInsertFormat('\n- ', '', 'Punto')} className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300" title="Lista">
-                <List size={13} />
-              </button>
-            </div>
-            <textarea
-              ref={canvasNotesRef}
-              value={study.detailedNotes}
-              onChange={(e) => onUpdateStudy({ ...study, detailedNotes: e.target.value })}
-              rows={8}
-              className="w-full text-xs sm:text-sm font-sans leading-relaxed text-[#1C1C1E] dark:text-neutral-100 bg-[#F6F7F9] dark:bg-[#191919] p-4 rounded-2xl outline-none resize-y"
-              placeholder="Escribe el estudio de palabras griegas/hebreas, notas teológicas o reflexiones..."
-              autoFocus
-            />
-          </div>
+          <SmartNotesEditor
+            study={study}
+            value={study.detailedNotes}
+            onChange={(next) => onUpdateStudy({ ...study, detailedNotes: next })}
+            rows={9}
+            autoFocus
+          />
         ) : (
           <div
             onClick={() => setIsEditingCanvasNotes(true)}
@@ -976,7 +928,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               <MarkdownRenderer content={study.detailedNotes} />
             ) : (
               <div className="py-6 text-center text-xs text-[#8E8E93]">
-                Toca aquí para escribir exégesis, palabras originales o ilustraciones.
+                Toca aquí para escribir exégesis, tablas, listas o usar comandos con <code className="font-mono text-[#34D399]">/</code>.
               </div>
             )}
           </div>
