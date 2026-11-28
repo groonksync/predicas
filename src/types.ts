@@ -19,6 +19,8 @@ export interface ResourceImage {
   title: string;
   url: string;
   caption?: string;
+  isLocal?: boolean;
+  localKey?: string;
 }
 
 export interface ResourceVideo {
@@ -27,6 +29,10 @@ export interface ResourceVideo {
   url: string;
   timestamp?: string;
   notes?: string;
+  isLocal?: boolean;
+  localKey?: string;
+  thumbnail?: string;
+  fileName?: string;
 }
 
 export interface QuickNote {

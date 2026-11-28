@@ -8,7 +8,6 @@ import {
   ZoomIn, 
   ZoomOut, 
   ArrowLeft, 
-  Image as ImageIcon, 
   Maximize2, 
   Archive, 
   ArchiveRestore,
@@ -37,9 +36,10 @@ import {
   X,
   Calendar
 } from 'lucide-react';
-import { Study, BibleVerse, OutlinePoint, ResourceImage, ResourceVideo } from '../types';
+import { Study, BibleVerse, OutlinePoint } from '../types';
 import { BigPreview, PreviewItem } from './QuickAccess';
 import { MarkdownRenderer } from './MarkdownRenderer';
+import { MediaGallery } from './MediaGallery';
 import { getChapterVerses, findBook } from '../services/bibleService';
 import { getDateInfo } from '../utils/dateInfo';
 
@@ -120,7 +120,6 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   onUpdateStudy,
   onOpenVerseModal,
   onOpenApplyMainVerse,
-  onOpenImagePreview,
   onToggleOutline,
   isOutlineOpen,
   onToggleArchiveStudy,
@@ -165,21 +164,8 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   // Item proyectado a pantalla completa gigante
   const [projectedItem, setProjectedItem] = useState<PreviewItem | null>(null);
 
-  // Formularios para nuevos recursos
-  const [isAddingImage, setIsAddingImage] = useState(false);
-  const [newImgTitle, setNewImgTitle] = useState('');
-  const [newImgUrl, setNewImgUrl] = useState('');
-
-  const [isAddingVideo, setIsAddingVideo] = useState(false);
-  const [newVidTitle, setNewVidTitle] = useState('');
-  const [newVidUrl, setNewVidUrl] = useState('');
-  const [newVidTime, setNewVidTime] = useState('');
-
   // Filtro instantáneo dentro de la prédica actual
   const [canvasQuery, setCanvasQuery] = useState('');
-
-  // Sección colapsable de recursos multimedia
-  const [showMediaResources, setShowMediaResources] = useState<boolean>(false);
 
   // Reiniciar estados transitorios al cambiar de prédica
   useEffect(() => {
@@ -234,22 +220,6 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       Math.round((study.detailedNotes?.split(/\s+/).filter(Boolean).length || 0) / 90) +
       study.relatedVerses.length * 2
   );
-
-  // Video embed helper
-  const getEmbedUrl = (url: string) => {
-    try {
-      if (url.includes('youtube.com/watch?v=')) {
-        const id = url.split('v=')[1]?.split('&')[0];
-        return `https://www.youtube-nocookie.com/embed/${id}`;
-      } else if (url.includes('youtu.be/')) {
-        const id = url.split('youtu.be/')[1]?.split('?')[0];
-        return `https://www.youtube-nocookie.com/embed/${id}`;
-      }
-      return url;
-    } catch {
-      return url;
-    }
-  };
 
   // Copiar al portapapeles
   const handleCopyText = (text: string, id: string) => {
@@ -430,45 +400,6 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       .filter(p => p.id !== id)
       .map((p, idx) => ({ ...p, number: idx + 1 }));
     onUpdateStudy({ ...study, outlinePoints: filtered });
-  };
-
-  // Handlers multimedia
-  const handleAddImage = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newImgUrl.trim()) return;
-    const newImage: ResourceImage = {
-      id: `img-${Date.now()}`,
-      title: newImgTitle.trim() || 'Imagen de estudio',
-      url: newImgUrl.trim()
-    };
-    onUpdateStudy({ ...study, images: [...study.images, newImage] });
-    setNewImgTitle('');
-    setNewImgUrl('');
-    setIsAddingImage(false);
-  };
-
-  const handleAddVideo = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newVidUrl.trim()) return;
-    const newVideo: ResourceVideo = {
-      id: `vid-${Date.now()}`,
-      title: newVidTitle.trim() || 'Video de apoyo',
-      url: newVidUrl.trim(),
-      timestamp: newVidTime.trim()
-    };
-    onUpdateStudy({ ...study, videos: [...study.videos, newVideo] });
-    setNewVidTitle('');
-    setNewVidUrl('');
-    setNewVidTime('');
-    setIsAddingVideo(false);
-  };
-
-  const deleteImage = (id: string) => {
-    onUpdateStudy({ ...study, images: study.images.filter(img => img.id !== id) });
-  };
-
-  const deleteVideo = (id: string) => {
-    onUpdateStudy({ ...study, videos: study.videos.filter(v => v.id !== id) });
   };
 
   // ¿Solo están activos Pasaje y Notas?
@@ -1520,142 +1451,13 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           </div>
         )}
 
-        {/* RECURSOS VISUALES Y MULTIMEDIA */}
-        <section className="surface-card bg-white dark:bg-[#111111] border border-black/[0.04] dark:border-white/[0.06] rounded-[26px] overflow-hidden transition-all duration-200">
-          <button
-            onClick={() => setShowMediaResources(!showMediaResources)}
-            className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
-          >
-            <div className="flex items-center gap-2.5">
-              <ImageIcon size={16} className="text-[#8E8E93]" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#1C1C1E] dark:text-neutral-200">
-                Recursos Visuales y Multimedia ({study.images.length + study.videos.length})
-              </span>
-            </div>
-            <span className="text-xs text-[#8E8E93] flex items-center gap-1 font-semibold">
-              {showMediaResources ? 'Ocultar' : 'Abrir galería'}
-              {showMediaResources ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-            </span>
-          </button>
-
-          {showMediaResources && (
-            <div className="px-6 pb-6 pt-2 space-y-4 animate-fadeIn">
-              <div className="flex justify-end gap-2">
-                <button
-                  onClick={() => setIsAddingImage(!isAddingImage)}
-                  className="text-xs font-bold px-3.5 py-1.5 bg-[#F2F3F5] dark:bg-[#1A1A1A] rounded-xl text-[#1C1C1E] dark:text-neutral-200 hover:opacity-85 transition-all"
-                >
-                  + Añadir Imagen
-                </button>
-                <button
-                  onClick={() => setIsAddingVideo(!isAddingVideo)}
-                  className="text-xs font-bold px-3.5 py-1.5 bg-[#F2F3F5] dark:bg-[#1A1A1A] rounded-xl text-[#1C1C1E] dark:text-neutral-200 hover:opacity-85 transition-all"
-                >
-                  + Añadir Video
-                </button>
-              </div>
-
-              {isAddingImage && (
-                <form onSubmit={handleAddImage} className="p-4 bg-[#F6F7F9] dark:bg-[#191919] rounded-2xl space-y-2.5">
-                  <input
-                    type="url"
-                    placeholder="URL de la imagen (https://...)"
-                    value={newImgUrl}
-                    onChange={(e) => setNewImgUrl(e.target.value)}
-                    className="w-full text-xs p-3 rounded-xl bg-white dark:bg-[#121212] text-[#1C1C1E] dark:text-white outline-none"
-                  />
-                  <input
-                    type="text"
-                    placeholder="Título o referencia visual..."
-                    value={newImgTitle}
-                    onChange={(e) => setNewImgTitle(e.target.value)}
-                    className="w-full text-xs p-3 rounded-xl bg-white dark:bg-[#121212] text-[#1C1C1E] dark:text-white outline-none"
-                  />
-                  <div className="flex justify-end gap-2">
-                    <button type="button" onClick={() => setIsAddingImage(false)} className="text-xs text-[#8E8E93] px-3">
-                      Cancelar
-                    </button>
-                    <button type="submit" className="text-xs font-bold px-4 py-1.5 bg-[#1C1C1E] dark:bg-white text-white dark:text-[#121214] rounded-xl">
-                      Guardar
-                    </button>
-                  </div>
-                </form>
-              )}
-
-              {isAddingVideo && (
-                <form onSubmit={handleAddVideo} className="p-4 bg-[#F6F7F9] dark:bg-[#191919] rounded-2xl space-y-2.5">
-                  <input
-                    type="url"
-                    placeholder="URL de YouTube (https://youtu.be/...)"
-                    value={newVidUrl}
-                    onChange={(e) => setNewVidUrl(e.target.value)}
-                    className="w-full text-xs p-3 rounded-xl bg-white dark:bg-[#121212] text-[#1C1C1E] dark:text-white outline-none"
-                  />
-                  <input
-                    type="text"
-                    placeholder="Título del video o lección..."
-                    value={newVidTitle}
-                    onChange={(e) => setNewVidTitle(e.target.value)}
-                    className="w-full text-xs p-3 rounded-xl bg-white dark:bg-[#121212] text-[#1C1C1E] dark:text-white outline-none"
-                  />
-                  <div className="flex justify-end gap-2">
-                    <button type="button" onClick={() => setIsAddingVideo(false)} className="text-xs text-[#8E8E93] px-3">
-                      Cancelar
-                    </button>
-                    <button type="submit" className="text-xs font-bold px-4 py-1.5 bg-[#1C1C1E] dark:bg-white text-white dark:text-[#121214] rounded-xl">
-                      Guardar
-                    </button>
-                  </div>
-                </form>
-              )}
-
-              {study.images.length > 0 && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {study.images.map(img => (
-                    <div key={img.id} className="relative rounded-2xl overflow-hidden group aspect-video bg-black/10">
-                      <img
-                        src={img.url}
-                        alt={img.title}
-                        onClick={() => onOpenImagePreview(img.url, img.title)}
-                        className="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-300"
-                      />
-                      <button
-                        onClick={() => deleteImage(img.id)}
-                        className="absolute top-2 right-2 p-1.5 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 hover:bg-black transition-all"
-                      >
-                        <Trash2 size={12} />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {study.videos.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {study.videos.map(vid => (
-                    <div key={vid.id} className="rounded-2xl overflow-hidden bg-[#F6F7F9] dark:bg-[#191919] p-2.5 space-y-1.5 relative group">
-                      <iframe
-                        src={getEmbedUrl(vid.url)}
-                        title={vid.title}
-                        className="w-full aspect-video rounded-xl"
-                        allowFullScreen
-                      />
-                      <div className="flex items-center justify-between px-1">
-                        <span className="text-xs font-bold truncate text-[#1C1C1E] dark:text-white">{vid.title}</span>
-                        <button
-                          onClick={() => deleteVideo(vid.id)}
-                          className="p-1 text-[#8E8E93] hover:text-red-500"
-                        >
-                          <Trash2 size={12} />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-        </section>
+        {/* RECURSOS VISUALES Y MULTIMEDIA (Imágenes en grande + Carátulas de video + Videos locales) */}
+        <MediaGallery
+          images={study.images}
+          videos={study.videos}
+          onChangeImages={(images) => onUpdateStudy({ ...study, images })}
+          onChangeVideos={(videos) => onUpdateStudy({ ...study, videos })}
+        />
 
       </div>
 
