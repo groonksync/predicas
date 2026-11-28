@@ -3,6 +3,7 @@ import React from 'react';
 interface MarkdownRendererProps {
   content: string;
   className?: string;
+  onVerseLinkClick?: (target: string, label: string) => void;
 }
 
 const isTableRow = (line: string) => {
@@ -21,17 +22,45 @@ const parseTableCells = (line: string): string[] => {
   return inner.split('|').map(cell => cell.trim());
 };
 
-export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className = '' }) => {
+export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className = '', onVerseLinkClick }) => {
   if (!content) return null;
 
   const lines = content.split('\n');
 
   const renderFormattedText = (text: string) => {
-    // Regex para detectar **negrita**, *cursiva*, ==resaltado==, `código/léxico`
-    const regex = /(\*\*[^*]+\*\*|\*[^*]+\*|==[^=]+==|`[^`]+`)/g;
+    // Regex para detectar [[target|Etiqueta de versículo]], **negrita**, *cursiva*, ==resaltado==, `código/léxico`
+    const regex = /(\[\[[^\]|]+\|[^\]]+\]\]|\*\*[^*]+\*\*|\*[^*]+\*|==[^=]+==|`[^`]+`)/g;
     const tokens = text.split(regex);
 
     return tokens.map((token, idx) => {
+      if (token.startsWith('[[') && token.endsWith(']]')) {
+        const inner = token.slice(2, -2);
+        const sep = inner.indexOf('|');
+        const target = sep >= 0 ? inner.slice(0, sep).trim() : inner;
+        const label = sep >= 0 ? inner.slice(sep + 1).trim() : inner;
+        const isMain = target === 'principal';
+        return (
+          <button
+            key={idx}
+            type="button"
+            onClick={(e) => {
+              if (onVerseLinkClick) {
+                e.stopPropagation();
+                onVerseLinkClick(target, label);
+              }
+            }}
+            className={`inline-flex items-center gap-1 px-2 py-0.5 mx-0.5 rounded-lg text-[0.88em] font-bold align-baseline transition-all ${
+              isMain
+                ? 'bg-emerald-500/15 text-emerald-700 dark:text-[#34D399] border border-emerald-500/30 hover:bg-emerald-500/25'
+                : 'bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-500/30 hover:bg-sky-500/25'
+            } ${onVerseLinkClick ? 'cursor-pointer active:scale-95' : 'cursor-default'}`}
+            title={onVerseLinkClick ? 'Toca para abrir este versículo en grande' : label}
+          >
+            <span className="opacity-80">↗</span>
+            <span>{label}</span>
+          </button>
+        );
+      }
       if (token.startsWith('**') && token.endsWith('**')) {
         return (
           <strong key={idx} className="font-extrabold text-current opacity-100">

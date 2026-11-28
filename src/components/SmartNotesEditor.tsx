@@ -16,6 +16,8 @@ import {
   BookA,
   ChevronDown,
   Slash,
+  Undo2,
+  Redo2,
   LucideIcon,
 } from 'lucide-react';
 import { Study } from '../types';
@@ -52,7 +54,43 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
   const [activeCmdIdx, setActiveCmdIdx] = useState(0);
   const [showVersePicker, setShowVersePicker] = useState(false);
 
-  // Construir catálogo dinámico de comandos `/` con el pasaje principal y todos los versículos complementarios
+  // Historial real de Deshacer (Ctrl+Z) y Rehacer (Ctrl+Shift+Z / Ctrl+Y)
+  const [undoStack, setUndoStack] = useState<string[]>([]);
+  const [redoStack, setRedoStack] = useState<string[]>([]);
+  const lastSavedRef = useRef<string>(value);
+  const typingTimerRef = useRef<number | null>(null);
+
+  const pushUndoSnapshot = (snapshot: string) => {
+    setUndoStack(prev => {
+      if (prev[prev.length - 1] === snapshot) return prev;
+      return [...prev.slice(-49), snapshot];
+    });
+    setRedoStack([]);
+  };
+
+  const handleUndo = () => {
+    setUndoStack(prev => {
+      if (prev.length === 0) return prev;
+      const previous = prev[prev.length - 1];
+      setRedoStack(r => [...r.slice(-49), value]);
+      lastSavedRef.current = previous;
+      onChange(previous);
+      return prev.slice(0, -1);
+    });
+  };
+
+  const handleRedo = () => {
+    setRedoStack(prev => {
+      if (prev.length === 0) return prev;
+      const next = prev[prev.length - 1];
+      setUndoStack(u => [...u.slice(-49), value]);
+      lastSavedRef.current = next;
+      onChange(next);
+      return prev.slice(0, -1);
+    });
+  };
+
+  // Construir catálogo dinámico de comandos `/` con enlaces estilizados a versículos
   const commands = useMemo<SlashCommand[]>(() => {
     const list: SlashCommand[] = [];
 
@@ -60,11 +98,11 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
       list.push({
         id: 'principal',
         trigger: '/principal',
-        label: `Texto Principal (${study.mainVerse.reference})`,
-        description: study.mainVerse.text?.slice(0, 68) || 'Inserta el pasaje central completo',
+        label: `Texto Principal · ${study.mainVerse.reference}`,
+        description: 'Inserta enlace interactivo al pasaje principal',
         category: 'versiculos',
         icon: BookOpen,
-        snippet: `\n> **${study.mainVerse.reference} (${study.mainVerse.version}):** “${study.mainVerse.text}”\n`,
+        snippet: `[[principal|Pasaje Principal · ${study.mainVerse.reference}]] `,
       });
     }
 
@@ -73,26 +111,24 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
         id: `cita-${idx + 1}`,
         trigger: `/cita${idx + 1}`,
         label: `Complementario #${idx + 1} · ${v.reference}`,
-        description: v.text?.slice(0, 68) || 'Inserta este versículo complementario',
+        description: 'Inserta enlace estilizado a este versículo complementario',
         category: 'versiculos',
         icon: Bookmark,
-        snippet: `\n> **${v.reference} (${v.version}):** “${v.text}”\n`,
+        snippet: `[[cita:${idx + 1}|Versículo Complementario · ${v.reference}]] `,
       });
     });
 
     if (study.relatedVerses.length > 0) {
       const allSnippet =
-        '\n### Versículos Complementarios\n' +
         study.relatedVerses
-          .map((v, i) => `${i + 1}. **${v.reference} (${v.version}):** “${v.text}”`)
-          .join('\n') +
-        '\n';
+          .map((v, i) => `[[cita:${i + 1}|Versículo Complementario · ${v.reference}]]`)
+          .join(' ') + ' ';
 
       list.push({
         id: 'todas',
         trigger: '/todas',
         label: `Todos los complementarios (${study.relatedVerses.length})`,
-        description: 'Inserta todos los versículos complementarios juntos en lista',
+        description: 'Inserta enlaces a todos los versículos complementarios juntos',
         category: 'versiculos',
         icon: Layers,
         snippet: allSnippet,
@@ -204,14 +240,18 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
   }, [commands, slashState]);
 
   const insertAtCursor = (snippet: string, replaceStart?: number) => {
+    pushUndoSnapshot(value);
     const el = textareaRef.current;
     if (!el) {
-      onChange(value + snippet);
+      const next = value + snippet;
+      lastSavedRef.current = next;
+      onChange(next);
       return;
     }
     const selStart = replaceStart !== undefined ? replaceStart : el.selectionStart;
     const selEnd = el.selectionEnd;
     const nextVal = value.slice(0, selStart) + snippet + value.slice(selEnd);
+    lastSavedRef.current = nextVal;
     onChange(nextVal);
     setSlashState(null);
     setShowVersePicker(false);
@@ -224,15 +264,19 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
   };
 
   const wrapSelection = (prefix: string, suffix: string, fallback: string) => {
+    pushUndoSnapshot(value);
     const el = textareaRef.current;
     if (!el) {
-      onChange(`${value}${prefix}${fallback}${suffix}`);
+      const next = `${value}${prefix}${fallback}${suffix}`;
+      lastSavedRef.current = next;
+      onChange(next);
       return;
     }
     const start = el.selectionStart;
     const end = el.selectionEnd;
     const selected = value.slice(start, end) || fallback;
     const nextVal = value.slice(0, start) + prefix + selected + suffix + value.slice(end);
+    lastSavedRef.current = nextVal;
     onChange(nextVal);
     requestAnimationFrame(() => {
       el.focus();
@@ -243,6 +287,17 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const nextVal = e.target.value;
     const cursor = e.target.selectionStart;
+
+    // Guardar instantánea de deshacer al pausar brevemente la escritura
+    if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
+    const prevSnapshot = lastSavedRef.current;
+    typingTimerRef.current = window.setTimeout(() => {
+      if (prevSnapshot !== nextVal) {
+        pushUndoSnapshot(prevSnapshot);
+        lastSavedRef.current = nextVal;
+      }
+    }, 550);
+
     onChange(nextVal);
 
     // Detectar patrón de comando `/` antes del cursor
@@ -259,6 +314,25 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    // Atajos globales de Deshacer (Ctrl+Z / Cmd+Z) y Rehacer (Ctrl+Shift+Z / Ctrl+Y)
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+      if (e.shiftKey) {
+        if (redoStack.length > 0) {
+          e.preventDefault();
+          handleRedo();
+        }
+      } else if (undoStack.length > 0) {
+        e.preventDefault();
+        handleUndo();
+      }
+      return;
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y' && redoStack.length > 0) {
+      e.preventDefault();
+      handleRedo();
+      return;
+    }
+
     if (!slashState || filteredCommands.length === 0) return;
 
     if (e.key === 'ArrowDown') {
@@ -284,6 +358,27 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
       {/* Barra de formato + Listas + Tabla + Insertar Citas */}
       <div className="flex flex-wrap items-center justify-between gap-1.5">
         <div className="flex flex-wrap items-center gap-0.5 p-1 bg-[#F2F3F5] dark:bg-[#191919] rounded-xl border border-black/[0.04] dark:border-white/[0.06]">
+          <button
+            type="button"
+            onClick={handleUndo}
+            disabled={undoStack.length === 0}
+            className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300 disabled:opacity-30"
+            title="Deshacer (Ctrl+Z)"
+          >
+            <Undo2 size={13} />
+          </button>
+          <button
+            type="button"
+            onClick={handleRedo}
+            disabled={redoStack.length === 0}
+            className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300 disabled:opacity-30"
+            title="Rehacer (Ctrl+Shift+Z)"
+          >
+            <Redo2 size={13} />
+          </button>
+
+          <span className="w-px h-4 bg-black/10 dark:bg-white/10 mx-0.5" />
+
           <button
             type="button"
             onClick={() => wrapSelection('**', '**', 'negrita')}

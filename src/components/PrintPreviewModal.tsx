@@ -1,19 +1,25 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { 
-  Printer, 
-  X, 
-  ZoomIn, 
-  ZoomOut, 
+import {
+  Printer,
+  X,
+  ZoomIn,
+  ZoomOut,
   Sparkles,
   BookOpen,
   Bookmark,
   ListOrdered,
   FileText,
-  StickyNote
+  StickyNote,
+  Minus,
+  Plus,
+  Minimize2,
+  CheckCircle2,
+  AlertTriangle,
 } from 'lucide-react';
 import { Study } from '../types';
 import { MarkdownRenderer } from './MarkdownRenderer';
+import { getDateInfo } from '../utils/dateInfo';
 
 interface PrintPreviewModalProps {
   isOpen: boolean;
@@ -22,33 +28,40 @@ interface PrintPreviewModalProps {
   topicName?: string;
 }
 
-type PaperSize = 'letter' | 'a4';
-type TextSize = 'pequeño' | 'normal' | 'grande';
+type PaperSize = 'letter' | 'a4' | 'oficio' | 'legal' | 'a5';
+type MarginMode = 'estrecho' | 'normal' | 'amplio';
 type PrintPreset = 'completo' | 'pulpito' | 'bosquejo-citas';
 
-const PAPER = {
-  letter: { w: 216, h: 279, label: 'Carta' },
-  a4: { w: 210, h: 297, label: 'A4' },
+const PAPER: Record<PaperSize, { w: number; h: number; label: string; cssSize: string }> = {
+  letter: { w: 216, h: 279, label: 'Carta', cssSize: 'letter' },
+  a4: { w: 210, h: 297, label: 'A4', cssSize: 'A4' },
+  oficio: { w: 216, h: 330, label: 'Oficio', cssSize: '216mm 330mm' },
+  legal: { w: 216, h: 356, label: 'Legal', cssSize: 'legal' },
+  a5: { w: 148, h: 210, label: 'A5', cssSize: 'A5' },
 };
 
-const TEXT_SCALE: Record<TextSize, number> = { 
-  pequeño: 0.9, 
-  normal: 1, 
-  grande: 1.18 
+const MARGINS: Record<MarginMode, { mm: number; label: string }> = {
+  estrecho: { mm: 10, label: 'Estrecho' },
+  normal: { mm: 16, label: 'Normal' },
+  amplio: { mm: 22, label: 'Amplio' },
 };
 
-export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({ 
-  isOpen, 
-  onClose, 
-  study, 
-  topicName 
+// Conversión aproximada de mm a px a 96dpi
+const MM_TO_PX = 96 / 25.4;
+
+export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
+  isOpen,
+  onClose,
+  study,
+  topicName,
 }) => {
   const [paper, setPaper] = useState<PaperSize>('letter');
-  const [textSize, setTextSize] = useState<TextSize>('normal');
-  const [zoom, setZoom] = useState(85);
+  const [marginMode, setMarginMode] = useState<MarginMode>('normal');
+  const [fontSizePt, setFontSizePt] = useState<number>(11);
+  const [zoom, setZoom] = useState(80);
   const [preset, setPreset] = useState<PrintPreset>('completo');
+  const [forceOnePage, setForceOnePage] = useState(false);
 
-  // Secciones a incluir en la impresión
   const [sections, setSections] = useState({
     mainVerse: true,
     outline: true,
@@ -57,11 +70,12 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
     quickNotes: true,
   });
 
-  // Aplicar ajustes rápidos según el preset
+  const sheetRef = useRef<HTMLElement>(null);
+  const [estimatedPages, setEstimatedPages] = useState(1);
+
   const applyPreset = (p: PrintPreset) => {
     setPreset(p);
     if (p === 'pulpito') {
-      // 1 Página para atril: Pasaje central + Bosquejo únicamente
       setSections({
         mainVerse: true,
         outline: true,
@@ -69,7 +83,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
         notes: false,
         quickNotes: false,
       });
-      setTextSize('grande');
+      setFontSizePt(13);
     } else if (p === 'bosquejo-citas') {
       setSections({
         mainVerse: true,
@@ -78,9 +92,8 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
         notes: false,
         quickNotes: false,
       });
-      setTextSize('normal');
+      setFontSizePt(11);
     } else {
-      // Completo
       setSections({
         mainVerse: true,
         outline: true,
@@ -88,11 +101,10 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
         notes: true,
         quickNotes: true,
       });
-      setTextSize('normal');
+      setFontSizePt(11);
     }
   };
 
-  // Manejo de clase de impresión en el body y atajos (Escape / Cmd+P)
   useEffect(() => {
     if (!isOpen) return;
     document.body.classList.add('print-preview-active');
@@ -110,15 +122,43 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
     };
   }, [isOpen, onClose]);
 
-  // Regla dinámica de @page para el tamaño seleccionado
+  // Regla dinámica de @page con el tamaño y margen exactos
   useEffect(() => {
     if (!isOpen) return;
     const style = document.createElement('style');
     style.id = 'print-page-size';
-    style.innerHTML = `@page { size: ${paper === 'a4' ? 'A4' : 'letter'}; margin: 15mm; }`;
+    const marginMm = MARGINS[marginMode].mm;
+    style.innerHTML = `
+      @page { size: ${PAPER[paper].cssSize}; margin: ${marginMm}mm; }
+      @media print {
+        ${forceOnePage ? `
+          body.print-preview-active .print-sheet {
+            max-height: ${PAPER[paper].h - marginMm * 2 - 2}mm !important;
+            overflow: hidden !important;
+            page-break-after: avoid !important;
+            break-after: avoid !important;
+          }
+        ` : ''}
+      }
+    `;
     document.head.appendChild(style);
     return () => style.remove();
-  }, [isOpen, paper]);
+  }, [isOpen, paper, marginMode, forceOnePage]);
+
+  // Calcular cuántas páginas reales ocupa el contenido en la hoja seleccionada
+  useEffect(() => {
+    if (!isOpen || !sheetRef.current) return;
+    const raf = requestAnimationFrame(() => {
+      const el = sheetRef.current;
+      if (!el) return;
+      const pageHeightPx = PAPER[paper].h * MM_TO_PX;
+      const contentHeight = el.scrollHeight;
+      // Tolerancia de 12px para evitar falsos saltos de página por redondeo
+      const pages = Math.max(1, Math.ceil((contentHeight - 12) / pageHeightPx));
+      setEstimatedPages(forceOnePage ? 1 : pages);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [isOpen, paper, marginMode, fontSizePt, sections, study, forceOnePage]);
 
   if (!isOpen || !study) return null;
 
@@ -126,53 +166,91 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
     setSections(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const scale = TEXT_SCALE[textSize];
+  // Ajuste automático inteligente para que todo quepa exactamente en 1 página
+  const handleFitOnePage = () => {
+    setMarginMode('estrecho');
+    setForceOnePage(true);
+    if (estimatedPages > 1) {
+      setFontSizePt(prev => Math.max(8, prev - (estimatedPages >= 3 ? 3 : 2)));
+    }
+  };
+
   const activeQuickNotes = study.quickNotes.filter(n => !n.isArchived);
+  const dateInfo = getDateInfo(study.date);
+  const marginMm = MARGINS[marginMode].mm;
+  const pageHeightMm = PAPER[paper].h;
+
+  const sectionItems = [
+    { key: 'mainVerse' as const, label: 'Pasaje Central', icon: BookOpen },
+    { key: 'outline' as const, label: `Bosquejo (${study.outlinePoints.length})`, icon: ListOrdered },
+    { key: 'relatedVerses' as const, label: `Versículos complementarios (${study.relatedVerses.length})`, icon: Bookmark },
+    { key: 'notes' as const, label: 'Notas Exegéticas y Tablas', icon: FileText },
+    { key: 'quickNotes' as const, label: `Avisos de Púlpito (${activeQuickNotes.length})`, icon: StickyNote },
+  ];
 
   return createPortal(
-    <div className="print-preview-root fixed inset-0 z-[80] bg-black/75 backdrop-blur-md flex flex-col font-sans select-none animate-fadeIn">
-      
-      {/* BARRA SUPERIOR ELEGANTE TIPO IPADOS */}
-      <header className="h-16 px-6 bg-[#18181A]/95 border-b border-white/[0.08] flex items-center justify-between gap-4 z-20 flex-shrink-0">
-        
-        {/* Izquierda: Título y Presets Rápidos */}
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-2xl bg-[#E03126]/10 text-[#E03126] flex items-center justify-center font-bold">
-              <Printer size={18} />
+    <div className="print-preview-root fixed inset-0 z-[90] bg-black flex flex-col font-sans select-none animate-fadeIn">
+      {/* CABECERA OLED NEGRO Y CARBÓN NEUTRO */}
+      <header className="h-16 px-5 sm:px-7 bg-[#0A0A0A] border-b border-white/[0.08] flex items-center justify-between gap-3 z-20 flex-shrink-0">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#181818] border border-white/[0.08] text-[#34D399] flex items-center justify-center flex-shrink-0">
+              <Printer size={17} />
             </div>
-            <div>
-              <h2 className="text-sm font-bold text-white leading-tight">Impresión de Prédica</h2>
-              <p className="text-[11px] text-[#8E8E93]">Vista previa exacta de la hoja física</p>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h2 className="text-sm font-black text-white leading-tight truncate">
+                  Impresión de Prédica
+                </h2>
+                {/* Indicador en vivo de páginas */}
+                <span
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold flex-shrink-0 ${
+                    estimatedPages === 1
+                      ? 'bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/25'
+                      : 'bg-amber-500/15 text-amber-400 border border-amber-500/25'
+                  }`}
+                >
+                  {estimatedPages === 1 ? <CheckCircle2 size={11} /> : <AlertTriangle size={11} />}
+                  <span>{estimatedPages === 1 ? '1 página' : `${estimatedPages} páginas`}</span>
+                </span>
+              </div>
+              <p className="text-[11px] text-[#8A8A8A] truncate">
+                {PAPER[paper].label} ({PAPER[paper].w}×{PAPER[paper].h} mm) · {fontSizePt} pt
+              </p>
             </div>
           </div>
 
-          <div className="h-6 w-px bg-white/[0.08] hidden md:block" />
+          <div className="h-6 w-px bg-white/[0.08] hidden xl:block" />
 
-          {/* Plantillas Rápidas de 1 toque */}
-          <div className="hidden lg:flex items-center bg-[#222225] p-1 rounded-full border border-white/[0.06] text-xs">
+          {/* Plantillas rápidas */}
+          <div className="hidden xl:flex items-center bg-[#141414] p-1 rounded-xl border border-white/[0.07] text-xs">
             <button
               onClick={() => applyPreset('completo')}
-              className={`px-3 py-1.5 rounded-full font-semibold transition-all ${
-                preset === 'completo' ? 'bg-white text-[#141416] shadow-xs' : 'text-neutral-400 hover:text-white'
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
+                preset === 'completo'
+                  ? 'bg-[#E5E5E5] text-black shadow-xs'
+                  : 'text-[#8A8A8A] hover:text-white'
               }`}
             >
-              Estudio Completo
+              Completo
             </button>
             <button
               onClick={() => applyPreset('pulpito')}
-              className={`px-3 py-1.5 rounded-full font-semibold transition-all flex items-center gap-1.5 ${
-                preset === 'pulpito' ? 'bg-[#E03126] text-white shadow-xs' : 'text-neutral-400 hover:text-white'
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
+                preset === 'pulpito'
+                  ? 'bg-[#E5E5E5] text-black shadow-xs'
+                  : 'text-[#8A8A8A] hover:text-white'
               }`}
-              title="Formato de 1 página condensada para atril"
             >
-              <Sparkles size={12} />
-              <span>Atril / 1 Página</span>
+              <Sparkles size={12} className={preset === 'pulpito' ? 'text-black' : 'text-[#34D399]'} />
+              <span>Atril · 1 Pág.</span>
             </button>
             <button
               onClick={() => applyPreset('bosquejo-citas')}
-              className={`px-3 py-1.5 rounded-full font-semibold transition-all ${
-                preset === 'bosquejo-citas' ? 'bg-white text-[#141416] shadow-xs' : 'text-neutral-400 hover:text-white'
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
+                preset === 'bosquejo-citas'
+                  ? 'bg-[#E5E5E5] text-black shadow-xs'
+                  : 'text-[#8A8A8A] hover:text-white'
               }`}
             >
               Bosquejo y Citas
@@ -180,12 +258,23 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
           </div>
         </div>
 
-        {/* Derecha: Botón Imprimir Destacado y Cerrar */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 flex-shrink-0">
+          {estimatedPages > 1 && (
+            <button
+              type="button"
+              onClick={handleFitOnePage}
+              className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#181818] hover:bg-[#222222] text-[#34D399] border border-[#34D399]/30 font-bold text-xs transition-all active:scale-95 whitespace-nowrap"
+              title="Compacta márgenes y texto para que salga en 1 sola página"
+            >
+              <Minimize2 size={13} />
+              <span>Ajustar a 1 página</span>
+            </button>
+          )}
+
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-2 px-5 py-2 rounded-full bg-[#E03126] hover:bg-[#C92A20] text-white font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95"
-            title="Mandar a la impresora (⌘P)"
+            className="flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl bg-[#E5E5E5] hover:bg-white text-black font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 whitespace-nowrap"
+            title="Imprimir ahora (⌘P)"
           >
             <Printer size={15} />
             <span>Imprimir Ahora</span>
@@ -193,49 +282,66 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-full text-neutral-400 hover:text-white hover:bg-white/[0.08] transition-colors"
+            className="w-9 h-9 rounded-xl bg-[#181818] border border-white/[0.08] text-[#8A8A8A] hover:text-white hover:bg-[#222222] flex items-center justify-center transition-colors"
             title="Cerrar vista previa (ESC)"
           >
-            <X size={18} />
+            <X size={17} />
           </button>
         </div>
       </header>
 
-      {/* CUERPO: LIENZO DE HOJA + PANEL DE CONTROL DERECHO */}
+      {/* CUERPO: HOJA EN VIVO + PANEL DE PERSONALIZACIÓN */}
       <div className="flex-1 flex overflow-hidden">
-        
-        {/* ZONA CENTRAL: VISTA PREVIA DE LA HOJA (Página realista sobre fondo oscuro) */}
-        <div className="print-preview-stage flex-1 overflow-y-auto overflow-x-auto flex justify-center py-8 px-4 sm:px-6 bg-[#0E0E10]">
+        {/* ESCENARIO DE HOJA SOBRE NEGRO PURO */}
+        <div className="print-preview-stage flex-1 overflow-y-auto overflow-x-auto flex justify-center py-8 px-4 sm:px-8 bg-[#050505]">
           <div
-            style={{ 
-              transform: `scale(${zoom / 100})`, 
+            style={{
+              transform: `scale(${zoom / 100})`,
               transformOrigin: 'top center',
-              transition: 'transform 0.15s ease-out'
+              transition: 'transform 0.15s ease-out',
             }}
-            className="print-preview-scaler my-auto"
+            className="print-preview-scaler my-auto relative"
           >
             <article
+              ref={sheetRef}
               id="print-sheet"
-              className="print-sheet bg-white text-[#1C1C1E] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] rounded-sm font-serif select-text"
+              className={`print-sheet relative bg-white text-[#141414] shadow-[0_30px_70px_-15px_rgba(0,0,0,0.85)] rounded-sm font-serif select-text ${
+                forceOnePage ? 'overflow-hidden' : ''
+              }`}
               style={{
                 width: `${PAPER[paper].w}mm`,
-                minHeight: `${PAPER[paper].h}mm`,
-                padding: '18mm 20mm',
-                fontSize: `${11 * scale}pt`,
-                lineHeight: 1.5,
+                minHeight: `${pageHeightMm}mm`,
+                maxHeight: forceOnePage ? `${pageHeightMm}mm` : undefined,
+                padding: `${marginMm}mm`,
+                fontSize: `${fontSizePt}pt`,
+                lineHeight: forceOnePage ? 1.38 : 1.48,
               }}
             >
-              {/* Encabezado del Documento Impreso */}
-              <div className="border-b-2 border-black/80 pb-3 mb-6 font-sans">
-                <div className="flex justify-between items-center text-[0.72em] uppercase tracking-wider text-neutral-500 font-bold mb-1">
-                  <span>{topicName ? `Tema: ${topicName}` : 'Estudio Bíblico'}</span>
-                  <span>Fecha: {study.date}</span>
+              {/* Guía visual de salto de página (no se imprime) */}
+              {!forceOnePage && estimatedPages > 1 && (
+                <div
+                  className="no-print pointer-events-none absolute left-0 right-0 border-t-2 border-dashed border-amber-500/70 flex justify-end pr-3"
+                  style={{ top: `${pageHeightMm}mm` }}
+                >
+                  <span className="-mt-3 px-2 py-0.5 rounded bg-amber-500 text-black text-[9px] font-sans font-black uppercase tracking-wider shadow">
+                    Fin Página 1 · Inicio Página 2
+                  </span>
+                </div>
+              )}
+
+              {/* Encabezado Editorial Impreso */}
+              <div className="border-b-2 border-neutral-900 pb-3 mb-5 font-sans">
+                <div className="flex justify-between items-center text-[0.72em] uppercase tracking-widest text-neutral-500 font-bold mb-1">
+                  <span>{topicName || 'Estudio Bíblico'}</span>
+                  <span>
+                    {dateInfo.weekday ? `${dateInfo.weekday}, ${dateInfo.long}` : study.date}
+                  </span>
                 </div>
                 <h1 className="text-[1.85em] font-black text-black leading-tight tracking-tight">
                   {study.title}
                 </h1>
                 {study.subtitle && (
-                  <p className="text-[0.95em] text-neutral-600 font-medium mt-1">
+                  <p className="text-[0.92em] text-neutral-600 font-medium mt-0.5">
                     {study.subtitle}
                   </p>
                 )}
@@ -243,31 +349,31 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
 
               {/* 1. Pasaje Central */}
               {sections.mainVerse && study.mainVerse?.reference && (
-                <section className="mb-6 pl-4 border-l-4 border-[#E03126] break-inside-avoid font-sans">
-                  <div className="text-[0.72em] uppercase tracking-wider font-extrabold text-[#E03126] mb-1">
-                    Pasaje Central · {study.mainVerse.reference} ({study.mainVerse.version})
+                <section className="mb-5 pl-3.5 py-2 border-l-4 border-neutral-900 bg-neutral-50 rounded-r break-inside-avoid font-sans">
+                  <div className="text-[0.72em] uppercase tracking-wider font-extrabold text-neutral-900 mb-0.5">
+                    Pasaje Principal · {study.mainVerse.reference} ({study.mainVerse.version})
                   </div>
-                  <p className="text-[1.12em] font-serif italic text-neutral-900 leading-snug">
+                  <p className="text-[1.08em] font-serif italic text-neutral-900 leading-snug">
                     “{study.mainVerse.text}”
                   </p>
                 </section>
               )}
 
-              {/* 2. Puntos del Bosquejo Homilético */}
+              {/* 2. Puntos del Bosquejo */}
               {sections.outline && study.outlinePoints.length > 0 && (
-                <section className="mb-6 font-sans">
-                  <h2 className="text-[0.75em] uppercase tracking-widest font-black text-neutral-400 border-b border-black/10 pb-1 mb-3">
+                <section className="mb-5 font-sans">
+                  <h2 className="text-[0.72em] uppercase tracking-widest font-black text-neutral-500 border-b border-black/15 pb-1 mb-2.5">
                     Bosquejo de la Prédica ({study.outlinePoints.length} Puntos)
                   </h2>
-                  <div className="space-y-3.5">
+                  <div className="space-y-3">
                     {study.outlinePoints.map(point => (
                       <div key={point.id} className="break-inside-avoid">
                         <div className="flex items-baseline justify-between gap-2">
-                          <h3 className="font-extrabold text-[1.05em] text-black">
+                          <h3 className="font-extrabold text-[1.02em] text-black">
                             {point.title}
                           </h3>
                           {point.scriptureRef && (
-                            <span className="text-[0.85em] font-bold text-neutral-600 font-mono">
+                            <span className="text-[0.82em] font-bold text-neutral-600 font-mono">
                               {point.scriptureRef}
                             </span>
                           )}
@@ -283,19 +389,20 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                 </section>
               )}
 
-              {/* 3. Citas Bíblicas de Apoyo */}
+              {/* 3. Versículos Complementarios */}
               {sections.relatedVerses && study.relatedVerses.length > 0 && (
-                <section className="mb-6 font-sans">
-                  <h2 className="text-[0.75em] uppercase tracking-widest font-black text-neutral-400 border-b border-black/10 pb-1 mb-3">
-                    Citas Bíblicas de Apoyo ({study.relatedVerses.length})
+                <section className="mb-5 font-sans">
+                  <h2 className="text-[0.72em] uppercase tracking-widest font-black text-neutral-500 border-b border-black/15 pb-1 mb-2.5">
+                    Versículos Complementarios ({study.relatedVerses.length})
                   </h2>
-                  <div className="space-y-2.5">
-                    {study.relatedVerses.map(verse => (
-                      <div key={verse.id} className="break-inside-avoid pl-3 border-l-2 border-neutral-300">
+                  <div className="space-y-2">
+                    {study.relatedVerses.map((verse, idx) => (
+                      <div key={verse.id} className="break-inside-avoid pl-3 border-l-2 border-neutral-400">
                         <div className="font-bold text-[0.9em] text-black">
-                          {verse.reference} <span className="text-neutral-500 font-normal">({verse.version})</span>
+                          {idx + 1}. {verse.reference}{' '}
+                          <span className="text-neutral-500 font-normal">({verse.version})</span>
                         </div>
-                        <p className="text-[0.9em] font-serif italic text-neutral-800 mt-0.5">
+                        <p className="text-[0.88em] font-serif italic text-neutral-800 mt-0.5">
                           “{verse.text}”
                         </p>
                       </div>
@@ -304,10 +411,10 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                 </section>
               )}
 
-              {/* 4. Notas Exegéticas */}
+              {/* 4. Notas Exegéticas, Listas y Tablas */}
               {sections.notes && study.detailedNotes?.trim() && (
-                <section className="mb-6 print-notes font-sans">
-                  <h2 className="text-[0.75em] uppercase tracking-widest font-black text-neutral-400 border-b border-black/10 pb-1 mb-3">
+                <section className="mb-5 print-notes font-sans">
+                  <h2 className="text-[0.72em] uppercase tracking-widest font-black text-neutral-500 border-b border-black/15 pb-1 mb-2.5">
                     Notas Exegéticas y Apuntes
                   </h2>
                   <div className="text-[0.9em] text-neutral-800 leading-relaxed font-serif">
@@ -316,17 +423,17 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                 </section>
               )}
 
-              {/* 5. Avisos y Recordatorios de Púlpito */}
+              {/* 5. Avisos de Púlpito */}
               {sections.quickNotes && activeQuickNotes.length > 0 && (
                 <section className="mb-4 font-sans">
-                  <h2 className="text-[0.75em] uppercase tracking-widest font-black text-neutral-400 border-b border-black/10 pb-1 mb-2">
+                  <h2 className="text-[0.72em] uppercase tracking-widest font-black text-neutral-500 border-b border-black/15 pb-1 mb-2">
                     Avisos de Púlpito
                   </h2>
                   <div className="grid grid-cols-2 gap-2 text-[0.85em]">
                     {activeQuickNotes.map(n => (
-                      <div key={n.id} className="p-2 bg-neutral-100 rounded break-inside-avoid">
+                      <div key={n.id} className="p-2 bg-neutral-100 rounded-lg break-inside-avoid">
                         {n.tag && (
-                          <span className="font-bold text-[0.75em] uppercase px-1 py-0.5 bg-black/10 rounded mr-1">
+                          <span className="font-bold text-[0.75em] uppercase px-1.5 py-0.5 bg-black/10 rounded mr-1.5">
                             {n.tag}
                           </span>
                         )}
@@ -337,160 +444,216 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                 </section>
               )}
 
-              {/* Pie de página impreso */}
-              <footer className="mt-8 pt-2 border-t border-black/10 text-[0.7em] text-neutral-500 flex justify-between font-sans">
-                <span>Preparado con Estudio de Predicación</span>
-                <span>Página 1</span>
+              <footer className="mt-6 pt-2 border-t border-black/15 text-[0.68em] text-neutral-500 flex justify-between font-sans">
+                <span>Prédicas · Hoja de Estudio y Púlpito</span>
+                <span>{PAPER[paper].label} · {estimatedPages === 1 ? '1 página' : `${estimatedPages} páginas`}</span>
               </footer>
             </article>
           </div>
         </div>
 
-        {/* PANEL LATERAL DERECHO: CONTROLES INTERACTIVOS Y CONFIGURACIÓN */}
-        <aside className="print-preview-panel w-72 sm:w-80 bg-[#1C1C1F] border-l border-white/[0.08] flex flex-col text-[#F5F5F7] flex-shrink-0 select-none">
-          
-          <div className="p-4 border-b border-white/[0.08]">
-            <h3 className="font-bold text-xs uppercase tracking-wider text-[#8E8E93]">
+        {/* PANEL DERECHO DE PERSONALIZACIÓN EN NEGRO Y CARBÓN NEUTRO */}
+        <aside className="print-preview-panel w-72 sm:w-80 bg-[#0B0B0B] border-l border-white/[0.08] flex flex-col text-[#F5F5F5] flex-shrink-0 select-none">
+          <div className="px-5 py-4 border-b border-white/[0.08]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A8A8A]">
+              Ajustes Profesionales
+            </p>
+            <h3 className="font-black text-sm text-white mt-0.5">
               Personalizar Impresión
             </h3>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4 space-y-5">
-            
-            {/* 1. Selector de Papel */}
-            <div className="space-y-2">
-              <span className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider">
-                Tamaño de Papel
-              </span>
-              <div className="flex bg-[#252528] p-1 rounded-2xl border border-white/[0.06]">
+          <div className="flex-1 overflow-y-auto p-5 space-y-5 scrollbar-none">
+            {/* Control de Páginas: 1 página vs Automático */}
+            <div className="p-3.5 rounded-2xl bg-[#141414] border border-white/[0.07] space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold text-white flex items-center gap-1.5">
+                  {estimatedPages === 1 ? (
+                    <CheckCircle2 size={14} className="text-[#34D399]" />
+                  ) : (
+                    <AlertTriangle size={14} className="text-amber-400" />
+                  )}
+                  <span>{estimatedPages === 1 ? 'Cabe en 1 página' : `Ocupa ${estimatedPages} páginas`}</span>
+                </span>
                 <button
-                  onClick={() => setPaper('letter')}
-                  className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                    paper === 'letter' ? 'bg-white text-[#141416] shadow-xs' : 'text-neutral-400 hover:text-white'
+                  type="button"
+                  onClick={() => {
+                    if (forceOnePage) {
+                      setForceOnePage(false);
+                    } else {
+                      handleFitOnePage();
+                    }
+                  }}
+                  className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${
+                    forceOnePage
+                      ? 'bg-[#34D399] text-black'
+                      : 'bg-[#222222] text-white hover:bg-[#2E2E2E]'
                   }`}
                 >
-                  Carta (US Letter)
-                </button>
-                <button
-                  onClick={() => setPaper('a4')}
-                  className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                    paper === 'a4' ? 'bg-white text-[#141416] shadow-xs' : 'text-neutral-400 hover:text-white'
-                  }`}
-                >
-                  A4
+                  {forceOnePage ? '1 Pág. Activo' : 'Forzar 1 Pág.'}
                 </button>
               </div>
+              {estimatedPages > 1 && !forceOnePage && (
+                <p className="text-[10px] text-[#8A8A8A] leading-relaxed">
+                  Reduce la fuente punto por punto o pulsa <strong className="text-white">Forzar 1 Pág.</strong> para imprimir todo en una sola hoja.
+                </p>
+              )}
             </div>
 
-            {/* 2. Tamaño de Letra */}
+            {/* 1. Formato de Papel (Carta, A4, Oficio, Legal, A5) */}
             <div className="space-y-2">
-              <span className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider">
-                Tamaño del Texto
+              <span className="text-[10px] font-bold text-[#8A8A8A] uppercase tracking-wider">
+                Formato de Papel
               </span>
-              <div className="flex bg-[#252528] p-1 rounded-2xl border border-white/[0.06]">
-                {(['pequeño', 'normal', 'grande'] as TextSize[]).map(t => (
+              <div className="grid grid-cols-3 gap-1.5">
+                {(['letter', 'a4', 'oficio', 'legal', 'a5'] as PaperSize[]).map(key => (
                   <button
-                    key={t}
-                    onClick={() => setTextSize(t)}
-                    className={`flex-1 py-1.5 rounded-xl text-xs font-bold capitalize transition-all ${
-                      textSize === t ? 'bg-white text-[#141416] shadow-xs' : 'text-neutral-400 hover:text-white'
+                    key={key}
+                    type="button"
+                    onClick={() => setPaper(key)}
+                    className={`py-2 px-2 rounded-xl text-xs font-bold transition-all border ${
+                      paper === key
+                        ? 'bg-[#E5E5E5] text-black border-transparent shadow-xs'
+                        : 'bg-[#151515] text-[#9A9A9A] border-white/[0.06] hover:text-white hover:bg-[#1E1E1E]'
                     }`}
                   >
-                    {t}
+                    {PAPER[key].label}
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* 3. Interruptores de Secciones */}
+            {/* 2. Tamaño de Fuente punto por punto (- [11 pt] +) + atajos */}
             <div className="space-y-2">
-              <span className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider">
-                Secciones en el Papel
-              </span>
-              <div className="bg-[#252528] rounded-2xl border border-white/[0.06] divide-y divide-white/[0.05]">
-                
-                <button
-                  onClick={() => toggleSection('mainVerse')}
-                  className="w-full flex items-center justify-between p-3 text-left hover:bg-white/[0.02]"
-                >
-                  <div className="flex items-center gap-2">
-                    <BookOpen size={14} className="text-[#E03126]" />
-                    <span className="text-xs font-semibold text-white">Pasaje Central</span>
-                  </div>
-                  <span className={`w-9 h-5 rounded-full p-0.5 transition-colors ${sections.mainVerse ? 'bg-[#34C759]' : 'bg-[#3A3A3E]'}`}>
-                    <span className={`block w-4 h-4 rounded-full bg-white transition-transform ${sections.mainVerse ? 'translate-x-4' : ''}`} />
-                  </span>
-                </button>
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold text-[#8A8A8A] uppercase tracking-wider">
+                  Tamaño de Fuente
+                </span>
+                <span className="text-[10px] font-mono text-[#34D399] font-bold">
+                  {fontSizePt} pt
+                </span>
+              </div>
 
+              {/* Stepper numérico punto por punto */}
+              <div className="flex items-center bg-[#151515] rounded-xl p-1 border border-white/[0.07]">
                 <button
-                  onClick={() => toggleSection('outline')}
-                  className="w-full flex items-center justify-between p-3 text-left hover:bg-white/[0.02]"
+                  type="button"
+                  onClick={() => setFontSizePt(pt => Math.max(7, pt - 1))}
+                  className="w-9 h-8 rounded-lg flex items-center justify-center text-white bg-[#202020] hover:bg-[#2C2C2C] active:scale-95 transition-all"
+                  title="Reducir 1 punto"
                 >
-                  <div className="flex items-center gap-2">
-                    <ListOrdered size={14} className="text-neutral-400" />
-                    <span className="text-xs font-semibold text-white">
-                      Bosquejo ({study.outlinePoints.length})
-                    </span>
-                  </div>
-                  <span className={`w-9 h-5 rounded-full p-0.5 transition-colors ${sections.outline ? 'bg-[#34C759]' : 'bg-[#3A3A3E]'}`}>
-                    <span className={`block w-4 h-4 rounded-full bg-white transition-transform ${sections.outline ? 'translate-x-4' : ''}`} />
-                  </span>
+                  <Minus size={14} />
                 </button>
+                <span className="flex-1 text-center font-mono text-sm font-black text-white">
+                  {fontSizePt} <span className="text-[10px] font-semibold text-[#8A8A8A]">pt</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setFontSizePt(pt => Math.min(20, pt + 1))}
+                  className="w-9 h-8 rounded-lg flex items-center justify-center text-white bg-[#202020] hover:bg-[#2C2C2C] active:scale-95 transition-all"
+                  title="Aumentar 1 punto"
+                >
+                  <Plus size={14} />
+                </button>
+              </div>
 
-                <button
-                  onClick={() => toggleSection('relatedVerses')}
-                  className="w-full flex items-center justify-between p-3 text-left hover:bg-white/[0.02]"
-                >
-                  <div className="flex items-center gap-2">
-                    <Bookmark size={14} className="text-neutral-400" />
-                    <span className="text-xs font-semibold text-white">
-                      Citas de Apoyo ({study.relatedVerses.length})
-                    </span>
-                  </div>
-                  <span className={`w-9 h-5 rounded-full p-0.5 transition-colors ${sections.relatedVerses ? 'bg-[#34C759]' : 'bg-[#3A3A3E]'}`}>
-                    <span className={`block w-4 h-4 rounded-full bg-white transition-transform ${sections.relatedVerses ? 'translate-x-4' : ''}`} />
-                  </span>
-                </button>
-
-                <button
-                  onClick={() => toggleSection('notes')}
-                  className="w-full flex items-center justify-between p-3 text-left hover:bg-white/[0.02]"
-                >
-                  <div className="flex items-center gap-2">
-                    <FileText size={14} className="text-neutral-400" />
-                    <span className="text-xs font-semibold text-white">Notas Exegéticas</span>
-                  </div>
-                  <span className={`w-9 h-5 rounded-full p-0.5 transition-colors ${sections.notes ? 'bg-[#34C759]' : 'bg-[#3A3A3E]'}`}>
-                    <span className={`block w-4 h-4 rounded-full bg-white transition-transform ${sections.notes ? 'translate-x-4' : ''}`} />
-                  </span>
-                </button>
-
-                <button
-                  onClick={() => toggleSection('quickNotes')}
-                  className="w-full flex items-center justify-between p-3 text-left hover:bg-white/[0.02]"
-                >
-                  <div className="flex items-center gap-2">
-                    <StickyNote size={14} className="text-neutral-400" />
-                    <span className="text-xs font-semibold text-white">
-                      Avisos ({activeQuickNotes.length})
-                    </span>
-                  </div>
-                  <span className={`w-9 h-5 rounded-full p-0.5 transition-colors ${sections.quickNotes ? 'bg-[#34C759]' : 'bg-[#3A3A3E]'}`}>
-                    <span className={`block w-4 h-4 rounded-full bg-white transition-transform ${sections.quickNotes ? 'translate-x-4' : ''}`} />
-                  </span>
-                </button>
+              {/* Atajos rápidos de tamaño */}
+              <div className="grid grid-cols-3 gap-1 bg-[#151515] p-1 rounded-xl border border-white/[0.06]">
+                {([
+                  { label: 'Pequeño', pt: 9 },
+                  { label: 'Normal', pt: 11 },
+                  { label: 'Grande', pt: 13 },
+                ] as const).map(opt => (
+                  <button
+                    key={opt.label}
+                    type="button"
+                    onClick={() => setFontSizePt(opt.pt)}
+                    className={`py-1.5 rounded-lg text-[11px] font-bold transition-all ${
+                      fontSizePt === opt.pt
+                        ? 'bg-[#E5E5E5] text-black'
+                        : 'text-[#8A8A8A] hover:text-white'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
               </div>
             </div>
 
-            {/* 4. Zoom de Previsualización */}
+            {/* 3. Márgenes de Hoja */}
             <div className="space-y-2">
-              <span className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-[#8A8A8A] uppercase tracking-wider">
+                Márgenes ({marginMm} mm)
+              </span>
+              <div className="flex bg-[#151515] p-1 rounded-xl border border-white/[0.07]">
+                {(['estrecho', 'normal', 'amplio'] as MarginMode[]).map(m => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setMarginMode(m)}
+                    className={`flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all ${
+                      marginMode === m
+                        ? 'bg-[#E5E5E5] text-black'
+                        : 'text-[#8A8A8A] hover:text-white'
+                    }`}
+                  >
+                    {MARGINS[m].label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 4. Secciones en el Papel */}
+            <div className="space-y-2">
+              <span className="text-[10px] font-bold text-[#8A8A8A] uppercase tracking-wider">
+                Secciones a Incluir
+              </span>
+              <div className="bg-[#141414] rounded-2xl border border-white/[0.07] divide-y divide-white/[0.06] overflow-hidden">
+                {sectionItems.map(item => {
+                  const active = sections[item.key];
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => toggleSection(item.key)}
+                      className="w-full flex items-center justify-between px-3.5 py-2.5 text-left hover:bg-white/[0.03] transition-colors"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <item.icon
+                          size={14}
+                          className={active ? 'text-[#34D399] flex-shrink-0' : 'text-[#666666] flex-shrink-0'}
+                        />
+                        <span className={`text-xs font-semibold truncate ${active ? 'text-white' : 'text-[#8A8A8A]'}`}>
+                          {item.label}
+                        </span>
+                      </div>
+                      <span
+                        className={`w-9 h-5 rounded-full p-0.5 transition-colors flex-shrink-0 ${
+                          active ? 'bg-[#34D399]' : 'bg-[#2A2A2A]'
+                        }`}
+                      >
+                        <span
+                          className={`block w-4 h-4 rounded-full transition-transform ${
+                            active ? 'translate-x-4 bg-black' : 'bg-[#8A8A8A]'
+                          }`}
+                        />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 5. Zoom en Pantalla */}
+            <div className="space-y-2">
+              <span className="text-[10px] font-bold text-[#8A8A8A] uppercase tracking-wider">
                 Zoom en Pantalla
               </span>
-              <div className="flex items-center bg-[#252528] rounded-2xl p-1 border border-white/[0.06]">
+              <div className="flex items-center bg-[#151515] rounded-xl p-1 border border-white/[0.07]">
                 <button
+                  type="button"
                   onClick={() => setZoom(z => Math.max(50, z - 10))}
-                  className="p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/[0.08]"
+                  className="p-2 rounded-lg text-[#8A8A8A] hover:text-white hover:bg-white/[0.08] transition-colors"
                   title="Alejar"
                 >
                   <ZoomOut size={14} />
@@ -499,8 +662,9 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                   {zoom}%
                 </span>
                 <button
+                  type="button"
                   onClick={() => setZoom(z => Math.min(140, z + 10))}
-                  className="p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/[0.08]"
+                  className="p-2 rounded-lg text-[#8A8A8A] hover:text-white hover:bg-white/[0.08] transition-colors"
                   title="Acercar"
                 >
                   <ZoomIn size={14} />
@@ -509,14 +673,14 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
             </div>
           </div>
 
-          {/* Pie del Panel */}
-          <div className="p-4 border-t border-white/[0.08] bg-[#18181A]">
+          <div className="p-4 border-t border-white/[0.08] bg-[#080808]">
             <button
+              type="button"
               onClick={() => window.print()}
-              className="w-full py-3 rounded-2xl bg-[#E03126] hover:bg-[#C92A20] text-white font-bold text-xs sm:text-sm shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-[#E5E5E5] hover:bg-white text-black font-bold text-xs sm:text-sm shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2"
             >
               <Printer size={15} />
-              <span>Imprimir Documento</span>
+              <span>Imprimir ({estimatedPages === 1 ? '1 página' : `${estimatedPages} págs.`})</span>
             </button>
           </div>
         </aside>

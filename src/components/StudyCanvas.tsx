@@ -925,7 +925,32 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             style={{ fontSize: `calc(0.92rem * ${fontScale / 100})` }}
           >
             {study.detailedNotes?.trim() ? (
-              <MarkdownRenderer content={study.detailedNotes} />
+              <MarkdownRenderer
+                content={study.detailedNotes}
+                onVerseLinkClick={(target) => {
+                  if (target === 'principal' && study.mainVerse?.reference) {
+                    setProjectedItem({
+                      id: 'main',
+                      kind: 'verse',
+                      label: `Pasaje Central · ${study.mainVerse.version}`,
+                      title: study.mainVerse.reference,
+                      body: study.mainVerse.text,
+                    });
+                  } else if (target.startsWith('cita:')) {
+                    const num = parseInt(target.split(':')[1], 10);
+                    const verse = study.relatedVerses[num - 1];
+                    if (verse) {
+                      setProjectedItem({
+                        id: verse.id,
+                        kind: 'verse',
+                        label: `Versículo Complementario #${num} · ${verse.version}`,
+                        title: verse.reference,
+                        body: verse.text,
+                      });
+                    }
+                  }
+                }}
+              />
             ) : (
               <div className="py-6 text-center text-xs text-[#8E8E93]">
                 Toca aquí para escribir exégesis, tablas, listas o usar comandos con <code className="font-mono text-[#34D399]">/</code>.
