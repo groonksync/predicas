@@ -323,6 +323,21 @@ export const App: React.FC = () => {
     }
   };
 
+  const handleAddMultipleVersesToCurrentStudy = (verses: BibleVerse[]) => {
+    if (!currentStudy || verses.length === 0) return;
+    if (isVerseModalForMain) {
+      handleUpdateStudy({
+        ...currentStudy,
+        mainVerse: verses[0]
+      });
+    } else {
+      handleUpdateStudy({
+        ...currentStudy,
+        relatedVerses: [...currentStudy.relatedVerses, ...verses]
+      });
+    }
+  };
+
   const handleSelectTopic = (topicId: string) => {
     setActiveTopicId(topicId);
     const studies = studiesMap[topicId] || [];
@@ -453,6 +468,7 @@ export const App: React.FC = () => {
         isOpen={verseModalOpen}
         onClose={() => setVerseModalOpen(false)}
         onAddVerse={handleAddVerseToCurrentStudy}
+        onAddMultipleVerses={handleAddMultipleVersesToCurrentStudy}
         isMainVerse={isVerseModalForMain}
       />
 
