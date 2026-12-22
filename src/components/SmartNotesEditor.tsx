@@ -408,7 +408,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           <button
             type="button"
             onClick={() => wrapSelection('==', '==', 'texto remarcado')}
-            className="px-2 py-1 rounded-full bg-[#38BDF8]/45 hover:bg-[#38BDF8]/75 text-[#082F49] dark:bg-[#38BDF8]/20 dark:hover:bg-[#38BDF8]/32 dark:text-[#38BDF8] flex items-center gap-1 text-[11px] font-bold transition-colors"
+            className="px-2 py-1 rounded-full bg-[#FBBF24]/45 hover:bg-[#FBBF24]/75 text-[#451A03] dark:bg-[#FBBF24]/20 dark:hover:bg-[#FBBF24]/32 dark:text-[#FBBF24] flex items-center gap-1 text-[11px] font-bold transition-colors"
             title="Remarcar texto (==texto==)"
           >
             <Highlighter size={12} />
@@ -467,7 +467,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           <button
             type="button"
             onClick={() => setShowVersePicker(prev => !prev)}
-            className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F3F5] hover:bg-[#E6E8EC] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-[#38BDF8] border border-black/[0.05] dark:border-[#38BDF8]/25 flex items-center gap-1 transition-all"
+            className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F3F5] hover:bg-[#E6E8EC] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-[#FBBF24] border border-black/[0.05] dark:border-[#FBBF24]/25 flex items-center gap-1 transition-all"
             title="Insertar pasaje principal o versículos complementarios"
           >
             <BookOpen size={12} />
@@ -487,7 +487,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
                   onClick={() => insertAtCursor(cmd.snippet)}
                   className="w-full flex items-start gap-2.5 px-2.5 py-2 rounded-[12px] hover:bg-[var(--sn-surface-2)] text-left transition-colors"
                 >
-                  <cmd.icon size={14} className="mt-0.5 text-[#38BDF8] flex-shrink-0" />
+                  <cmd.icon size={14} className="mt-0.5 text-[#FBBF24] flex-shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold text-[var(--sn-text-strong)] truncate">
@@ -514,7 +514,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           rows={rows}
-          className="w-full text-xs sm:text-sm font-sans leading-relaxed text-[#1C1C1E] dark:text-neutral-100 bg-[#F6F7F9] dark:bg-[#161616] border border-black/[0.04] dark:border-white/[0.06] p-4 rounded-2xl outline-none focus:border-black/20 dark:focus:border-[#38BDF8]/40 resize-y transition-colors"
+          className="w-full text-xs sm:text-sm font-sans leading-relaxed text-[#1C1C1E] dark:text-neutral-100 bg-[#F6F7F9] dark:bg-[#161616] border border-black/[0.04] dark:border-white/[0.06] p-4 rounded-2xl outline-none focus:border-black/20 dark:focus:border-[#FBBF24]/40 resize-y transition-colors"
           placeholder={placeholder}
           autoFocus={autoFocus}
         />
@@ -548,13 +548,13 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
                   <cmd.icon
                     size={14}
                     className={`mt-0.5 flex-shrink-0 ${
-                      cmd.category === 'versiculos' ? 'text-[#38BDF8]' : 'opacity-70'
+                      cmd.category === 'versiculos' ? 'text-[#FBBF24]' : 'opacity-70'
                     }`}
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold truncate">{cmd.label}</span>
-                      <span className={`text-[10px] font-mono flex-shrink-0 ${active ? 'text-[#38BDF8]' : 'text-[#8E8E93]'}`}>
+                      <span className={`text-[10px] font-mono flex-shrink-0 ${active ? 'text-[#FBBF24]' : 'text-[#8E8E93]'}`}>
                         {cmd.trigger}
                       </span>
                     </div>
@@ -570,7 +570,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
       </div>
 
       <p className="text-[10px] text-[#8E8E93] flex items-center gap-1.5 px-1">
-        <span className="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] font-mono font-bold text-[#1C1C1E] dark:text-[#38BDF8]">
+        <span className="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] font-mono font-bold text-[#1C1C1E] dark:text-[#FBBF24]">
           /
         </span>
         <span>

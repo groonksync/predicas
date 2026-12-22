@@ -9,5 +9,5 @@
     stroke-linejoin="round"
   />
   <!-- Subtle celestial ribbon bookmark -->
-  <path d="M38.5 19.2V31.5L41.5 29.3L44.5 31.5V19.6" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M38.5 19.2V31.5L41.5 29.3L44.5 31.5V19.6" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

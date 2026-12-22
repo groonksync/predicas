@@ -40,7 +40,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({
     >
       {/* Cabecera */}
       <div
-        className="flex items-center justify-between gap-3 px-5 sm:px-8 py-3.5 bg-[#111113] border-b border-[#202023] text-[#f4f4f5] flex-shrink-0"
+        className="flex items-center justify-between gap-3 px-4 sm:px-8 pt-[max(0.875rem,env(safe-area-inset-top,0px))] pb-3.5 bg-[#111113] border-b border-[#202023] text-[#f4f4f5] flex-shrink-0"
         onClick={(e) => e.stopPropagation()}
       >
         <h3 className="text-xs sm:text-sm font-bold truncate">{title}</h3>
@@ -70,7 +70,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             download={title || 'imagen'}
-            className="w-9 h-9 text-white/75 hover:text-white rounded-full bg-[#171719] border border-[#2c2c31] hover:border-[#38BDF8] flex items-center justify-center transition-colors"
+            className="w-9 h-9 text-white/75 hover:text-white rounded-full bg-[#171719] border border-[#2c2c31] hover:border-[#FBBF24] flex items-center justify-center transition-colors"
             title="Descargar imagen"
           >
             <Download size={15} />
@@ -79,7 +79,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#38BDF8] text-[#082F49] hover:bg-[#7DD3FC] active:scale-95 transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#FBBF24] text-[#451A03] hover:bg-[#FDE68A] active:scale-95 transition-all"
             title="Cerrar visor"
           >
             <X size={14} />
