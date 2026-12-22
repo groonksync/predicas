@@ -379,13 +379,13 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const renderMainHero = () => {
     const v = study.mainVerse;
     return (
-      <section className="sn-hero-card relative overflow-hidden p-6 sm:p-8 transition-colors duration-200">
-        <div className="relative space-y-5">
+      <section className="sn-hero-card relative overflow-hidden p-5 sm:p-8 transition-colors duration-200">
+        <div className="relative space-y-4 sm:space-y-5">
           {/* Cabecera: etiqueta, referencia y acciones */}
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0">
+          <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-[#163a1c] text-white dark:bg-[#a5ec6d]/15 dark:text-[#a5ec6d] dark:border dark:border-[#a5ec6d]/30">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-[#2e2459] text-white dark:bg-[#f6d55c]/15 dark:text-[#f6d55c] dark:border dark:border-[#f6d55c]/30">
                   <BookOpen size={11} />
                   Pasaje principal
                 </span>
@@ -393,18 +393,18 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   {v.version}
                 </span>
               </div>
-              <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] leading-tight">
+              <h2 className="mt-2 sm:mt-2.5 text-[22px] sm:text-3xl font-extrabold tracking-[-0.03em] leading-tight">
                 {v.reference || 'Sin pasaje asignado'}
               </h2>
             </div>
 
-            <div className="sn-hero-sub flex items-center gap-1 flex-shrink-0 p-1 rounded-full">
+            <div className="sn-hero-sub flex items-center gap-0.5 sm:gap-1 flex-shrink-0 p-1 rounded-full">
               <button
                 type="button"
                 onClick={() => setShowChapterContext(!showChapterContext)}
                 className={`p-2 rounded-full transition-colors ${
                   showChapterContext
-                    ? 'bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210]'
+                    ? 'bg-[#2e2459] text-white dark:bg-[#f6d55c] dark:text-[#1c1403]'
                     : 'opacity-80 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10'
                 }`}
                 title="Leer el capítulo completo"
@@ -450,7 +450,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
           {/* Texto bíblico escalable */}
           <div className="flex gap-4">
-            <span className="w-1 rounded-full bg-[#163a1c] dark:bg-[#a5ec6d] flex-shrink-0" />
+            <span className="w-1 rounded-full bg-[#2e2459] dark:bg-[#f6d55c] flex-shrink-0" />
             <p
               className="font-serif leading-[1.6] select-text"
               style={{ fontSize: `calc(1.3rem * ${fontScale / 100})` }}
@@ -494,7 +494,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                           className={`px-2.5 py-1 rounded-full text-[10px] font-bold flex-shrink-0 transition-all ${
                             added
                               ? 'bg-black/10 dark:bg-white/10 opacity-60'
-                              : 'opacity-0 group-hover:opacity-100 bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210]'
+                              : 'opacity-0 group-hover:opacity-100 bg-[#2e2459] text-white dark:bg-[#f6d55c] dark:text-[#1c1403]'
                           }`}
                         >
                           {added ? 'En citas' : '+ Cita'}
@@ -694,7 +694,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             <span>{study.mainVerse.reference}</span>
             <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
               isMainActive
-                ? 'bg-[#123117]/15 text-[#123117]'
+                ? 'bg-[#241a05]/15 text-[#241a05]'
                 : 'bg-[var(--sn-surface)] text-[var(--sn-muted)] border border-[var(--sn-border)]'
             }`}>Base</span>
           </button>
@@ -1016,23 +1016,25 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 >
               {isEditing ? (
                 <div className="space-y-3 animate-fadeIn">
-                  <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-[10px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] text-xs font-bold flex items-center justify-center flex-shrink-0 tabular-nums">
-                      {point.number}
-                    </span>
-                    <input
-                      type="text"
-                      value={point.title}
-                      onChange={(e) => handleUpdatePoint(point.id, { title: e.target.value })}
-                      className="flex-1 bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] px-3.5 py-2 rounded-[12px] text-sm font-bold text-[var(--sn-text-strong)] outline-none transition-colors"
-                      placeholder="Título del punto..."
-                      autoFocus
-                    />
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <div className="flex items-center gap-2 flex-1">
+                      <span className="w-7 h-7 rounded-[10px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] text-xs font-bold flex items-center justify-center flex-shrink-0 tabular-nums">
+                        {point.number}
+                      </span>
+                      <input
+                        type="text"
+                        value={point.title}
+                        onChange={(e) => handleUpdatePoint(point.id, { title: e.target.value })}
+                        className="flex-1 bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] px-3.5 py-2 rounded-[12px] text-sm font-bold text-[var(--sn-text-strong)] outline-none transition-colors"
+                        placeholder="Título del punto..."
+                        autoFocus
+                      />
+                    </div>
                     <input
                       type="text"
                       value={point.scriptureRef || ''}
                       onChange={(e) => handleUpdatePoint(point.id, { scriptureRef: e.target.value })}
-                      className="w-36 sm:w-44 bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] px-3 py-2 rounded-[12px] text-xs font-mono text-[var(--sn-text)] outline-none transition-colors"
+                      className="w-full sm:w-44 bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] px-3 py-2 rounded-[12px] text-xs font-mono text-[var(--sn-text)] outline-none transition-colors"
                       placeholder="Cita (ej. Ro 8:28)"
                     />
                   </div>
@@ -1055,7 +1057,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 </div>
               ) : (
                 <>
-                  <div className="flex items-start justify-between gap-2.5">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-2.5">
                     <div
                       onClick={() => setEditingPointId(point.id)}
                       className="flex items-start gap-3 cursor-pointer flex-1 min-w-0"
@@ -1064,7 +1066,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                         {point.number}
                       </span>
                       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0 pt-0.5">
-                        <h4 className="text-sm sm:text-base font-bold text-[var(--sn-text-strong)] leading-snug">
+                        <h4 className="text-[15px] sm:text-base font-bold text-[var(--sn-text-strong)] leading-snug">
                           {point.title.replace(/^\d+\.\s*/, '')}
                         </h4>
                         {point.scriptureRef && (
@@ -1075,32 +1077,32 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                    <div className="flex items-center justify-end gap-1 opacity-100 sm:opacity-75 sm:group-hover:opacity-100 transition-opacity flex-shrink-0 pt-0.5 sm:pt-0">
                       <button
                         type="button"
                         onClick={() => handleMovePoint(idx, 'up')}
                         disabled={idx === 0}
-                        className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] disabled:opacity-25"
+                        className="p-2 sm:p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] disabled:opacity-25"
                         title="Subir punto"
                       >
-                        <ChevronUp size={14} />
+                        <ChevronUp size={15} className="sm:w-[14px] sm:h-[14px]" />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleMovePoint(idx, 'down')}
                         disabled={idx === study.outlinePoints.length - 1}
-                        className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] disabled:opacity-25"
+                        className="p-2 sm:p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] disabled:opacity-25"
                         title="Bajar punto"
                       >
-                        <ChevronDown size={14} />
+                        <ChevronDown size={15} className="sm:w-[14px] sm:h-[14px]" />
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditingPointId(point.id)}
-                        className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
+                        className="p-2 sm:p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
                         title="Editar punto"
                       >
-                        <Edit2 size={13} />
+                        <Edit2 size={14} className="sm:w-[13px] sm:h-[13px]" />
                       </button>
                       <button
                         type="button"
@@ -1111,18 +1113,18 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                           title: point.title,
                           body: point.content
                         })}
-                        className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
+                        className="p-2 sm:p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
                         title="Proyectar punto a pantalla completa"
                       >
-                        <Maximize2 size={13} />
+                        <Maximize2 size={14} className="sm:w-[13px] sm:h-[13px]" />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDeletePoint(point.id)}
-                        className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-coral)]"
+                        className="p-2 sm:p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-coral)]"
                         title="Eliminar punto"
                       >
-                        <Trash2 size={13} />
+                        <Trash2 size={14} className="sm:w-[13px] sm:h-[13px]" />
                       </button>
                     </div>
                   </div>
@@ -1130,7 +1132,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   {point.content && (
                     <p
                       onClick={() => setEditingPointId(point.id)}
-                      className="text-[var(--sn-muted)] leading-relaxed pl-10 cursor-pointer"
+                      className="text-[var(--sn-muted)] leading-relaxed pl-0 sm:pl-10 cursor-pointer"
                       style={{ fontSize: `calc(0.9rem * ${fontScale / 100})` }}
                     >
                       {point.content}
@@ -1152,18 +1154,18 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const hasRightCol = modules.citas || modules.notas;
 
   return (
-    <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-5 pb-28 mx-auto w-full max-w-[1720px] transition-all duration-200 font-sans select-none">
+    <main className="flex-1 overflow-y-auto px-3.5 sm:px-6 lg:px-8 pt-3.5 sm:py-5 pb-[calc(6.75rem+env(safe-area-inset-bottom,0px))] sm:pb-28 mx-auto w-full max-w-[1720px] transition-all duration-200 font-sans select-none">
       
-      {/* 1. CABECERA BENTO ESTILO FINANZAS */}
-      <div className="mb-4">
+      {/* 1. CABECERA BENTO (iOS 27 en smartphone, intacta en escritorio) */}
+      <div className="mb-3.5 sm:mb-4">
         {isEditingHeader ? (
-          <div className="sn-card space-y-3 p-5 animate-scaleIn">
+          <div className="sn-card space-y-3 p-4 sm:p-5 animate-scaleIn">
             <input
               type="text"
               value={study.title}
               onChange={(e) => onUpdateStudy({ ...study, title: e.target.value })}
               placeholder="Título del mensaje..."
-              className="sn-input w-full text-2xl font-bold p-3.5"
+              className="sn-input w-full text-xl sm:text-2xl font-bold p-3.5"
             />
             <input
               type="text"
@@ -1182,12 +1184,12 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             </div>
           </div>
         ) : (
-          <header className="sn-card px-5 sm:px-6 py-4 sm:py-5 space-y-4 transition-colors duration-200">
+          <header className="sn-card p-4 sm:px-6 sm:py-5 space-y-3.5 sm:space-y-4 transition-colors duration-200">
             {/* Fila superior: Estado de fecha + Controles agrupados */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3.5 border-b border-[var(--sn-border)]">
-              <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 sm:pb-3.5 border-b border-[var(--sn-border)]">
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <span
-                  className={`text-[11px] font-bold px-3 py-1 rounded-full inline-flex items-center gap-2 ${
+                  className={`text-[11px] font-bold px-2.5 sm:px-3 py-1 rounded-full inline-flex items-center gap-1.5 sm:gap-2 ${
                     dateInfo.tone === 'hoy' || dateInfo.tone === 'proxima'
                       ? 'sn-live-chip'
                       : 'bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-muted)]'
@@ -1198,11 +1200,11 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                     <span className="w-1.5 h-1.5 rounded-full bg-[var(--sn-emerald)] dark:bg-[var(--sn-lime)] flex-shrink-0" />
                   )}
                   <Calendar size={12} className="opacity-75 flex-shrink-0" />
-                  <span>{dateInfo.weekday ? `${dateInfo.weekday}, ${dateInfo.long}` : study.date}</span>
-                  <span className="opacity-70 font-medium">· {dateInfo.message}</span>
+                  <span className="truncate max-w-[205px] sm:max-w-none">{dateInfo.weekday ? `${dateInfo.weekday}, ${dateInfo.long}` : study.date}</span>
+                  <span className="hidden sm:inline opacity-70 font-medium">· {dateInfo.message}</span>
                 </span>
 
-                <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-muted)] inline-flex items-center gap-1 tabular-nums" title="Duración estimada">
+                <span className="text-[11px] font-semibold px-2.5 sm:px-3 py-1 rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-muted)] inline-flex items-center gap-1 tabular-nums" title="Duración estimada">
                   <Clock size={11} className="opacity-75" />
                   <span>~{estimatedMinutes} min</span>
                 </span>
@@ -1215,7 +1217,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               </div>
 
               {/* Grupo derecho: Zoom + Acciones del estudio + Panel Lateral */}
-              <div className="flex items-center gap-2 flex-wrap">
+              <div className="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 flex-wrap">
                 {!isMainActive && (
                   <button
                     onClick={() => setActiveVerseId('main')}
@@ -1229,10 +1231,10 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 <div className="flex items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] rounded-full p-0.5 text-xs">
                   <button
                     onClick={() => setFontScale(Math.max(85, fontScale - 10))}
-                    className="px-2.5 py-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-full transition-colors"
+                    className="px-2 sm:px-2.5 py-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-full transition-colors"
                     title="Reducir tamaño de texto"
                   >
-                    <ZoomOut size={12} className="inline mr-0.5" />
+                    <ZoomOut size={12} className="hidden sm:inline mr-0.5" />
                     <span>A-</span>
                   </button>
                   <span className="px-1.5 text-[11px] font-mono font-bold text-[var(--sn-text-strong)] tabular-nums">
@@ -1240,10 +1242,10 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   </span>
                   <button
                     onClick={() => setFontScale(Math.min(165, fontScale + 10))}
-                    className="px-2.5 py-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-full transition-colors"
+                    className="px-2 sm:px-2.5 py-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-full transition-colors"
                     title="Aumentar tamaño de texto"
                   >
-                    <ZoomIn size={12} className="inline mr-0.5" />
+                    <ZoomIn size={12} className="hidden sm:inline mr-0.5" />
                     <span>A+</span>
                   </button>
                 </div>
@@ -1252,7 +1254,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 <div className="flex items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] rounded-full p-0.5">
                   <button
                     onClick={() => setIsEditingHeader(true)}
-                    className="p-1.5 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface)] transition-colors"
+                    className="p-2 sm:p-1.5 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface)] transition-colors"
                     title="Editar título y subtítulo"
                   >
                     <Edit2 size={13} />
@@ -1260,7 +1262,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   {onToggleArchiveStudy && (
                     <button
                       onClick={() => onToggleArchiveStudy(study.id)}
-                      className="p-1.5 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface)] transition-colors"
+                      className="p-2 sm:p-1.5 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface)] transition-colors"
                       title={study.isArchived ? "Restaurar prédica" : "Archivar prédica"}
                     >
                       {study.isArchived ? <ArchiveRestore size={13} /> : <Archive size={13} />}
@@ -1269,7 +1271,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   {onDeleteStudy && (
                     <button
                       onClick={() => setShowDeleteConfirm(true)}
-                      className="p-1.5 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-coral)] hover:bg-[var(--sn-coral)]/10 transition-colors"
+                      className="p-2 sm:p-1.5 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-coral)] hover:bg-[var(--sn-coral)]/10 transition-colors"
                       title="Eliminar prédica"
                     >
                       <Trash2 size={13} />
@@ -1280,7 +1282,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 {onToggleOutline && (
                   <button
                     onClick={onToggleOutline}
-                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 active:scale-95 whitespace-nowrap ${
+                    className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 active:scale-95 whitespace-nowrap ${
                       isOutlineOpen
                         ? 'sn-btn-primary'
                         : 'sn-btn-sec'
@@ -1288,39 +1290,40 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                     title={isOutlineOpen ? "Ocultar panel lateral de apuntes" : "Mostrar panel lateral de apuntes"}
                   >
                     <PanelRight size={13} />
-                    <span>{isOutlineOpen ? 'Ocultar Panel' : 'Panel Lateral'}</span>
+                    <span className="sm:hidden">Notas</span>
+                    <span className="hidden sm:inline">{isOutlineOpen ? 'Ocultar Panel' : 'Panel Lateral'}</span>
                   </button>
                 )}
               </div>
             </div>
 
-            {/* Fila inferior: Título, subtítulo y mini-cuadros de resumen estilo Finanzas */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            {/* Fila inferior: Título, subtítulo y mini-cuadros de resumen */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3.5 sm:gap-4">
               <div className="min-w-0">
-                <h1 className="text-2xl sm:text-[29px] font-bold text-[var(--sn-text-strong)] tracking-[-0.03em] leading-tight">
+                <h1 className="text-[22px] sm:text-[29px] font-bold text-[var(--sn-text-strong)] tracking-[-0.03em] leading-[1.2] sm:leading-tight">
                   {study.title}
                 </h1>
                 {study.subtitle && (
-                  <p className="text-xs sm:text-[13.5px] text-[var(--sn-muted)] font-normal mt-1 leading-relaxed">
+                  <p className="text-[13px] sm:text-[13.5px] text-[var(--sn-muted)] font-normal mt-1 leading-relaxed">
                     {study.subtitle}
                   </p>
                 )}
               </div>
 
-              {/* Resumen rápido en cuadros anidados estilo Finanzas */}
-              <div className="flex items-center gap-2 flex-wrap flex-shrink-0 text-[11px] font-semibold">
+              {/* Resumen rápido en cuadros anidados (proporcionado en iPhone, flex en escritorio) */}
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap flex-shrink-0 text-[11px] font-semibold">
                 {study.mainVerse?.reference && (
-                  <span className="sn-tile inline-flex items-center gap-1.5 px-3 py-1.5 text-[var(--sn-text-strong)] font-bold">
-                    <BookOpen size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
+                  <span className="sn-tile inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[var(--sn-text-strong)] font-bold">
+                    <BookOpen size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
                     <span>{study.mainVerse.reference}</span>
                   </span>
                 )}
-                <span className="sn-tile inline-flex items-center gap-1.5 px-3 py-1.5 text-[var(--sn-muted)] tabular-nums">
-                  <Bookmark size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
+                <span className="sn-tile inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[var(--sn-muted)] tabular-nums">
+                  <Bookmark size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
                   <span>{study.relatedVerses.length} citas</span>
                 </span>
-                <span className="sn-tile inline-flex items-center gap-1.5 px-3 py-1.5 text-[var(--sn-muted)] tabular-nums">
-                  <ListOrdered size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
+                <span className="sn-tile inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[var(--sn-muted)] tabular-nums">
+                  <ListOrdered size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
                   <span>{study.outlinePoints.length} pts</span>
                 </span>
               </div>
@@ -1329,8 +1332,8 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
         )}
       </div>
 
-      {/* 2. BARRA ÚNICA DE BÚSQUEDA INSTANTÁNEA Y VISTAS (Pills estilo Finanzas) */}
-      <div className={`mb-5 p-2.5 rounded-[20px] bg-[var(--sn-surface)] border border-[var(--sn-border)] flex flex-col ${isOutlineOpen ? '2xl:flex-row 2xl:items-center' : 'xl:flex-row xl:items-center'} items-stretch gap-2.5 w-full`}>
+      {/* 2. BARRA ÚNICA DE BÚSQUEDA INSTANTÁNEA Y VISTAS (Segmented Control iOS en móvil, pills en escritorio) */}
+      <div className={`mb-4 sm:mb-5 p-2.5 rounded-[22px] sm:rounded-[20px] bg-[var(--sn-surface)] border border-[var(--sn-border)] flex flex-col ${isOutlineOpen ? '2xl:flex-row 2xl:items-center' : 'xl:flex-row xl:items-center'} items-stretch gap-2.5 w-full`}>
         {/* Buscador instantáneo estilo pill */}
         <div className="relative flex-1 min-w-[200px]">
           <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--sn-dim)]" />
@@ -1338,8 +1341,8 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             type="text"
             value={canvasQuery}
             onChange={(e) => setCanvasQuery(e.target.value)}
-            placeholder="Buscar punto del bosquejo o versículo al instante..."
-            className="w-full pl-9 pr-8 py-2 text-xs rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] outline-none transition-colors"
+            placeholder="Buscar bosquejo o versículo..."
+            className="w-full pl-9 pr-8 py-2.5 sm:py-2 text-xs rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] outline-none transition-colors"
           />
           {canvasQuery && (
             <button
@@ -1348,14 +1351,14 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
               title="Limpiar búsqueda"
             >
-              <X size={12} />
+              <X size={14} className="sm:w-[12px] sm:h-[12px]" />
             </button>
           )}
         </div>
 
-        {/* Enfoques rápidos (pill lima activo) + interruptores de módulos */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-full text-[11px] font-semibold">
+        {/* Enfoques rápidos (iOS Segmented Control 4-col en móvil) + interruptores de módulos */}
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+          <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-full text-[11px] font-semibold">
             {([
               { key: 'todo', label: 'Todo', icon: Layers },
               { key: 'pasaje-notas', label: 'Exégesis', icon: Sparkles },
@@ -1366,13 +1369,13 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 key={p.key}
                 type="button"
                 onClick={() => applyPreset(p.key)}
-                className={`px-3 py-1 rounded-full transition-all flex items-center gap-1 whitespace-nowrap ${
+                className={`px-1.5 sm:px-3 py-1.5 sm:py-1 rounded-full transition-all flex items-center justify-center gap-1 whitespace-nowrap ${
                   activePreset === p.key
                     ? 'sn-pill-active'
                     : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
                 }`}
               >
-                <p.icon size={12} />
+                <p.icon size={12} className="hidden sm:inline flex-shrink-0" />
                 <span>{p.label}</span>
               </button>
             ))}
@@ -1391,7 +1394,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 key={m.key}
                 type="button"
                 onClick={() => toggleModule(m.key)}
-                className={`px-3 py-1.5 rounded-full transition-all flex items-center gap-1 whitespace-nowrap border tabular-nums ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-full transition-all flex items-center gap-1 whitespace-nowrap border tabular-nums flex-shrink-0 ${
                   modules[m.key]
                     ? 'bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] border-transparent font-bold'
                     : 'bg-transparent border-[var(--sn-border)] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface-2)]'

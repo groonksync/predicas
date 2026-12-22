@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import {
   Bold,
   Italic,
+  Highlighter,
   Heading,
   List,
   ListOrdered,
@@ -173,6 +174,15 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
         category: 'estructura',
         icon: CheckSquare,
         snippet: '\n- [ ] Punto por revisar\n- [ ] Llamado final\n',
+      },
+      {
+        id: 'remarcar',
+        trigger: '/remarcar',
+        label: 'Texto Remarcado',
+        description: 'Resalta una frase clave en tono oro remarcador',
+        category: 'estructura',
+        icon: Highlighter,
+        snippet: '==texto clave remarcado==',
       }
     );
 
@@ -397,6 +407,15 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           </button>
           <button
             type="button"
+            onClick={() => wrapSelection('==', '==', 'texto remarcado')}
+            className="px-2 py-1 rounded-full bg-[#f6d55c]/45 hover:bg-[#f6d55c]/75 text-[#241a05] dark:bg-[#f6d55c]/22 dark:hover:bg-[#f6d55c]/35 dark:text-[#fef08a] flex items-center gap-1 text-[11px] font-bold transition-colors"
+            title="Remarcar texto (==texto==)"
+          >
+            <Highlighter size={12} />
+            <span className="hidden sm:inline">Remarcar</span>
+          </button>
+          <button
+            type="button"
             onClick={() => wrapSelection('\n### ', '\n', 'Subtítulo')}
             className="p-1.5 rounded-full hover:bg-[var(--sn-surface)] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] transition-colors"
             title="Subtítulo"
@@ -530,7 +549,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
                     size={14}
                     className={`mt-0.5 flex-shrink-0 ${
                       active
-                        ? 'text-[#123117]'
+                        ? 'text-[#241a05]'
                         : cmd.category === 'versiculos'
                           ? 'text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]'
                           : 'opacity-70'

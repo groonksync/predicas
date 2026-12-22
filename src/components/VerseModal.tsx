@@ -271,27 +271,32 @@ export const VerseModal: React.FC<VerseModalProps> = ({
   const isCurrentAlreadyQueued = queuedVerses.some(v => v.reference === currentRefString);
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0f172a]/50 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 font-sans select-none">
-      <div className="sn-dialog w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] animate-scaleIn">
+    <div className="fixed inset-0 z-[80] bg-[#0f172a]/50 dark:bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-5 font-sans select-none">
+      <div className="sn-dialog w-full max-w-2xl overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh] rounded-t-[28px] rounded-b-none sm:rounded-[24px] pb-[env(safe-area-inset-bottom,0px)] sm:pb-0 animate-slideUp sm:animate-scaleIn">
         
+        {/* Grabber iOS en móvil */}
+        <div className="pt-2.5 pb-1 sm:hidden flex-shrink-0">
+          <div className="ios-sheet-handle" />
+        </div>
+
         {/* Cabecera del Modal */}
-        <div className="px-6 pt-5 pb-3.5 flex items-center justify-between border-b border-[var(--sn-border)]">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-[11px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] flex items-center justify-center font-bold text-xs">
+        <div className="px-5 sm:px-6 pt-3 sm:pt-5 pb-3.5 flex items-center justify-between border-b border-[var(--sn-border)]">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-[11px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] flex items-center justify-center font-bold text-xs flex-shrink-0">
               <BookOpen size={16} />
             </div>
-            <div>
-              <h3 className="font-bold text-[var(--sn-text-strong)] text-base leading-tight tracking-[-0.02em]">
+            <div className="min-w-0">
+              <h3 className="font-bold text-[var(--sn-text-strong)] text-base leading-tight tracking-[-0.02em] truncate">
                 {isMainVerse ? "Aplicar Pasaje Central" : "Añadir Cita Bíblica"}
               </h3>
-              <span className="text-[11px] text-[var(--sn-muted)] font-medium">
+              <span className="text-[11px] text-[var(--sn-muted)] font-medium block truncate">
                 Biblia Reina Valera 1960 · {isMainVerse ? "Pasaje base del sermón" : "Versículo complementario"}
               </span>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="sn-circle-btn w-9 h-9"
+            className="sn-circle-btn w-9 h-9 flex-shrink-0"
           >
             <X size={15} />
           </button>

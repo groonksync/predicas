@@ -263,7 +263,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
               <span>{study.mainVerse.reference}</span>
               <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase ${
                 currentSelectedVerse?.id === study.mainVerse.id
-                  ? 'bg-[#123117]/15 text-[#123117]'
+                  ? 'bg-[#241a05]/15 text-[#241a05]'
                   : 'bg-[var(--sn-surface-2)] text-[var(--sn-muted)]'
               }`}>
                 Base
@@ -351,19 +351,24 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
   };
 
   return (
-    <aside className="fixed inset-y-0 right-0 z-40 w-full sm:w-[430px] lg:static lg:w-[400px] xl:w-[430px] flex-shrink-0 bg-[var(--sn-surface)] border-l border-[var(--sn-border)] flex flex-col h-full min-h-0 select-none font-sans shadow-2xl lg:shadow-none animate-slideRight">
+    <aside className="fixed inset-x-0 bottom-0 top-[max(1rem,env(safe-area-inset-top,0px))] lg:inset-auto lg:static z-[70] lg:z-40 w-full lg:w-[400px] xl:w-[430px] flex-shrink-0 bg-[var(--sn-surface)] rounded-t-[28px] lg:rounded-none border-t lg:border-t-0 lg:border-l border-[var(--sn-border)] flex flex-col lg:h-full min-h-0 select-none font-sans shadow-2xl lg:shadow-none animate-slideUp lg:animate-none overflow-hidden pb-[env(safe-area-inset-bottom,0px)] lg:pb-0">
       
+      {/* Indicador iOS Bottom Sheet en móvil */}
+      <div className="pt-2.5 pb-1 lg:hidden flex-shrink-0">
+        <div className="ios-sheet-handle" />
+      </div>
+
       {/* 1. CABECERA PRINCIPAL */}
-      <div className="px-5 py-4 flex items-center justify-between gap-3 border-b border-[var(--sn-border)]">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-[11px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] flex items-center justify-center font-bold text-xs">
+      <div className="px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 border-b border-[var(--sn-border)]">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-9 h-9 rounded-[11px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] flex items-center justify-center font-bold text-xs flex-shrink-0">
             <FileText size={15} />
           </div>
-          <div>
-            <h3 className="font-bold text-sm text-[var(--sn-text-strong)] leading-tight tracking-[-0.01em]">
+          <div className="min-w-0">
+            <h3 className="font-bold text-sm text-[var(--sn-text-strong)] leading-tight tracking-[-0.01em] truncate">
               Taller de Estudio y Notas
             </h3>
-            <span className="text-[11px] text-[var(--sn-muted)] font-medium">
+            <span className="text-[11px] text-[var(--sn-muted)] font-medium block truncate">
               Exégesis, bosquejo y avisos de púlpito
             </span>
           </div>
@@ -371,50 +376,50 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
 
         <button
           onClick={onToggle}
-          className="sn-btn-sec flex items-center gap-1.5 px-3 py-1.5 text-xs whitespace-nowrap"
+          className="sn-btn-sec flex items-center gap-1.5 px-3 py-1.5 text-xs whitespace-nowrap flex-shrink-0"
           title="Ocultar panel lateral"
         >
-          <span>Ocultar</span>
+          <span>Cerrar</span>
           <X size={13} />
         </button>
       </div>
 
-      {/* 2. PESTAÑAS SUPERIORES COMPACTAS (LIMA ACTIVO ESTILO FINANZAS) */}
+      {/* 2. PESTAÑAS SUPERIORES COMPACTAS (Segmented Control iOS) */}
       <div className="px-4 pt-3 pb-2">
-        <div className="flex bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-full gap-1">
+        <div className="grid grid-cols-3 bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-full gap-1">
           <button
             onClick={() => setActiveTab('notas')}
-            className={`flex-1 py-1.5 px-2.5 rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+            className={`py-2 sm:py-1.5 px-2 rounded-full text-[11.5px] sm:text-xs font-semibold transition-all flex items-center justify-center gap-1 whitespace-nowrap ${
               activeTab === 'notas'
                 ? 'sn-pill-active'
                 : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
             }`}
           >
-            <FileText size={13} />
+            <FileText size={13} className="flex-shrink-0" />
             <span>Exégesis</span>
           </button>
 
           <button
             onClick={() => setActiveTab('bosquejo')}
-            className={`flex-1 py-1.5 px-2.5 rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap tabular-nums ${
+            className={`py-2 sm:py-1.5 px-2 rounded-full text-[11.5px] sm:text-xs font-semibold transition-all flex items-center justify-center gap-1 whitespace-nowrap tabular-nums ${
               activeTab === 'bosquejo'
                 ? 'sn-pill-active'
                 : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
             }`}
           >
-            <ListOrdered size={13} />
+            <ListOrdered size={13} className="flex-shrink-0" />
             <span>Bosquejo ({study.outlinePoints.length})</span>
           </button>
 
           <button
             onClick={() => setActiveTab('avisos')}
-            className={`flex-1 py-1.5 px-2.5 rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap tabular-nums ${
+            className={`py-2 sm:py-1.5 px-2 rounded-full text-[11.5px] sm:text-xs font-semibold transition-all flex items-center justify-center gap-1 whitespace-nowrap tabular-nums ${
               activeTab === 'avisos'
                 ? 'sn-pill-active'
                 : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
             }`}
           >
-            <StickyNote size={13} />
+            <StickyNote size={13} className="flex-shrink-0" />
             <span>Avisos ({study.quickNotes.filter(n => !n.isArchived).length})</span>
           </button>
         </div>

@@ -322,20 +322,24 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0f172a]/50 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 lg:p-7 font-sans select-none overflow-y-auto animate-fadeIn">
-      {/* Contenedor Modal Estilo Finanzas */}
+    <div className="fixed inset-0 z-[80] bg-[#0f172a]/50 dark:bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-5 lg:p-7 font-sans select-none overflow-y-auto animate-fadeIn">
+      {/* Contenedor Modal (iOS Bottom Sheet en móvil, Modal centrado en escritorio) */}
       <div 
-        className="sn-dialog w-[96vw] max-w-6xl h-[94vh] max-h-[920px] flex flex-col overflow-hidden my-auto text-[var(--sn-text)] transition-colors duration-200"
+        className="sn-dialog w-full sm:w-[96vw] max-w-6xl h-[94dvh] sm:h-[94vh] max-h-[920px] rounded-t-[28px] rounded-b-none sm:rounded-[24px] pb-[env(safe-area-inset-bottom,0px)] sm:pb-0 flex flex-col overflow-hidden sm:my-auto text-[var(--sn-text)] transition-colors duration-200 animate-slideUp sm:animate-none"
         onClick={(e) => e.stopPropagation()}
       >
-        
+        {/* Grabber iOS en móvil */}
+        <div className="pt-2.5 pb-1 sm:hidden flex-shrink-0 bg-[var(--sn-surface)]">
+          <div className="ios-sheet-handle" />
+        </div>
+
         {/* Cabecera */}
-        <div className="px-6 sm:px-8 pt-6 pb-5 flex items-center justify-between flex-shrink-0 bg-[var(--sn-surface)] border-b border-[var(--sn-border)]">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-[-0.03em] leading-tight text-[var(--sn-text-strong)]">
+        <div className="px-5 sm:px-8 pt-3 sm:pt-6 pb-4 sm:pb-5 flex items-center justify-between gap-3 flex-shrink-0 bg-[var(--sn-surface)] border-b border-[var(--sn-border)]">
+          <div className="min-w-0">
+            <h2 className="text-lg sm:text-2xl font-bold tracking-[-0.03em] leading-tight text-[var(--sn-text-strong)] truncate">
               Nueva Prédica o Estudio
             </h2>
-            <p className="text-xs sm:text-sm text-[var(--sn-muted)] font-normal mt-1">
+            <p className="text-xs sm:text-sm text-[var(--sn-muted)] font-normal mt-0.5 sm:mt-1 line-clamp-1">
               Organiza el tema, pasajes bíblicos y visualiza la estructura en tiempo real
             </p>
           </div>

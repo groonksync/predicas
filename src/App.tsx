@@ -50,7 +50,9 @@ export const App: React.FC = () => {
     return currentList[0]?.id || '';
   });
 
-  const [isOutlineOpen, setIsOutlineOpen] = useState(true);
+  const [isOutlineOpen, setIsOutlineOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   const [isPulpitMode, setIsPulpitMode] = useState(false);
 
   const [verseModalOpen, setVerseModalOpen] = useState(false);
@@ -355,7 +357,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className={`h-screen overflow-hidden flex flex-col ${getThemeClass()} transition-colors duration-200`}>
+    <div className={`h-[100dvh] overflow-hidden flex flex-col ${getThemeClass()} transition-colors duration-200`}>
       <Navbar
         topics={topics}
         activeTopicId={activeTopicId}
@@ -377,7 +379,7 @@ export const App: React.FC = () => {
         activeStudyTitle={currentStudy?.title}
       />
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden min-h-0">
         {currentStudy ? (
           <StudyCanvas
             study={currentStudy}
@@ -397,11 +399,11 @@ export const App: React.FC = () => {
             isOutlineOpen={isOutlineOpen}
           />
         ) : (
-          <div className="flex-1 overflow-y-auto flex items-center justify-center p-5 sm:p-8 bg-[var(--sn-bg)]">
-            <div className="w-full max-w-[980px] grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-[18px] animate-scaleIn">
-              {/* Tarjeta Izquierda: Resumen del espacio de estudio (Bento visual estilo Finanzas) */}
-              <section className="sn-card p-6 sm:p-7 flex flex-col justify-between gap-5">
-                <div className="space-y-5">
+          <div className="flex-1 overflow-y-auto flex items-start lg:items-center justify-center p-3.5 sm:p-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] bg-[var(--sn-bg)]">
+            <div className="w-full max-w-[980px] grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-3.5 sm:gap-[18px] animate-scaleIn">
+              {/* Tarjeta Izquierda: Resumen del espacio de estudio (en móvil va debajo de las acciones) */}
+              <section className="order-2 lg:order-1 sn-card p-5 sm:p-7 flex flex-col justify-between gap-5">
+                <div className="space-y-4 sm:space-y-5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="sn-live-chip inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold tracking-[0.05em] uppercase">
                       <Sparkles size={13} />
@@ -412,8 +414,8 @@ export const App: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* Tarjeta Hero interna destacada (estilo Finanzas) */}
-                  <div className="sn-hero-card p-5 sm:p-6 space-y-3">
+                  {/* Tarjeta Hero interna destacada */}
+                  <div className="sn-hero-card p-4 sm:p-6 space-y-2.5 sm:space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-bold uppercase tracking-[0.14em] opacity-75">
                         Palabra Viva · 2 Timoteo 3:16
@@ -422,13 +424,13 @@ export const App: React.FC = () => {
                         66 Libros
                       </span>
                     </div>
-                    <p className="font-serif text-base sm:text-lg font-medium leading-relaxed">
+                    <p className="font-serif text-[15px] sm:text-lg font-medium leading-relaxed">
                       “Toda la Escritura es inspirada por Dios, y útil para enseñar, para redargüir, para corregir, para instruir en justicia.”
                     </p>
                   </div>
 
                   <div className="space-y-1.5">
-                    <h2 className="text-[19px] font-bold text-[var(--sn-text-strong)] tracking-[-0.02em] leading-snug">
+                    <h2 className="text-[18px] sm:text-[19px] font-bold text-[var(--sn-text-strong)] tracking-[-0.02em] leading-snug">
                       Control total de tus prédicas, bosquejos y citas
                     </h2>
                     <p className="text-[13px] text-[var(--sn-muted)] leading-relaxed">
@@ -437,7 +439,7 @@ export const App: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Dos cuadros anidados (exactos a los feature tiles de Finanzas) */}
+                {/* Dos cuadros anidados */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div className="sn-tile p-3 flex items-center gap-3">
                     <div className="sn-icon-tile w-8 h-8">
@@ -460,11 +462,11 @@ export const App: React.FC = () => {
                 </div>
               </section>
 
-              {/* Tarjeta Derecha: Acciones principales (estilo Auth Card de Finanzas) */}
-              <section className="sn-card p-6 sm:p-7 flex flex-col justify-between gap-6">
+              {/* Tarjeta Derecha: Acciones principales (primero en iPhone para acceso instantáneo) */}
+              <section className="order-1 lg:order-2 sn-card p-5 sm:p-7 flex flex-col justify-between gap-5 sm:gap-6">
                 <div className="space-y-4">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-12 h-12 rounded-[14px] bg-[#163a1c] text-[#a5ec6d] flex items-center justify-center shadow-sn-btn">
+                    <div className="w-12 h-12 rounded-[14px] bg-[#2e2459] text-[#f6d55c] flex items-center justify-center shadow-sn-btn">
                       <BookOpen size={22} />
                     </div>
                     <div className="w-11 h-11 rounded-[14px] bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex items-center justify-center">

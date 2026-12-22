@@ -151,8 +151,8 @@ export const BigPreview: React.FC<{
             onClick={() => setPreviewTheme(isLight ? 'dark' : 'light')}
             className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all active:scale-95 ${
               isLight
-                ? 'bg-[#f4f6f8] border-[#dde2ea] text-[#18181b] hover:border-[#163a1c]'
-                : 'bg-[#171719] border-[#2c2c31] text-[#e4e4e7] hover:border-[#a5ec6d]'
+                ? 'bg-[#f4f6f8] border-[#dde2ea] text-[#18181b] hover:border-[#2e2459]'
+                : 'bg-[#171719] border-[#2c2c31] text-[#e4e4e7] hover:border-[#f6d55c]'
             }`}
             title={isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
           >
@@ -183,7 +183,7 @@ export const BigPreview: React.FC<{
           <button
             onClick={onClose}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold active:scale-95 transition-all whitespace-nowrap ${
-              isLight ? 'bg-[#163a1c] text-white hover:bg-[#1f4d26]' : 'bg-[#a5ec6d] text-[#0d2210] hover:bg-[#93e454]'
+              isLight ? 'bg-[#2e2459] text-white hover:bg-[#3d3073]' : 'bg-[#f6d55c] text-[#1c1403] hover:bg-[#ebc334]'
             }`}
           >
             <X size={14} /> Cerrar
@@ -194,7 +194,7 @@ export const BigPreview: React.FC<{
       <div className="flex-1 overflow-y-auto flex items-center justify-center px-6 sm:px-14 lg:px-24 py-10" onClick={onClose}>
         <div className="max-w-6xl w-full" onClick={e => e.stopPropagation()}>
           <h2
-            className={`font-extrabold tracking-tight mb-6 ${isLight ? 'text-[#163a1c]' : 'text-[#a5ec6d]'}`}
+            className={`font-extrabold tracking-tight mb-6 ${isLight ? 'text-[#2e2459]' : 'text-[#f6d55c]'}`}
             style={{ fontSize: `calc(2.75rem * ${scale / 100})`, lineHeight: 1.15 }}
           >
             {item.title}
@@ -227,8 +227,8 @@ export const BigPreview: React.FC<{
             onClick={() => onIndexChange(index - 1)}
             className={`flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold border disabled:opacity-30 active:scale-95 whitespace-nowrap ${
               isLight
-                ? 'bg-white border-[#dde2ea] text-[#09090b] hover:border-[#163a1c]'
-                : 'bg-[#111113] border-[#2c2c31] text-[#f4f4f5] hover:border-[#a5ec6d]'
+                ? 'bg-white border-[#dde2ea] text-[#09090b] hover:border-[#2e2459]'
+                : 'bg-[#111113] border-[#2c2c31] text-[#f4f4f5] hover:border-[#f6d55c]'
             }`}
           >
             <ChevronLeft size={16} /> Anterior
@@ -238,8 +238,8 @@ export const BigPreview: React.FC<{
             onClick={() => onIndexChange(index + 1)}
             className={`flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold border disabled:opacity-30 active:scale-95 whitespace-nowrap ${
               isLight
-                ? 'bg-white border-[#dde2ea] text-[#09090b] hover:border-[#163a1c]'
-                : 'bg-[#111113] border-[#2c2c31] text-[#f4f4f5] hover:border-[#a5ec6d]'
+                ? 'bg-white border-[#dde2ea] text-[#09090b] hover:border-[#2e2459]'
+                : 'bg-[#111113] border-[#2c2c31] text-[#f4f4f5] hover:border-[#f6d55c]'
             }`}
           >
             Siguiente <ChevronRight size={16} />
@@ -494,8 +494,8 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
 
   const dockCenterClass =
     rightPanelOpen && variant === 'normal'
-      ? 'left-1/2 lg:left-[calc(50%-200px)] xl:left-[calc(50%-215px)]'
-      : 'left-1/2';
+      ? 'sm:left-1/2 lg:left-[calc(50%-200px)] xl:left-[calc(50%-215px)]'
+      : 'sm:left-1/2';
 
   const renderList = (items: PreviewItem[], emptyText: string) =>
     items.length === 0 ? (
@@ -524,14 +524,17 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
       {sheet && (
         <>
           <div className="fixed inset-0 z-[64] bg-[#0f172a]/35 dark:bg-black/50 backdrop-blur-[2px]" onClick={() => setSheet(null)} />
-          <div className={`sn-dialog fixed z-[65] ${dockCenterClass} -translate-x-1/2 bottom-24 w-[calc(100%-2rem)] ${rightPanelOpen && variant === 'normal' ? 'lg:max-w-[min(48rem,calc(100vw-440px))]' : 'max-w-3xl'} text-[var(--sn-text)] font-sans animate-scaleIn overflow-hidden`}>
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--sn-border)]">
+          <div className={`sn-dialog fixed z-[65] inset-x-0 bottom-0 sm:inset-x-auto ${dockCenterClass} sm:-translate-x-1/2 sm:bottom-24 w-full sm:w-[calc(100%-2rem)] ${rightPanelOpen && variant === 'normal' ? 'lg:max-w-[min(48rem,calc(100vw-440px))]' : 'sm:max-w-3xl'} rounded-t-[28px] rounded-b-none sm:rounded-[24px] pb-[env(safe-area-inset-bottom,0px)] text-[var(--sn-text)] font-sans animate-slideUp sm:animate-scaleIn overflow-hidden`}>
+            <div className="pt-2.5 pb-1 sm:hidden">
+              <div className="ios-sheet-handle" />
+            </div>
+            <div className="flex items-center justify-between px-5 py-3.5 sm:py-4 border-b border-[var(--sn-border)]">
               <h3 className="text-sm font-bold text-[var(--sn-text-strong)]">{sheetTitle[sheet]}</h3>
               <button onClick={() => setSheet(null)} className="sn-circle-btn w-8 h-8">
                 <X size={15} />
               </button>
             </div>
-            <div className="max-h-[55vh] overflow-y-auto p-4">
+            <div className="max-h-[65dvh] sm:max-h-[55vh] overflow-y-auto p-4 pb-6 sm:pb-4">
               {sheet === 'citas' && renderList(verses, 'Aún no hay versículos en este sermón.')}
               {sheet === 'bosquejo' && renderList(points, 'El bosquejo está vacío.')}
               {sheet === 'notas' && renderList(notes, 'No hay notas todavía.')}
@@ -572,10 +575,10 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
         </>
       )}
 
-      {/* BARRA FLOTANTE ESTILO FINANZAS (.sn-ios-dock) */}
+      {/* BARRA FLOTANTE LIQUID GLASS iOS 27 (6 tabs en smartphone, cápsula centrada en escritorio) */}
       {!preview && (
         <nav
-          className={`no-print fixed z-[66] ${dockCenterClass} -translate-x-1/2 bottom-4 max-w-[calc(100vw-1.5rem)] overflow-x-auto scrollbar-none flex items-center gap-1 p-1.5 rounded-full bg-[var(--sn-ios-bar)] backdrop-blur-2xl shadow-sn-popover font-sans border border-[var(--sn-border-strong)] transition-[left] duration-200`}
+          className={`no-print ios-dock fixed z-[66] inset-x-3 sm:inset-x-auto ${dockCenterClass} sm:-translate-x-1/2 bottom-[max(0.75rem,env(safe-area-inset-bottom,0px))] sm:bottom-4 sm:max-w-[calc(100vw-1.5rem)] grid grid-cols-6 sm:flex sm:items-center gap-0.5 sm:gap-1 p-1.5 rounded-[26px] sm:rounded-full font-sans border border-[var(--sn-border-strong)]/80 transition-[left] duration-200`}
         >
           {dockButtons.map(b => {
             const active = sheet === b.key || (b.key === 'buscar' && searchOpen);
@@ -583,15 +586,15 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
               <button
                 key={b.key}
                 onClick={() => onDock(b.key)}
-                className={`relative flex flex-col sm:flex-row items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-full text-[10px] sm:text-xs font-semibold transition-all active:scale-95 whitespace-nowrap ${
+                className={`relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-2 sm:px-4 sm:py-2 min-h-[46px] sm:min-h-0 rounded-[20px] sm:rounded-full text-[10px] sm:text-xs font-semibold transition-all active:scale-95 whitespace-nowrap ${
                   active
                     ? 'sn-pill-active'
                     : 'text-[var(--sn-muted)] hover:bg-[var(--sn-surface-2)] hover:text-[var(--sn-text-strong)]'
                 }`}
                 title={b.key === 'buscar' ? 'Buscar (⌘K)' : b.label}
               >
-                <b.icon size={15} />
-                <span>{b.label}</span>
+                <b.icon size={17} className="sm:w-[15px] sm:h-[15px]" />
+                <span className="leading-none">{b.label}</span>
                 {!!b.count && (
                   <span className="hidden sm:inline text-[10px] font-bold opacity-75 tabular-nums">{b.count}</span>
                 )}

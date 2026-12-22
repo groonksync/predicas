@@ -162,24 +162,24 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
       }`}
     >
       
-      {/* 1. BARRA SUPERIOR DE CONTROL DEL PÚLPITO ESTILO FINANZAS */}
-      <header className={`sticky top-0 backdrop-blur-md px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 z-20 border-b ${
-        isLight ? 'bg-[#f3f4f6]/95 border-[#eaedf2]' : 'bg-[#080809]/95 border-[#202023]'
+      {/* 1. BARRA SUPERIOR DE CONTROL DEL PÚLPITO */}
+      <header className={`sticky top-0 backdrop-blur-xl px-3.5 sm:px-6 lg:px-8 pt-[max(0.75rem,env(safe-area-inset-top,0px))] pb-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 z-20 border-b ${
+        isLight ? 'bg-[#f3f4f6]/92 border-[#eaedf2]' : 'bg-[#080809]/92 border-[#202023]'
       }`}>
         
         {/* Izquierda: Reloj, Cronómetro y Meta */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <div className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap border ${
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+          <div className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs font-bold whitespace-nowrap border ${
             isLight ? 'bg-white border-[#eaedf2] text-[#09090b]' : 'bg-[#111113] border-[#202023] text-[#f4f4f5]'
           }`}>
-            <Clock size={13} className={isLight ? 'text-[#1ea952]' : 'text-[#a5ec6d]'} />
+            <Clock size={13} className={isLight ? 'text-[#5b46b8]' : 'text-[#f6d55c]'} />
             <span className="font-mono tracking-wide tabular-nums">{currentTime}</span>
           </div>
 
-          <div className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full whitespace-nowrap border ${
+          <div className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full whitespace-nowrap border ${
             isLight ? 'bg-white border-[#eaedf2] text-[#09090b]' : 'bg-[#111113] border-[#202023] text-[#f4f4f5]'
           }`}>
-            <span className="font-mono text-sm font-extrabold tracking-wider tabular-nums">
+            <span className="font-mono text-xs sm:text-sm font-extrabold tracking-wider tabular-nums">
               {formatTimer(seconds)}
             </span>
             <button
@@ -205,7 +205,7 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                   onClick={() => setTargetMinutes(m)}
                   className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition-all tabular-nums ${
                     targetMinutes === m
-                      ? 'bg-[#a5ec6d] text-[#123117]'
+                      ? 'bg-[#f6d55c] text-[#241a05]'
                       : 'opacity-55 hover:opacity-100'
                   }`}
                   title={`Meta de ${m} minutos`}
@@ -245,9 +245,9 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
         )}
 
         {/* Derecha: Zoom, Salir y Botón circular de Tema */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           {/* Control de tamaño de letra */}
-          <div className={`flex items-center rounded-full p-1 text-xs font-bold gap-0.5 border ${
+          <div className={`hidden sm:flex items-center rounded-full p-1 text-xs font-bold gap-0.5 border ${
             isLight ? 'bg-white border-[#eaedf2]' : 'bg-[#111113] border-[#202023]'
           }`}>
             <button
@@ -271,8 +271,8 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
 
           <button
             onClick={onExit}
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all active:scale-95 whitespace-nowrap ${
-              isLight ? 'bg-[#163a1c] text-white hover:bg-[#1f4d26]' : 'bg-[#a5ec6d] text-[#0d2210] hover:bg-[#93e454]'
+            className={`flex items-center gap-1.5 px-3.5 sm:px-4 h-[36px] sm:h-auto sm:py-2 rounded-full text-xs font-semibold transition-all active:scale-95 whitespace-nowrap ${
+              isLight ? 'bg-[#2e2459] text-white hover:bg-[#3d3073]' : 'bg-[#f6d55c] text-[#1c1403] hover:bg-[#ebc334]'
             }`}
           >
             <Minimize2 size={13} />
@@ -283,7 +283,7 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
           <button
             type="button"
             onClick={() => handleSetPulpitTheme(isLight ? 'dark' : 'light')}
-            className={`w-[38px] h-[38px] rounded-full border flex items-center justify-center transition-all active:scale-95 ${
+            className={`w-[36px] h-[36px] sm:w-[38px] sm:h-[38px] rounded-full border flex items-center justify-center transition-all active:scale-95 ${
               isLight
                 ? 'bg-white border-[#eaedf2] hover:border-[#dde2ea] text-[#18181b]'
                 : 'bg-[#111113] border-[#202023] hover:border-[#2c2c31] text-[#e4e4e7]'
@@ -295,20 +295,65 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
         </div>
       </header>
 
-      {/* Barra sutil de progreso del tiempo del sermón (Verde Finanzas) */}
+      {/* Barra sutil de progreso del tiempo del sermón */}
       <div className={`w-full h-1 ${isLight ? 'bg-[#e8ecf1]' : 'bg-[#1e1f23]'}`}>
         <div
-          className={`h-full transition-all duration-500 ${isLight ? 'bg-[#1ea952]' : 'bg-[#a5ec6d]'}`}
+          className={`h-full transition-all duration-500 ${isLight ? 'bg-[#5b46b8]' : 'bg-[#f6d55c]'}`}
           style={{ width: `${progressPercent}%` }}
         />
       </div>
 
-      {/* 2. BARRA DE COORDINACIÓN MODULAR (Pills Lima/Bosque Finanzas) */}
-      <nav className={`px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 z-10 sticky top-[62px] backdrop-blur-md border-b ${
-        isLight ? 'bg-[#f3f4f6]/90 border-[#eaedf2]' : 'bg-[#080809]/90 border-[#202023]'
+      {/* 2. BARRA DE COORDINACIÓN MODULAR (Flujo natural en móvil para más espacio de lectura, sticky en escritorio) */}
+      <nav className={`px-3.5 sm:px-6 lg:px-8 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3 z-10 lg:sticky lg:top-[62px] backdrop-blur-md border-b ${
+        isLight ? 'bg-[#f3f4f6]/92 border-[#eaedf2]' : 'bg-[#080809]/92 border-[#202023]'
       }`}>
         
-        <div className={`flex flex-wrap items-center gap-1 p-1 rounded-full text-xs border ${
+        {/* Fila rápida móvil: Zoom tipográfico + Stepper de puntos */}
+        <div className="flex sm:hidden items-center justify-between gap-2">
+          <div className={`flex items-center rounded-full p-0.5 text-xs font-bold border ${
+            isLight ? 'bg-white border-[#eaedf2]' : 'bg-[#111113] border-[#202023]'
+          }`}>
+            <button
+              onClick={() => setFontScale(Math.max(80, fontScale - 15))}
+              className="px-2.5 py-1 opacity-80 active:scale-90 rounded-full"
+            >
+              A-
+            </button>
+            <span className="px-1.5 font-mono text-[11px] font-bold tabular-nums">{fontScale}%</span>
+            <button
+              onClick={() => setFontScale(Math.min(220, fontScale + 15))}
+              className="px-2.5 py-1 opacity-80 active:scale-90 rounded-full"
+            >
+              A+
+            </button>
+          </div>
+
+          {study.outlinePoints.length > 0 && (
+            <div className={`flex items-center gap-1 px-1.5 py-0.5 rounded-full border text-xs ${
+              isLight ? 'bg-white border-[#eaedf2]' : 'bg-[#111113] border-[#202023]'
+            }`}>
+              <button
+                onClick={() => setActivePointIndex(prev => Math.max(0, prev - 1))}
+                disabled={activePointIndex <= 0}
+                className="p-1 rounded-full disabled:opacity-30"
+              >
+                <ChevronLeft size={14} />
+              </button>
+              <span className="text-[11px] font-bold px-1 tabular-nums">
+                Pt {activePointIndex + 1}/{study.outlinePoints.length}
+              </span>
+              <button
+                onClick={() => setActivePointIndex(prev => Math.min(study.outlinePoints.length - 1, prev + 1))}
+                disabled={activePointIndex >= study.outlinePoints.length - 1}
+                className="p-1 rounded-full disabled:opacity-30"
+              >
+                <ChevronRight size={14} />
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className={`grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1 p-1 rounded-[18px] sm:rounded-full text-[11px] sm:text-xs border ${
           isLight ? 'bg-white border-[#eaedf2]' : 'bg-[#111113] border-[#202023]'
         }`}>
           {([
@@ -320,9 +365,9 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
             <button
               key={p.key}
               onClick={() => applyPreset(p.key)}
-              className={`px-3.5 py-1.5 rounded-full font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap ${
+              className={`px-2.5 sm:px-3.5 py-1.5 rounded-full font-semibold transition-all flex items-center justify-center gap-1 whitespace-nowrap ${
                 activePreset === p.key
-                  ? 'bg-[#a5ec6d] text-[#123117] font-bold'
+                  ? 'bg-[#f6d55c] text-[#241a05] font-bold'
                   : 'opacity-65 hover:opacity-100'
               }`}
             >
@@ -347,17 +392,17 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
               <button
                 key={key}
                 onClick={() => toggleModule(key)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 active:scale-95 whitespace-nowrap border tabular-nums ${
+                className={`px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 active:scale-95 whitespace-nowrap border tabular-nums ${
                   active
                     ? isLight
-                      ? 'bg-[#163a1c] text-white border-transparent'
-                      : 'bg-[#a5ec6d] text-[#0d2210] border-transparent font-bold'
+                      ? 'bg-[#2e2459] text-white border-transparent'
+                      : 'bg-[#f6d55c] text-[#1c1403] border-transparent font-bold'
                     : isLight
                       ? 'bg-white border-[#eaedf2] text-[#6b7280] hover:border-[#dde2ea]'
                       : 'bg-[#111113] border-[#202023] text-[#8c8c94] hover:border-[#2c2c31]'
                 }`}
               >
-                <Icon size={13} />
+                <Icon size={12} className="sm:w-[13px] sm:h-[13px]" />
                 <span>{label}</span>
               </button>
             );
@@ -367,7 +412,7 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
 
       {/* 3. ESCENARIO DE PÚLPITO BENTO */}
       <main 
-        className={`flex-1 w-full px-4 sm:px-6 lg:px-8 py-6 pb-32 space-y-6 ${
+        className={`flex-1 w-full px-3.5 sm:px-6 lg:px-8 py-5 sm:py-6 pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] sm:pb-32 space-y-5 sm:space-y-6 ${
           isLight ? 'bg-[#f3f4f6] text-[#18181b]' : 'bg-[#080809] text-[#e4e4e7]'
         }`}
       >
@@ -379,8 +424,8 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
             {modules.pasaje && (
               <section className={`rounded-[26px] p-6 sm:p-8 flex flex-col justify-between border ${
                 isLight
-                  ? 'bg-[#a5ec6d] border-[#96e05b] text-[#123117]'
-                  : 'bg-[#141715] border-[#a5ec6d]/30 text-[#f2f2f3]'
+                  ? 'bg-[#f8e284] border-[#e8cc5c] text-[#241a05]'
+                  : 'bg-[#171422] border-[#f6d55c]/30 text-[#f4f4f5]'
               }`}>
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -390,7 +435,7 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                       </span>
                       {isMainActive ? (
                         <span className={`text-[10px] px-3 py-1 font-bold rounded-full uppercase tracking-wider whitespace-nowrap ${
-                          isLight ? 'bg-[#163a1c] text-white' : 'bg-[#a5ec6d]/15 text-[#a5ec6d] border border-[#a5ec6d]/30'
+                          isLight ? 'bg-[#2e2459] text-white' : 'bg-[#f6d55c]/15 text-[#f6d55c] border border-[#f6d55c]/30'
                         }`}>
                           Pasaje Base
                         </span>
@@ -398,7 +443,7 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                         <button
                           onClick={() => setActiveVerseId('main')}
                           className={`flex items-center gap-1.5 text-xs px-3.5 py-1.5 font-bold rounded-full active:scale-95 transition-all whitespace-nowrap ${
-                            isLight ? 'bg-[#163a1c] text-white' : 'bg-[#a5ec6d] text-[#0d2210]'
+                            isLight ? 'bg-[#2e2459] text-white' : 'bg-[#f6d55c] text-[#1c1403]'
                           }`}
                         >
                           <ArrowLeft size={12} />
@@ -419,8 +464,8 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                           })}
                           className={`flex items-center gap-1.5 text-xs px-3.5 py-1.5 font-semibold rounded-full transition-all active:scale-95 whitespace-nowrap border ${
                             isLight
-                              ? 'bg-white/45 border-white/65 text-[#123117] hover:bg-white/70'
-                              : 'bg-white/[0.06] border-white/[0.12] text-[#f2f2f3] hover:bg-white/[0.12]'
+                              ? 'bg-white/55 border-white/75 text-[#241a05] hover:bg-white/80'
+                              : 'bg-white/[0.06] border-white/[0.12] text-[#f4f4f5] hover:bg-white/[0.12]'
                           }`}
                         >
                           <ProjectIcon size={13} />
@@ -429,8 +474,8 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                       )}
                       <span className={`text-xs px-3 py-1 font-bold rounded-full border ${
                         isLight
-                          ? 'bg-white/45 border-white/65 text-[#123117]'
-                          : 'bg-white/[0.06] border-white/[0.12] text-[#a5ec6d]'
+                          ? 'bg-white/55 border-white/75 text-[#241a05]'
+                          : 'bg-white/[0.06] border-white/[0.12] text-[#f6d55c]'
                       }`}>
                         {currentActiveVerse.version}
                       </span>
@@ -448,7 +493,7 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                 {currentActiveVerse.notes && (
                   <div className={`mt-5 p-3.5 rounded-[14px] text-sm border ${
                     isLight
-                      ? 'bg-white/45 border-white/65 text-[#123117]'
+                      ? 'bg-white/55 border-white/75 text-[#241a05]'
                       : 'bg-white/[0.05] border-white/[0.1] text-[#e4e4e7]'
                   }`}>
                     <span className="font-bold">Nota de cita:</span> {currentActiveVerse.notes}
@@ -464,7 +509,7 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <div className="flex items-center gap-2.5">
-                      <FileText size={18} className={isLight ? 'text-[#1ea952]' : 'text-[#a5ec6d]'} />
+                      <FileText size={18} className={isLight ? 'text-[#5b46b8]' : 'text-[#f6d55c]'} />
                       <h3 className="text-sm font-bold uppercase tracking-wider">
                         Notas Exegéticas y Apuntes Teológicos
                       </h3>
@@ -481,8 +526,8 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                         })}
                         className={`flex items-center gap-1.5 text-xs px-3.5 py-1.5 font-semibold rounded-full border transition-all whitespace-nowrap ${
                           isLight
-                            ? 'bg-[#f4f6f8] border-[#dde2ea] text-[#09090b] hover:border-[#163a1c]'
-                            : 'bg-[#171719] border-[#2c2c31] text-[#f4f4f5] hover:border-[#a5ec6d]'
+                            ? 'bg-[#f4f6f8] border-[#dde2ea] text-[#09090b] hover:border-[#2e2459]'
+                            : 'bg-[#171719] border-[#2c2c31] text-[#f4f4f5] hover:border-[#f6d55c]'
                         }`}
                       >
                         <ProjectIcon size={12} />
@@ -515,7 +560,7 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
           <section className="w-full space-y-3">
             <div className="flex items-center justify-between px-1">
               <div className="flex items-center gap-2 opacity-70">
-                <Bookmark size={15} className={isLight ? 'text-[#1ea952]' : 'text-[#a5ec6d]'} />
+                <Bookmark size={15} className={isLight ? 'text-[#5b46b8]' : 'text-[#f6d55c]'} />
                 <h3 className="text-xs font-bold uppercase tracking-wider">
                   Citas Bíblicas de Referencia ({study.relatedVerses.length})
                 </h3>
@@ -535,8 +580,8 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                     className={`p-5 rounded-[20px] text-left transition-all active:scale-[0.99] flex flex-col justify-between border ${
                       isSelected
                         ? isLight
-                          ? 'bg-[#163a1c] text-white border-transparent'
-                          : 'bg-[#a5ec6d] text-[#0d2210] border-transparent'
+                          ? 'bg-[#2e2459] text-white border-transparent'
+                          : 'bg-[#f6d55c] text-[#1c1403] border-transparent'
                         : isLight
                           ? 'bg-white border-[#eaedf2] hover:border-[#dde2ea]'
                           : 'bg-[#111113] border-[#202023] hover:border-[#2c2c31]'
@@ -549,7 +594,7 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                         </span>
                         <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold ${
                           isSelected
-                            ? isLight ? 'bg-white/15 text-white' : 'bg-[#0d2210]/15 text-[#0d2210]'
+                            ? isLight ? 'bg-white/15 text-white' : 'bg-[#1c1403]/15 text-[#1c1403]'
                             : isLight ? 'bg-[#f4f6f8] text-[#6b7280]' : 'bg-[#171719] text-[#8c8c94]'
                         }`}>
                           {verse.version}
@@ -582,7 +627,7 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
               <div className={modules.avisos && study.quickNotes.length > 0 ? 'lg:col-span-8 space-y-4' : 'w-full space-y-4'}>
                 <div className="flex items-center justify-between px-1 opacity-70">
                   <div className="flex items-center gap-2">
-                    <ListOrdered size={16} className={isLight ? 'text-[#1ea952]' : 'text-[#a5ec6d]'} />
+                    <ListOrdered size={16} className={isLight ? 'text-[#5b46b8]' : 'text-[#f6d55c]'} />
                     <h3 className="text-xs font-bold uppercase tracking-wider">
                       Puntos del Bosquejo ({study.outlinePoints.length})
                     </h3>
@@ -600,8 +645,8 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                         className={`p-6 sm:p-7 rounded-[24px] transition-all cursor-pointer border ${
                           isSelected
                             ? isLight
-                              ? 'bg-[#163a1c] text-white border-transparent'
-                              : 'bg-[#141715] text-[#f4f4f5] border-[#a5ec6d]/45'
+                              ? 'bg-[#2e2459] text-white border-transparent'
+                              : 'bg-[#171422] text-[#f4f4f5] border-[#f6d55c]/45'
                             : isLight
                               ? 'bg-white border-[#eaedf2] text-[#09090b] hover:border-[#dde2ea]'
                               : 'bg-[#111113] border-[#202023] text-[#f4f4f5] hover:border-[#2c2c31]'
@@ -611,13 +656,13 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                           <div className="flex items-center gap-3">
                             <span className={`w-8 h-8 rounded-[10px] font-bold text-sm flex items-center justify-center flex-shrink-0 tabular-nums ${
                               isSelected
-                                ? 'bg-[#a5ec6d] text-[#123117]'
-                                : isLight ? 'bg-[#163a1c]/10 text-[#163a1c]' : 'bg-[#a5ec6d]/15 text-[#a5ec6d]'
+                                ? 'bg-[#f6d55c] text-[#241a05]'
+                                : isLight ? 'bg-[#2e2459]/10 text-[#2e2459]' : 'bg-[#f6d55c]/15 text-[#f6d55c]'
                             }`}>
                               {point.number}
                             </span>
                             {isSelected && (
-                              <span className="flex items-center gap-1.5 text-xs font-bold text-[#a5ec6d]">
+                              <span className="flex items-center gap-1.5 text-xs font-bold text-[#f6d55c]">
                                 <CheckCircle2 size={14} />
                                 <span>En exposición</span>
                               </span>
@@ -628,8 +673,8 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                             {point.scriptureRef && (
                               <span className={`text-xs font-bold px-3 py-1 rounded-full ${
                                 isSelected
-                                  ? 'bg-[#a5ec6d]/15 text-[#a5ec6d]'
-                                  : isLight ? 'bg-[#f4f6f8] text-[#163a1c]' : 'bg-[#171719] text-[#a5ec6d]'
+                                  ? 'bg-[#f6d55c]/15 text-[#f6d55c]'
+                                  : isLight ? 'bg-[#f4f6f8] text-[#2e2459]' : 'bg-[#171719] text-[#f6d55c]'
                               }`}>
                                 {point.scriptureRef}
                               </span>
@@ -676,7 +721,7 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
             {modules.avisos && study.quickNotes.length > 0 && (
               <div className={modules.bosquejo ? 'lg:col-span-4 space-y-4' : 'w-full space-y-4'}>
                 <div className="flex items-center gap-2 px-1 opacity-70">
-                  <StickyNote size={16} className={isLight ? 'text-[#1ea952]' : 'text-[#a5ec6d]'} />
+                  <StickyNote size={16} className={isLight ? 'text-[#5b46b8]' : 'text-[#f6d55c]'} />
                   <h3 className="text-xs font-bold uppercase tracking-wider">
                     Avisos de Púlpito ({study.quickNotes.length})
                   </h3>
@@ -693,8 +738,8 @@ export const PulpitMode: React.FC<PulpitModeProps> = ({
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${
                           isLight
-                            ? 'bg-[#163a1c]/10 text-[#163a1c]'
-                            : 'bg-[#a5ec6d]/15 text-[#a5ec6d]'
+                            ? 'bg-[#2e2459]/10 text-[#2e2459]'
+                            : 'bg-[#f6d55c]/15 text-[#f6d55c]'
                         }`}>
                           {note.tag || 'RECORDATORIO'}
                         </span>

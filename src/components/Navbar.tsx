@@ -91,31 +91,33 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="h-16 bg-[var(--sn-topbar-bg)] backdrop-blur-md border-b border-[var(--sn-border)] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 z-30 select-none font-sans flex-shrink-0 transition-colors duration-200">
+      <header className="ios-topbar border-b border-[var(--sn-border)] px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3 z-30 select-none font-sans flex-shrink-0 transition-colors duration-200">
+        <div className="w-full h-[56px] sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
         
         {/* Izquierda: Pill de Biblioteca y Creación Directa */}
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
           <button
             onClick={() => setIsSidebarOpen(true)}
-            className="flex items-center gap-2.5 pl-3 pr-2.5 py-1.5 rounded-full bg-[var(--sn-surface)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] text-[var(--sn-text-strong)] transition-all duration-200 active:scale-[0.98]"
+            className="flex items-center gap-2 sm:gap-2.5 pl-2.5 sm:pl-3 pr-2 sm:pr-2.5 h-[38px] sm:h-auto sm:py-1.5 rounded-full bg-[var(--sn-surface)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] text-[var(--sn-text-strong)] transition-all duration-200 active:scale-[0.97]"
             title="Abrir biblioteca de temas y prédicas"
           >
             <PanelLeft size={15} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
-            <span className="font-semibold text-xs sm:text-[13px] truncate max-w-[130px] sm:max-w-[190px]">
+            <span className="font-semibold text-[12.5px] sm:text-[13px] truncate max-w-[105px] sm:max-w-[190px]">
               {activeTopicName || "Biblioteca"}
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--sn-chip-bg)] text-[var(--sn-chip-ink)] border border-[var(--sn-chip-border)] tabular-nums">
+            <span className="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--sn-chip-bg)] text-[var(--sn-chip-ink)] border border-[var(--sn-chip-border)] tabular-nums">
               {studies.filter(s => !s.isArchived).length}
             </span>
           </button>
 
-          {/* Botón Directo: Nueva Prédica */}
+          {/* Botón Directo: Nueva Prédica (circular en iPhone, pill con texto en escritorio) */}
           <button
             onClick={onAddStudy}
-            className="sn-btn-sec flex items-center gap-1.5 px-3.5 py-1.5 text-xs whitespace-nowrap"
+            className="sn-btn-sec flex items-center justify-center sm:gap-1.5 w-[38px] h-[38px] sm:w-auto sm:h-auto sm:px-3.5 sm:py-1.5 text-xs whitespace-nowrap flex-shrink-0"
             title="Crear nueva prédica o estudio bíblico"
+            aria-label="Nueva Prédica"
           >
-            <Plus size={14} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
+            <Plus size={16} className="sm:w-[14px] sm:h-[14px] text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
             <span className="hidden sm:inline">Nueva Prédica</span>
           </button>
 
@@ -130,8 +132,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
         </div>
 
-        {/* Derecha: Botón circular de Tema (estilo Finanzas), Imprimir y Modo Prédica */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* Derecha: Imprimir (escritorio), Modo Prédica y botón circular de tema */}
+        <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
           {/* Botón Imprimir / Exportar */}
           {activeStudyTitle && (
             <button
@@ -144,19 +146,20 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           )}
 
-          {/* Modo Prédica (CTA primario Forest / Lime) */}
+          {/* Modo Prédica (compacto "Púlpito" en iPhone, completo en tablet/escritorio) */}
           {activeStudyTitle && (
             <button
               onClick={onEnterPulpitMode}
-              className="sn-btn-primary flex items-center gap-2 px-4 py-2 text-xs whitespace-nowrap"
+              className="sn-btn-primary flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 h-[38px] sm:h-auto sm:py-2 text-xs whitespace-nowrap"
               title="Abrir Modo Atril / Púlpito a pantalla completa"
             >
               <Maximize2 size={13} />
-              <span>Modo Prédica</span>
+              <span className="hidden sm:inline">Modo Prédica</span>
+              <span className="sm:hidden">Púlpito</span>
             </button>
           )}
 
-          {/* Botón circular de cambio de tema (exacto al botón de Finanzas) */}
+          {/* Botón circular de cambio de tema */}
           <button
             type="button"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
@@ -167,9 +170,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
         </div>
+        </div>
       </header>
 
-      {/* PANEL LATERAL DESLIZABLE (BIBLIOTECA ESTILO FINANZAS) */}
+      {/* PANEL LATERAL DESLIZABLE (BIBLIOTECA iOS 27 / ESCRITORIO) */}
       {isSidebarOpen && (
         <>
           <div 
@@ -177,10 +181,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setIsSidebarOpen(false)}
           />
 
-          <aside className="fixed top-0 left-0 bottom-0 w-[88vw] max-w-[400px] bg-[var(--sn-bg)] border-r border-[var(--sn-border)] z-50 shadow-2xl flex flex-col font-sans select-none animate-slideRight">
+          <aside className="fixed top-0 left-0 bottom-0 w-[88vw] max-w-[400px] bg-[var(--sn-bg)] border-r border-[var(--sn-border)] rounded-r-[28px] sm:rounded-none z-50 shadow-2xl flex flex-col font-sans select-none animate-slideRight overflow-hidden">
             
-            {/* Cabecera */}
-            <div className="px-6 pt-6 pb-4 flex items-start justify-between gap-3">
+            {/* Cabecera con safe-area iOS */}
+            <div className="px-5 sm:px-6 pt-[max(1.25rem,env(safe-area-inset-top,0px))] pb-4 flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="sn-eyebrow">Biblioteca</p>
                 <h3 className="font-bold text-xl tracking-[-0.03em] text-[var(--sn-text-strong)] leading-tight mt-0.5">
@@ -196,8 +200,26 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             </div>
 
+            {/* Acción rápida móvil: Imprimir / Exportar PDF */}
+            {activeStudyTitle && (
+              <div className="px-5 pb-3 md:hidden">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsSidebarOpen(false);
+                    if (onOpenPrintPreview) onOpenPrintPreview();
+                    else window.print();
+                  }}
+                  className="sn-btn-sec w-full py-2.5 px-4 text-xs flex items-center justify-center gap-2"
+                >
+                  <Printer size={14} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
+                  <span>Vista previa e Imprimir prédica</span>
+                </button>
+              </div>
+            )}
+
             {/* Buscador global estilo pill */}
-            <div className="px-6 pb-4">
+            <div className="px-5 sm:px-6 pb-4">
               <div className="relative">
                 <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--sn-dim)]" />
                 <input
@@ -211,7 +233,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Contenido */}
-            <div className="flex-1 overflow-y-auto px-6 pb-6 space-y-6 scrollbar-none">
+            <div className="flex-1 overflow-y-auto px-5 sm:px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] space-y-6 scrollbar-none">
 
               {/* CATEGORÍAS */}
               <section className="space-y-2.5">
