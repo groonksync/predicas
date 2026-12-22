@@ -14,26 +14,26 @@
   --sn-text: #18181b;
   --sn-muted: #6b7280;
   --sn-dim: #9ca3af;
-  --sn-forest: #d97706;
-  --sn-forest-hover: #FBBF24;
+  --sn-forest: #163a1c;
+  --sn-forest-hover: #1f4d26;
   --sn-forest-ink: #ffffff;
-  --sn-lime: #FBBF24;
-  --sn-lime-strong: #fde68a;
-  --sn-lime-ink: #451a03;
-  --sn-emerald: #d97706;
-  --sn-emerald-hover: #FBBF24;
+  --sn-lime: #a5ec6d;
+  --sn-lime-strong: #93e454;
+  --sn-lime-ink: #123117;
+  --sn-emerald: #1ea952;
+  --sn-emerald-hover: #168a41;
   --sn-coral: #dc4c54;
-  --sn-amber: #FBBF24;
-  --sn-hero-bg: #fef3c7;
-  --sn-hero-border: #fde68a;
-  --sn-hero-ink: #78350f;
+  --sn-amber: #d98218;
+  --sn-hero-bg: #a5ec6d;
+  --sn-hero-border: #96e05b;
+  --sn-hero-ink: #123117;
   --sn-hero-sub-bg: rgba(255, 255, 255, 0.44);
   --sn-hero-sub-border: rgba(255, 255, 255, 0.65);
-  --sn-chip-bg: rgba(217, 119, 6, 0.10);
-  --sn-chip-border: rgba(217, 119, 6, 0.24);
-  --sn-chip-ink: #d97706;
-  --sn-icon-tile-bg: rgba(217, 119, 6, 0.10);
-  --sn-icon-tile-ink: #d97706;
+  --sn-chip-bg: rgba(22, 58, 28, 0.08);
+  --sn-chip-border: rgba(22, 58, 28, 0.16);
+  --sn-chip-ink: #163a1c;
+  --sn-icon-tile-bg: rgba(22, 58, 28, 0.08);
+  --sn-icon-tile-ink: #163a1c;
 }
 
 .dark {
@@ -48,26 +48,26 @@
   --sn-text: #e4e4e7;
   --sn-muted: #8c8c94;
   --sn-dim: #64646c;
-  --sn-forest: #FBBF24;
-  --sn-forest-hover: #fde68a;
-  --sn-forest-ink: #451a03;
-  --sn-lime: #FBBF24;
-  --sn-lime-strong: #fde68a;
-  --sn-lime-ink: #451a03;
-  --sn-emerald: #d97706;
-  --sn-emerald-hover: #FBBF24;
+  --sn-forest: #a5ec6d;
+  --sn-forest-hover: #93e454;
+  --sn-forest-ink: #0d2210;
+  --sn-lime: #a5ec6d;
+  --sn-lime-strong: #93e454;
+  --sn-lime-ink: #0d2210;
+  --sn-emerald: #1ea952;
+  --sn-emerald-hover: #168a41;
   --sn-coral: #f0656d;
-  --sn-amber: #fde68a;
-  --sn-hero-bg: #14171b;
-  --sn-hero-border: rgba(251, 191, 36, 0.28);
+  --sn-amber: #f0a442;
+  --sn-hero-bg: #141715;
+  --sn-hero-border: rgba(165, 236, 109, 0.28);
   --sn-hero-ink: #f2f2f3;
   --sn-hero-sub-bg: rgba(255, 255, 255, 0.06);
   --sn-hero-sub-border: rgba(255, 255, 255, 0.11);
-  --sn-chip-bg: rgba(251, 191, 36, 0.14);
-  --sn-chip-border: rgba(251, 191, 36, 0.30);
-  --sn-chip-ink: #fde68a;
-  --sn-icon-tile-bg: rgba(251, 191, 36, 0.12);
-  --sn-icon-tile-ink: #fde68a;
+  --sn-chip-bg: rgba(165, 236, 109, 0.14);
+  --sn-chip-border: rgba(165, 236, 109, 0.30);
+  --sn-chip-ink: #a5ec6d;
+  --sn-icon-tile-bg: rgba(165, 236, 109, 0.12);
+  --sn-icon-tile-ink: #a5ec6d;
 }
 
 @layer base {
@@ -84,11 +84,11 @@
     background-color: var(--sn-bg);
   }
   ::selection {
-    background-color: rgba(251, 191, 36, 0.45);
+    background-color: rgba(165, 236, 109, 0.45);
     color: #451a03;
   }
   .dark ::selection {
-    background-color: rgba(251, 191, 36, 0.28);
+    background-color: rgba(165, 236, 109, 0.28);
     color: #f4f4f5;
   }
   body {

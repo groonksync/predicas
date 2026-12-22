@@ -263,7 +263,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
               <span>{study.mainVerse.reference}</span>
               <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase ${
                 currentSelectedVerse?.id === study.mainVerse.id
-                  ? 'bg-[#451A03]/15 text-[#451A03]'
+                  ? 'bg-[#0d2210]/15 text-[#0d2210]'
                   : 'bg-[var(--sn-surface-2)] text-[var(--sn-muted)]'
               }`}>
                 Base

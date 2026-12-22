@@ -108,11 +108,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-2 px-2.5 sm:px-3.5 py-2 rounded-2xl bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border border-black/[0.04] dark:border-white/[0.06] transition-all duration-200 active:scale-95 min-w-0"
             title="Abrir biblioteca de temas y prédicas"
           >
-            <BibleBrandIcon size={17} className="text-[#D97706] dark:text-white flex-shrink-0" />
+            <BibleBrandIcon size={17} className="text-[#1ea952] dark:text-white flex-shrink-0" />
             <span className="font-bold text-xs sm:text-sm truncate max-w-[105px] sm:max-w-[190px]">
               {activeTopicName || "Biblioteca"}
             </span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/12 text-[#D97706] dark:bg-[#FBBF24]/15 dark:text-[#FBBF24] flex-shrink-0">
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/12 text-[#1ea952] dark:bg-[#a5ec6d]/15 dark:text-[#a5ec6d] flex-shrink-0">
               {studies.filter(s => !s.isArchived).length}
             </span>
           </button>
@@ -123,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-2xl bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border border-black/[0.04] dark:border-white/[0.06] text-xs font-bold transition-all duration-200 active:scale-95 whitespace-nowrap flex-shrink-0"
             title="Crear nueva prédica o estudio bíblico"
           >
-            <Plus size={15} className="text-[#D97706] dark:text-[#FBBF24]" />
+            <Plus size={15} className="text-[#1ea952] dark:text-[#a5ec6d]" />
             <span className="hidden sm:inline">Nueva Prédica</span>
           </button>
 
@@ -191,7 +191,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
               className={`w-9 h-9 rounded-2xl flex items-center justify-center border transition-all active:scale-95 ${
                 hasLockPin
-                  ? 'bg-amber-500/10 border-amber-500/25 text-[#D97706] dark:bg-[#FBBF24]/12 dark:border-[#FBBF24]/25 dark:text-[#FBBF24]'
+                  ? 'bg-emerald-500/10 border-emerald-500/25 text-[#1ea952] dark:bg-[#a5ec6d]/12 dark:border-[#a5ec6d]/25 dark:text-[#a5ec6d]'
                   : 'bg-[#F2F4F7] dark:bg-[#141417] border-black/[0.04] dark:border-white/[0.06] text-[#64748B] dark:text-[#8E8E93] hover:text-[#0F172A] dark:hover:text-white'
               }`}
               title={hasLockPin ? 'Bloquear pantalla ahora (clic derecho para cambiar PIN)' : 'Activar bloqueo con PIN'}
@@ -216,7 +216,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {activeStudyTitle && (
             <button
               onClick={onEnterPulpitMode}
-              className="flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs font-bold bg-[#D97706] hover:bg-[#FBBF24] text-white dark:bg-[#FBBF24] dark:hover:bg-[#FDE68A] dark:text-[#451A03] rounded-2xl shadow-sm transition-all duration-200 active:scale-95 whitespace-nowrap"
+              className="flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs font-bold bg-[#163a1c] hover:bg-[#1f4d26] text-white dark:bg-[#a5ec6d] dark:hover:bg-[#93e454] dark:text-[#0d2210] rounded-2xl shadow-sm transition-all duration-200 active:scale-95 whitespace-nowrap"
               title="Abrir Modo Atril / Púlpito a pantalla completa"
             >
               <Maximize2 size={13} />
@@ -332,7 +332,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           }`}>
                             {t.name}
                           </span>
-                          {isActive && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#FBBF24] flex-shrink-0" />}
+                          {isActive && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#a5ec6d] flex-shrink-0" />}
                         </button>
                         {onDeleteTopic && (
                           <button
@@ -491,7 +491,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setIsSidebarOpen(false);
                   onAddStudy();
                 }}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-bold bg-[#D97706] text-white dark:bg-[#FBBF24] dark:text-[#451A03] hover:opacity-90 active:scale-[0.98] transition-all shadow-sm"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-bold bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210] hover:opacity-90 active:scale-[0.98] transition-all shadow-sm"
               >
                 <Plus size={16} />
                 <span>Nueva Prédica</span>
