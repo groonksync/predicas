@@ -408,7 +408,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           <button
             type="button"
             onClick={() => wrapSelection('==', '==', 'texto remarcado')}
-            className="px-2 py-1 rounded-full bg-[#a5ec6d]/45 hover:bg-[#a5ec6d]/75 text-[#123117] dark:bg-[#a5ec6d]/20 dark:hover:bg-[#a5ec6d]/32 dark:text-[#a5ec6d] flex items-center gap-1 text-[11px] font-bold transition-colors"
+            className="px-2 py-1 rounded-full bg-[#38BDF8]/45 hover:bg-[#38BDF8]/75 text-[#082F49] dark:bg-[#38BDF8]/20 dark:hover:bg-[#38BDF8]/32 dark:text-[#38BDF8] flex items-center gap-1 text-[11px] font-bold transition-colors"
             title="Remarcar texto (==texto==)"
           >
             <Highlighter size={12} />

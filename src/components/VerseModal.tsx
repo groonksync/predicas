@@ -661,7 +661,7 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                       type="button"
                       onClick={handleApplyRVR1960}
                       disabled={!previewText && queuedVerses.length === 0}
-                      className="px-5 py-2.5 text-xs bg-[#0284C7] hover:bg-[#0369A1] text-white dark:bg-[#38BDF8] dark:hover:bg-[#7DD3FC] dark:text-[#04121E] font-bold rounded-xl shadow-xs active:scale-95 transition-all disabled:opacity-40 whitespace-nowrap"
+                      className="px-5 py-2.5 text-xs bg-[#0EA5E9] hover:bg-[#38BDF8] text-white dark:bg-[#38BDF8] dark:hover:bg-[#7DD3FC] dark:text-[#082F49] font-bold rounded-xl shadow-xs active:scale-95 transition-all disabled:opacity-40 whitespace-nowrap"
                     >
                       {isMainVerse
                         ? 'Aplicar como Pasaje Central'

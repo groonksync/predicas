@@ -207,7 +207,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                   className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold flex-shrink-0 ${
                     estimatedPages === 1
                       ? 'bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/25'
-                      : 'bg-amber-500/15 text-amber-400 border border-amber-500/25'
+                      : 'bg-[#7DD3FC]/15 text-[#7DD3FC] border border-[#7DD3FC]/30'
                   }`}
                 >
                   {estimatedPages === 1 ? <CheckCircle2 size={11} /> : <AlertTriangle size={11} />}
@@ -228,7 +228,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               onClick={() => applyPreset('completo')}
               className={`px-3.5 py-1.5 rounded-full font-semibold transition-all ${
                 preset === 'completo'
-                  ? 'bg-[#a5ec6d] text-[#0d2210] font-bold'
+                  ? 'bg-[#38BDF8] text-[#082F49] font-bold'
                   : 'text-[#8c8c94] hover:text-[#f4f4f5]'
               }`}
             >
@@ -238,7 +238,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               onClick={() => applyPreset('pulpito')}
               className={`px-3.5 py-1.5 rounded-full font-semibold transition-all flex items-center gap-1.5 ${
                 preset === 'pulpito'
-                  ? 'bg-[#a5ec6d] text-[#0d2210] font-bold'
+                  ? 'bg-[#38BDF8] text-[#082F49] font-bold'
                   : 'text-[#8c8c94] hover:text-[#f4f4f5]'
               }`}
             >
@@ -249,7 +249,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               onClick={() => applyPreset('bosquejo-citas')}
               className={`px-3.5 py-1.5 rounded-full font-semibold transition-all ${
                 preset === 'bosquejo-citas'
-                  ? 'bg-[#a5ec6d] text-[#0d2210] font-bold'
+                  ? 'bg-[#38BDF8] text-[#082F49] font-bold'
                   : 'text-[#8c8c94] hover:text-[#f4f4f5]'
               }`}
             >
@@ -273,7 +273,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
 
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#04121E] font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 whitespace-nowrap"
+            className="flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#082F49] font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 whitespace-nowrap"
             title="Imprimir ahora (⌘P)"
           >
             <Printer size={15} />
@@ -282,7 +282,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-[#171719] border border-[#2c2c31] text-[#8c8c94] hover:text-[#f4f4f5] hover:border-[#a5ec6d] flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-full bg-[#171719] border border-[#2c2c31] text-[#8c8c94] hover:text-[#f4f4f5] hover:border-[#38BDF8] flex items-center justify-center transition-colors"
             title="Cerrar vista previa (ESC)"
           >
             <X size={16} />
@@ -320,10 +320,10 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               {/* Guía visual de salto de página (no se imprime) */}
               {!forceOnePage && estimatedPages > 1 && (
                 <div
-                  className="no-print pointer-events-none absolute left-0 right-0 border-t-2 border-dashed border-amber-500/70 flex justify-end pr-3"
+                  className="no-print pointer-events-none absolute left-0 right-0 border-t-2 border-dashed border-[#38BDF8]/70 flex justify-end pr-3"
                   style={{ top: `${pageHeightMm}mm` }}
                 >
-                  <span className="-mt-3 px-2 py-0.5 rounded bg-amber-500 text-black text-[9px] font-sans font-black uppercase tracking-wider shadow">
+                  <span className="-mt-3 px-2 py-0.5 rounded bg-[#38BDF8] text-[#082F49] text-[9px] font-sans font-black uppercase tracking-wider shadow">
                     Fin Página 1 · Inicio Página 2
                   </span>
                 </div>
@@ -513,7 +513,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                     onClick={() => setPaper(key)}
                     className={`py-2 px-2 rounded-full text-xs font-semibold transition-all border ${
                       paper === key
-                        ? 'bg-[#a5ec6d] text-[#0d2210] border-transparent font-bold'
+                        ? 'bg-[#38BDF8] text-[#082F49] border-transparent font-bold'
                         : 'bg-[#171719] text-[#8c8c94] border-[#202023] hover:text-[#f4f4f5] hover:border-[#2c2c31]'
                     }`}
                   >
@@ -568,7 +568,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                     onClick={() => setFontSizePt(opt.pt)}
                     className={`py-1.5 rounded-full text-[11px] font-semibold transition-all ${
                       fontSizePt === opt.pt
-                        ? 'bg-[#a5ec6d] text-[#0d2210] font-bold'
+                        ? 'bg-[#38BDF8] text-[#082F49] font-bold'
                         : 'text-[#8c8c94] hover:text-white'
                     }`}
                   >
@@ -591,7 +591,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                     onClick={() => setMarginMode(m)}
                     className={`flex-1 py-1.5 rounded-full text-[11px] font-semibold transition-all ${
                       marginMode === m
-                        ? 'bg-[#a5ec6d] text-[#0d2210] font-bold'
+                        ? 'bg-[#38BDF8] text-[#082F49] font-bold'
                         : 'text-[#8c8c94] hover:text-white'
                     }`}
                   >
@@ -632,7 +632,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                       >
                         <span
                           className={`block w-4 h-4 rounded-full transition-transform ${
-                            active ? 'translate-x-4 bg-[#0d2210]' : 'bg-[#8c8c94]'
+                            active ? 'translate-x-4 bg-[#082F49]' : 'bg-[#8c8c94]'
                           }`}
                         />
                       </span>
@@ -675,7 +675,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
             <button
               type="button"
               onClick={() => window.print()}
-              className="w-full py-3 rounded-xl bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#04121E] font-bold text-xs sm:text-sm shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#082F49] font-bold text-xs sm:text-sm shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2"
             >
               <Printer size={15} />
               <span>Imprimir ({estimatedPages === 1 ? '1 página' : `${estimatedPages} págs.`})</span>

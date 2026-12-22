@@ -694,8 +694,8 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                         )}
 
                         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/45 transition-colors flex items-center justify-center">
-                          <div className="w-12 h-12 rounded-full bg-[#a5ec6d] text-[#123117] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                            <Play size={18} className="ml-0.5 fill-[#123117]" />
+                          <div className="w-12 h-12 rounded-full bg-[#38BDF8] text-[#082F49] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                            <Play size={18} className="ml-0.5 fill-[#082F49]" />
                           </div>
                         </div>
 
@@ -783,7 +783,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                   download={activeLightboxImg.title || 'imagen'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-[#171719] border border-[#2c2c31] hover:border-[#a5ec6d] text-white/80 hover:text-white flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-full bg-[#171719] border border-[#2c2c31] hover:border-[#38BDF8] text-white/80 hover:text-white flex items-center justify-center transition-colors"
                   title="Descargar imagen"
                 >
                   <Download size={15} />
@@ -793,7 +793,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
               <button
                 type="button"
                 onClick={() => setLightboxImageIndex(null)}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#a5ec6d] text-[#0d2210] hover:bg-[#93e454] active:scale-95 transition-all"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#38BDF8] text-[#082F49] hover:bg-[#7DD3FC] active:scale-95 transition-all"
               >
                 <X size={14} />
                 <span>Cerrar</span>
@@ -825,7 +825,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                   setLightboxImageIndex(i => (i !== null ? Math.max(0, i - 1) : 0));
                   setLightboxZoom(100);
                 }}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#111113] border border-[#2c2c31] text-white hover:border-[#a5ec6d] disabled:opacity-30 transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#111113] border border-[#2c2c31] text-white hover:border-[#38BDF8] disabled:opacity-30 transition-colors"
               >
                 <ChevronLeft size={15} /> Anterior
               </button>
@@ -836,7 +836,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                   setLightboxImageIndex(i => (i !== null ? Math.min(images.length - 1, i + 1) : 0));
                   setLightboxZoom(100);
                 }}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#111113] border border-[#2c2c31] text-white hover:border-[#a5ec6d] disabled:opacity-30 transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#111113] border border-[#2c2c31] text-white hover:border-[#38BDF8] disabled:opacity-30 transition-colors"
               >
                 Siguiente <ChevronRight size={15} />
               </button>
@@ -859,7 +859,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
             <div className="flex items-center gap-2.5 min-w-0">
               <Film size={15} className="text-[#38BDF8] flex-shrink-0" />
               <span className="text-xs sm:text-sm font-bold truncate">{activeVideo.video.title}</span>
-              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#a5ec6d]/15 text-[#a5ec6d] border border-[#a5ec6d]/30 flex-shrink-0">
+              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 flex-shrink-0">
                 {activeVideo.video.isLocal ? 'Reproducción local' : 'Video web'}
               </span>
             </div>
@@ -867,7 +867,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
             <button
               type="button"
               onClick={() => setActiveVideo(null)}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#a5ec6d] text-[#0d2210] hover:bg-[#93e454] active:scale-95 transition-all"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#38BDF8] text-[#082F49] hover:bg-[#7DD3FC] active:scale-95 transition-all"
             >
               <X size={14} />
               <span>Cerrar</span>

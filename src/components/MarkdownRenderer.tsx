@@ -79,7 +79,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
         return (
           <mark
             key={idx}
-            className="bg-[#a5ec6d]/65 text-[#123117] dark:bg-[#a5ec6d]/25 dark:text-[#a5ec6d] px-1.5 py-0.5 rounded-[5px] font-bold box-decoration-clone"
+            className="bg-[#38BDF8]/65 text-[#082F49] dark:bg-[#38BDF8]/25 dark:text-[#38BDF8] px-1.5 py-0.5 rounded-[5px] font-bold box-decoration-clone"
           >
             {token.slice(2, -2)}
           </mark>
@@ -179,7 +179,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
     // Citas tipo Blockquote
     if (trimmed.startsWith('> ')) {
       nodes.push(
-        <blockquote key={i} className="border-l-2 border-[#1ea952] dark:border-[#a5ec6d] pl-3.5 py-1.5 my-1.5 text-current italic bg-[#1ea952]/[0.05] dark:bg-[#a5ec6d]/[0.06] rounded-r-lg">
+        <blockquote key={i} className="border-l-2 border-[#0EA5E9] dark:border-[#38BDF8] pl-3.5 py-1.5 my-1.5 text-current italic bg-[#0EA5E9]/[0.05] dark:bg-[#38BDF8]/[0.06] rounded-r-lg">
           {renderFormattedText(trimmed.slice(2))}
         </blockquote>
       );

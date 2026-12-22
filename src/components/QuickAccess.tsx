@@ -571,15 +571,13 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
         </>
       )}
 
-      {/* BARRA DE NAVEGACIÓN INFERIOR: Nativa de ancho completo en móvil (con safe-area) y Dock flotante en escritorio */}
+      {/* BARRA TIPO DOCK DEL IPHONE: Cápsula flotante translúcida con safe-area en móvil y escritorio */}
       {!preview && (
         <nav
-          className={`no-print fixed z-[66] font-sans backdrop-blur-2xl transition-all
-            bottom-0 left-0 right-0 w-full grid grid-cols-6 gap-0.5 px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] border-t
-            md:bottom-4 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-auto md:flex md:items-center md:gap-1 md:p-1.5 md:rounded-2xl md:border md:shadow-2xl ${
+          className={`no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-[max(0.75rem,env(safe-area-inset-bottom))] w-[calc(100%-1.25rem)] max-w-[430px] md:w-auto md:max-w-none grid grid-cols-6 md:flex md:items-center gap-1 p-1.5 rounded-[28px] md:rounded-full backdrop-blur-2xl border shadow-[0_12px_36px_rgba(0,0,0,0.18)] dark:shadow-[0_14px_42px_rgba(0,0,0,0.68)] font-sans transition-all ${
             variant === 'pulpit'
-              ? 'bg-[#0B0B0E]/95 border-white/[0.08]'
-              : 'bg-white/95 border-black/[0.06] dark:bg-[#0B0B0E]/95 dark:border-white/[0.08]'
+              ? 'bg-[#121418]/85 border-white/[0.12]'
+              : 'bg-white/82 border-black/[0.08] dark:bg-[#121418]/85 dark:border-white/[0.12]'
           }`}
         >
           {dockButtons.map(b => {
@@ -588,19 +586,19 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
               <button
                 key={b.key}
                 onClick={() => onDock(b.key)}
-                className={`relative flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-1.5 py-1.5 md:px-3.5 md:py-2 rounded-xl text-[10px] md:text-xs font-bold transition-all active:scale-95 whitespace-nowrap min-h-[44px] md:min-h-0 ${
+                className={`relative flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-1.5 py-1.5 md:px-3.5 md:py-2 rounded-[20px] md:rounded-full text-[10px] md:text-xs font-bold transition-all active:scale-95 whitespace-nowrap min-h-[46px] md:min-h-0 ${
                   active
-                    ? 'bg-[#0284C7] text-white dark:bg-[#38BDF8] dark:text-[#04121E] shadow-xs'
+                    ? 'bg-[#38BDF8] text-[#082F49] shadow-[0_4px_14px_rgba(56,189,248,0.38)]'
                     : variant === 'pulpit'
-                    ? 'text-neutral-400 hover:bg-white/[0.08] hover:text-white'
-                    : 'text-[#64748B] dark:text-[#9CA3AF] hover:bg-black/[0.04] dark:hover:bg-white/[0.07] hover:text-[#0F172A] dark:hover:text-white'
+                    ? 'text-neutral-300 hover:bg-white/[0.09] hover:text-white'
+                    : 'text-[#52525B] dark:text-[#A1A1AA] hover:bg-sky-500/[0.08] dark:hover:bg-white/[0.08] hover:text-[#0EA5E9] dark:hover:text-[#7DD3FC]'
                 }`}
                 title={b.key === 'buscar' ? 'Buscar (⌘K)' : b.label}
               >
                 <b.icon size={17} className="md:w-[15px] md:h-[15px]" />
                 <span className="truncate max-w-full leading-tight">{b.label}</span>
                 {!!b.count && (
-                  <span className={`hidden md:inline text-[10px] font-bold ${active ? 'opacity-80' : 'text-[#0284C7] dark:text-[#38BDF8]'}`}>
+                  <span className={`hidden md:inline text-[10px] font-bold ${active ? 'opacity-80' : 'text-[#0EA5E9] dark:text-[#7DD3FC]'}`}>
                     {b.count}
                   </span>
                 )}
