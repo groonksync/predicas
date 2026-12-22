@@ -51,7 +51,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
             }}
             className={`inline-flex items-center gap-1 px-2 py-0.5 mx-0.5 rounded-lg text-[0.88em] font-bold align-baseline transition-all ${
               isMain
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-[#34D399] border border-emerald-500/30 hover:bg-emerald-500/25'
+                ? 'bg-sky-500/15 text-sky-700 dark:text-[#38BDF8] border border-sky-500/30 hover:bg-sky-500/25'
                 : 'bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-500/30 hover:bg-sky-500/25'
             } ${onVerseLinkClick ? 'cursor-pointer active:scale-95' : 'cursor-default'}`}
             title={onVerseLinkClick ? 'Toca para abrir este versículo en grande' : label}
@@ -193,7 +193,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
           <span
             className={`mt-1 w-4 h-4 rounded flex items-center justify-center flex-shrink-0 text-[10px] font-black border ${
               checked
-                ? 'bg-[#34D399] border-[#34D399] text-black'
+                ? 'bg-[#38BDF8] border-[#38BDF8] text-black'
                 : 'border-current/35 text-transparent'
             }`}
           >

@@ -523,7 +523,7 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
       {sheet && (
         <>
           <div className="fixed inset-0 z-[64] bg-black/30" onClick={() => setSheet(null)} />
-          <div className="fixed z-[65] left-1/2 -translate-x-1/2 bottom-24 w-[calc(100%-2rem)] max-w-3xl bg-[#111111]/95 backdrop-blur-2xl rounded-3xl shadow-2xl text-white font-sans animate-scaleIn">
+          <div className="fixed z-[65] left-1/2 -translate-x-1/2 bottom-[74px] md:bottom-24 w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-3xl bg-[#111111]/95 backdrop-blur-2xl rounded-3xl shadow-2xl text-white font-sans animate-scaleIn">
             <div className="flex items-center justify-between px-5 py-4">
               <h3 className="text-sm font-bold">{sheetTitle[sheet]}</h3>
               <button onClick={() => setSheet(null)} className="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-white/[0.08]">
@@ -571,13 +571,15 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
         </>
       )}
 
-      {/* BARRA FLOTANTE DE ACCESO RÁPIDO SIN TRAZOS (oculta cuando hay vista previa gigante) */}
+      {/* BARRA DE NAVEGACIÓN INFERIOR: Nativa de ancho completo en móvil (con safe-area) y Dock flotante en escritorio */}
       {!preview && (
         <nav
-          className={`no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-4 max-w-[calc(100vw-1.5rem)] overflow-x-auto scrollbar-none flex items-center gap-1 p-1.5 rounded-2xl backdrop-blur-2xl shadow-2xl font-sans border ${
+          className={`no-print fixed z-[66] font-sans backdrop-blur-2xl transition-all
+            bottom-0 left-0 right-0 w-full grid grid-cols-6 gap-0.5 px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] border-t
+            md:bottom-4 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-auto md:flex md:items-center md:gap-1 md:p-1.5 md:rounded-2xl md:border md:shadow-2xl ${
             variant === 'pulpit'
-              ? 'bg-[#0D0D0D]/95 border-white/[0.08]'
-              : 'bg-white/95 border-black/[0.06] dark:bg-[#0D0D0D]/95 dark:border-white/[0.08]'
+              ? 'bg-[#0B0B0E]/95 border-white/[0.08]'
+              : 'bg-white/95 border-black/[0.06] dark:bg-[#0B0B0E]/95 dark:border-white/[0.08]'
           }`}
         >
           {dockButtons.map(b => {
@@ -586,21 +588,21 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
               <button
                 key={b.key}
                 onClick={() => onDock(b.key)}
-                className={`relative flex flex-col sm:flex-row items-center gap-1 sm:gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-[10px] sm:text-xs font-bold transition-all active:scale-95 whitespace-nowrap ${
+                className={`relative flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-1.5 py-1.5 md:px-3.5 md:py-2 rounded-xl text-[10px] md:text-xs font-bold transition-all active:scale-95 whitespace-nowrap min-h-[44px] md:min-h-0 ${
                   active
-                    ? variant === 'pulpit'
-                      ? 'bg-white text-[#121214]'
-                      : 'bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black'
+                    ? 'bg-[#0284C7] text-white dark:bg-[#38BDF8] dark:text-[#04121E] shadow-xs'
                     : variant === 'pulpit'
-                    ? 'text-neutral-300 hover:bg-white/[0.08] hover:text-white'
-                    : 'text-[#4A4A52] dark:text-[#C8C8D0] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'
+                    ? 'text-neutral-400 hover:bg-white/[0.08] hover:text-white'
+                    : 'text-[#64748B] dark:text-[#9CA3AF] hover:bg-black/[0.04] dark:hover:bg-white/[0.07] hover:text-[#0F172A] dark:hover:text-white'
                 }`}
                 title={b.key === 'buscar' ? 'Buscar (⌘K)' : b.label}
               >
-                <b.icon size={15} />
-                <span>{b.label}</span>
+                <b.icon size={17} className="md:w-[15px] md:h-[15px]" />
+                <span className="truncate max-w-full leading-tight">{b.label}</span>
                 {!!b.count && (
-                  <span className="hidden sm:inline text-[10px] font-bold opacity-70">{b.count}</span>
+                  <span className={`hidden md:inline text-[10px] font-bold ${active ? 'opacity-80' : 'text-[#0284C7] dark:text-[#38BDF8]'}`}>
+                    {b.count}
+                  </span>
                 )}
               </button>
             );

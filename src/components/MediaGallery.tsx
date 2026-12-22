@@ -418,12 +418,12 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                   >
                     {isProcessing ? (
                       <>
-                        <Loader2 size={18} className="animate-spin text-[#34D399]" />
+                        <Loader2 size={18} className="animate-spin text-[#38BDF8]" />
                         <span>Guardando imagen en este dispositivo...</span>
                       </>
                     ) : (
                       <>
-                        <Upload size={18} className="text-[#34D399]" />
+                        <Upload size={18} className="text-[#38BDF8]" />
                         <span>Seleccionar imágenes desde tu computadora o celular</span>
                         <span className="text-[11px] font-normal text-[#8E8E93]">
                           Se guardan localmente sin subir a la nube
@@ -525,12 +525,12 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                   >
                     {isProcessing ? (
                       <>
-                        <Loader2 size={18} className="animate-spin text-[#34D399]" />
+                        <Loader2 size={18} className="animate-spin text-[#38BDF8]" />
                         <span>Generando carátula y vinculando video local...</span>
                       </>
                     ) : (
                       <>
-                        <Film size={18} className="text-[#34D399]" />
+                        <Film size={18} className="text-[#38BDF8]" />
                         <span>Elegir video desde tu computadora o dispositivo (MP4, MOV, WebM)</span>
                         <span className="text-[11px] font-normal text-[#8E8E93]">
                           Reproducción directa y local sin subir a la nube · Carátula automática
@@ -627,7 +627,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
 
                       <div className="absolute top-2 left-2">
                         {img.isLocal && (
-                          <span className="text-[9px] font-bold px-2 py-0.5 rounded-md bg-black/70 text-[#34D399] backdrop-blur-sm">
+                          <span className="text-[9px] font-bold px-2 py-0.5 rounded-md bg-black/70 text-[#38BDF8] backdrop-blur-sm">
                             Local
                           </span>
                         )}
@@ -698,7 +698,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                         <div className="absolute top-2.5 left-2.5">
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-md ${
                             vid.isLocal
-                              ? 'bg-black/75 text-[#34D399]'
+                              ? 'bg-black/75 text-[#38BDF8]'
                               : 'bg-black/75 text-white/90'
                           }`}>
                             {vid.isLocal ? 'Local · Equipo' : 'YouTube / Web'}
@@ -853,7 +853,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <Film size={15} className="text-[#34D399] flex-shrink-0" />
+              <Film size={15} className="text-[#38BDF8] flex-shrink-0" />
               <span className="text-xs sm:text-sm font-bold truncate">{activeVideo.video.title}</span>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/10 text-white/70 flex-shrink-0">
                 {activeVideo.video.isLocal ? 'Reproducción local' : 'Video web'}

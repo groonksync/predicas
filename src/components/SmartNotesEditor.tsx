@@ -448,7 +448,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           <button
             type="button"
             onClick={() => setShowVersePicker(prev => !prev)}
-            className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F3F5] hover:bg-[#E6E8EC] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-[#34D399] border border-black/[0.05] dark:border-[#34D399]/25 flex items-center gap-1 transition-all"
+            className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F3F5] hover:bg-[#E6E8EC] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-[#38BDF8] border border-black/[0.05] dark:border-[#38BDF8]/25 flex items-center gap-1 transition-all"
             title="Insertar pasaje principal o versículos complementarios"
           >
             <BookOpen size={12} />
@@ -468,7 +468,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
                   onClick={() => insertAtCursor(cmd.snippet)}
                   className="w-full flex items-start gap-2.5 px-2.5 py-2 rounded-xl hover:bg-[#F4F5F7] dark:hover:bg-[#1C1C1C] text-left transition-colors"
                 >
-                  <cmd.icon size={14} className="mt-0.5 text-[#34D399] flex-shrink-0" />
+                  <cmd.icon size={14} className="mt-0.5 text-[#38BDF8] flex-shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold text-[#1C1C1E] dark:text-white truncate">
@@ -495,7 +495,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           rows={rows}
-          className="w-full text-xs sm:text-sm font-sans leading-relaxed text-[#1C1C1E] dark:text-neutral-100 bg-[#F6F7F9] dark:bg-[#161616] border border-black/[0.04] dark:border-white/[0.06] p-4 rounded-2xl outline-none focus:border-black/20 dark:focus:border-[#34D399]/40 resize-y transition-colors"
+          className="w-full text-xs sm:text-sm font-sans leading-relaxed text-[#1C1C1E] dark:text-neutral-100 bg-[#F6F7F9] dark:bg-[#161616] border border-black/[0.04] dark:border-white/[0.06] p-4 rounded-2xl outline-none focus:border-black/20 dark:focus:border-[#38BDF8]/40 resize-y transition-colors"
           placeholder={placeholder}
           autoFocus={autoFocus}
         />
@@ -529,13 +529,13 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
                   <cmd.icon
                     size={14}
                     className={`mt-0.5 flex-shrink-0 ${
-                      cmd.category === 'versiculos' ? 'text-[#34D399]' : 'opacity-70'
+                      cmd.category === 'versiculos' ? 'text-[#38BDF8]' : 'opacity-70'
                     }`}
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold truncate">{cmd.label}</span>
-                      <span className={`text-[10px] font-mono flex-shrink-0 ${active ? 'text-[#34D399]' : 'text-[#8E8E93]'}`}>
+                      <span className={`text-[10px] font-mono flex-shrink-0 ${active ? 'text-[#38BDF8]' : 'text-[#8E8E93]'}`}>
                         {cmd.trigger}
                       </span>
                     </div>
@@ -551,7 +551,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
       </div>
 
       <p className="text-[10px] text-[#8E8E93] flex items-center gap-1.5 px-1">
-        <span className="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] font-mono font-bold text-[#1C1C1E] dark:text-[#34D399]">
+        <span className="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] font-mono font-bold text-[#1C1C1E] dark:text-[#38BDF8]">
           /
         </span>
         <span>

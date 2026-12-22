@@ -379,7 +379,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const renderMainHero = () => {
     const v = study.mainVerse;
     return (
-      <section className="relative overflow-hidden rounded-[26px] bg-[#141418] dark:bg-[#141414] border border-black/[0.06] dark:border-white/[0.08] text-white p-6 sm:p-8 shadow-xl">
+      <section className="relative overflow-hidden rounded-[26px] bg-[#0F172A] dark:bg-[#0D131D] border border-sky-500/20 dark:border-[#38BDF8]/20 text-white p-6 sm:p-8 shadow-xl">
         <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/[0.03] blur-3xl" />
 
         <div className="relative space-y-5">
@@ -448,7 +448,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
           {/* Texto bíblico escalable */}
           <div className="flex gap-4">
-            <span className="w-1 rounded-full bg-[#34D399]/80 flex-shrink-0" />
+            <span className="w-1 rounded-full bg-[#38BDF8]/80 flex-shrink-0" />
             <p
               className="font-serif leading-[1.6] text-white/95 select-text"
               style={{ fontSize: `calc(1.3rem * ${fontScale / 100})` }}
@@ -532,7 +532,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           </div>
           <button
             onClick={onOpenVerseModal}
-            className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#1C1C1E] text-white dark:bg-white dark:text-black hover:opacity-90 active:scale-90 transition-all shadow-xs flex-shrink-0"
+            className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0284C7] text-white dark:bg-[#38BDF8] dark:text-[#04121E] hover:opacity-90 active:scale-90 transition-all shadow-xs flex-shrink-0"
             title="Añadir versículo complementario"
           >
             <Plus size={17} />
@@ -556,7 +556,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             <span className="absolute left-[14px] top-4 bottom-4 w-px bg-black/[0.07] dark:bg-white/[0.07]" />
             {visibleVerses.map((verse, idx) => (
               <li key={verse.id} className="group relative flex gap-3.5 p-2 -mx-2 rounded-2xl hover:bg-[#F6F7F9] dark:hover:bg-[#191919] transition-colors">
-                <span className="relative z-10 w-[28px] h-[28px] rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0 bg-[#1C1C1E] text-white dark:bg-white dark:text-black ring-4 ring-white dark:ring-[#111111]">
+                <span className="relative z-10 w-[28px] h-[28px] rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0 bg-[#0284C7] text-white dark:bg-[#38BDF8] dark:text-[#04121E] ring-4 ring-white dark:ring-[#111111]">
                   {idx + 1}
                 </span>
                 <div className="min-w-0 flex-1 pb-1">
@@ -953,7 +953,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               />
             ) : (
               <div className="py-6 text-center text-xs text-[#8E8E93]">
-                Toca aquí para escribir exégesis, tablas, listas o usar comandos con <code className="font-mono text-[#34D399]">/</code>.
+                Toca aquí para escribir exégesis, tablas, listas o usar comandos con <code className="font-mono text-[#38BDF8]">/</code>.
               </div>
             )}
           </div>
@@ -1183,13 +1183,13 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 <span
                   className={`text-[11px] font-bold px-3 py-1 rounded-xl inline-flex items-center gap-2 ${
                     dateInfo.tone === 'hoy' || dateInfo.tone === 'proxima'
-                      ? 'bg-[#1C1C1E] text-white dark:bg-[#34D399]/10 dark:text-[#34D399] border border-transparent dark:border-[#34D399]/25'
+                      ? 'bg-sky-50 text-[#0284C7] border border-sky-200 dark:bg-[#38BDF8]/12 dark:text-[#38BDF8] dark:border-[#38BDF8]/25'
                       : 'bg-[#F2F3F5] dark:bg-[#191919] text-[#636366] dark:text-neutral-300'
                   }`}
                   title={dateInfo.message}
                 >
                   {(dateInfo.tone === 'hoy' || dateInfo.tone === 'proxima') && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] flex-shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] flex-shrink-0" />
                   )}
                   <Calendar size={12} className="opacity-70 flex-shrink-0" />
                   <span>{dateInfo.weekday ? `${dateInfo.weekday}, ${dateInfo.long}` : study.date}</span>
@@ -1387,7 +1387,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 onClick={() => toggleModule(m.key)}
                 className={`px-2.5 py-1.5 rounded-xl transition-all flex items-center gap-1 whitespace-nowrap border ${
                   modules[m.key]
-                    ? 'bg-[#1C1C1E] text-white border-transparent dark:bg-[#E5E5E5] dark:text-black dark:border-transparent'
+                    ? 'bg-[#0284C7] text-white border-transparent dark:bg-[#38BDF8]/15 dark:text-[#38BDF8] dark:border-[#38BDF8]/30'
                     : 'bg-transparent border-transparent text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.05]'
                 }`}
               >

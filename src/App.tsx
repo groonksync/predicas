@@ -9,6 +9,7 @@ import { ImageModal } from './components/ImageModal';
 import { CreateStudyModal } from './components/CreateStudyModal';
 import { PrintPreviewModal } from './components/PrintPreviewModal';
 import { QuickAccess } from './components/QuickAccess';
+import { LockScreen } from './components/LockScreen';
 import { INITIAL_TOPICS, INITIAL_STUDIES } from './data/initialData';
 import { Topic, Study, BibleVerse } from './types';
 
@@ -58,6 +59,14 @@ export const App: React.FC = () => {
   const [isCreateStudyModalOpen, setIsCreateStudyModalOpen] = useState(false);
   const [isPrintPreviewOpen, setIsPrintPreviewOpen] = useState(false);
   const [imageModalData, setImageModalData] = useState<{ url: string; title: string } | null>(null);
+
+  // Bloqueo privado con PIN (estilo Finanzas /acceso)
+  const [lockPin, setLockPin] = useState<string>(() => localStorage.getItem('predicas_lock_pin') || '');
+  const [isLocked, setIsLocked] = useState<boolean>(() => {
+    const pin = localStorage.getItem('predicas_lock_pin');
+    return Boolean(pin) && localStorage.getItem('predicas_locked') !== 'false';
+  });
+  const [isSettingUpLock, setIsSettingUpLock] = useState(false);
 
   useEffect(() => {
     localStorage.setItem('study_theme', theme);
@@ -345,12 +354,40 @@ export const App: React.FC = () => {
   };
 
   const getThemeClass = () => {
-    if (theme === 'dark') return 'dark bg-[#000000] text-[#F5F5F7]';
-    return 'bg-[#FAFAFB] text-[#1C1C1E]';
+    if (theme === 'dark') return 'dark bg-[#080809] text-[#F5F5F7]';
+    return 'bg-[#F4F6F9] text-[#0F172A]';
   };
 
   return (
-    <div className={`h-screen overflow-hidden flex flex-col ${getThemeClass()} transition-colors duration-200`}>
+    <div className={`h-[100dvh] w-full overflow-hidden flex flex-col ${getThemeClass()} transition-colors duration-200`}>
+      {(isLocked || isSettingUpLock) && (
+        <LockScreen
+          mode={isSettingUpLock ? 'setup' : 'unlock'}
+          savedPin={lockPin}
+          theme={theme}
+          onToggleTheme={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}
+          onUnlock={() => {
+            setIsLocked(false);
+            localStorage.setItem('predicas_locked', 'false');
+          }}
+          onSavePin={(newPin) => {
+            setLockPin(newPin);
+            localStorage.setItem('predicas_lock_pin', newPin);
+            localStorage.setItem('predicas_locked', 'true');
+            setIsSettingUpLock(false);
+            setIsLocked(true);
+          }}
+          onCancelSetup={() => setIsSettingUpLock(false)}
+          onRemovePin={() => {
+            setLockPin('');
+            localStorage.removeItem('predicas_lock_pin');
+            localStorage.removeItem('predicas_locked');
+            setIsSettingUpLock(false);
+            setIsLocked(false);
+          }}
+        />
+      )}
+
       <Navbar
         topics={topics}
         activeTopicId={activeTopicId}
@@ -370,6 +407,16 @@ export const App: React.FC = () => {
         setTheme={setTheme}
         activeTopicName={currentTopic?.name}
         activeStudyTitle={currentStudy?.title}
+        hasLockPin={Boolean(lockPin)}
+        onLockApp={() => {
+          if (lockPin) {
+            localStorage.setItem('predicas_locked', 'true');
+            setIsLocked(true);
+          } else {
+            setIsSettingUpLock(true);
+          }
+        }}
+        onConfigureLock={() => setIsSettingUpLock(true)}
       />
 
       <div className="flex-1 flex overflow-hidden">
