@@ -408,7 +408,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           <button
             type="button"
             onClick={() => wrapSelection('==', '==', 'texto remarcado')}
-            className="px-2 py-1 rounded-full bg-[#f6d55c]/45 hover:bg-[#f6d55c]/75 text-[#241a05] dark:bg-[#f6d55c]/22 dark:hover:bg-[#f6d55c]/35 dark:text-[#fef08a] flex items-center gap-1 text-[11px] font-bold transition-colors"
+            className="px-2 py-1 rounded-full bg-[#a5ec6d]/45 hover:bg-[#a5ec6d]/75 text-[#123117] dark:bg-[#a5ec6d]/20 dark:hover:bg-[#a5ec6d]/32 dark:text-[#a5ec6d] flex items-center gap-1 text-[11px] font-bold transition-colors"
             title="Remarcar texto (==texto==)"
           >
             <Highlighter size={12} />
@@ -549,7 +549,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
                     size={14}
                     className={`mt-0.5 flex-shrink-0 ${
                       active
-                        ? 'text-[#241a05]'
+                        ? 'text-[#123117]'
                         : cmd.category === 'versiculos'
                           ? 'text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]'
                           : 'opacity-70'

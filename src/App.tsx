@@ -357,7 +357,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className={`h-[100dvh] overflow-hidden flex flex-col ${getThemeClass()} transition-colors duration-200`}>
+    <div className={`fixed inset-0 overflow-hidden flex flex-col ${getThemeClass()} transition-colors duration-200 print:static print:h-auto print:overflow-visible`}>
       <Navbar
         topics={topics}
         activeTopicId={activeTopicId}
@@ -466,7 +466,7 @@ export const App: React.FC = () => {
               <section className="order-1 lg:order-2 sn-card p-5 sm:p-7 flex flex-col justify-between gap-5 sm:gap-6">
                 <div className="space-y-4">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-12 h-12 rounded-[14px] bg-[#2e2459] text-[#f6d55c] flex items-center justify-center shadow-sn-btn">
+                    <div className="w-12 h-12 rounded-[14px] bg-[#163a1c] text-[#a5ec6d] flex items-center justify-center shadow-sn-btn">
                       <BookOpen size={22} />
                     </div>
                     <div className="w-11 h-11 rounded-[14px] bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex items-center justify-center">

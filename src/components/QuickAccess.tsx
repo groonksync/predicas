@@ -151,8 +151,8 @@ export const BigPreview: React.FC<{
             onClick={() => setPreviewTheme(isLight ? 'dark' : 'light')}
             className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all active:scale-95 ${
               isLight
-                ? 'bg-[#f4f6f8] border-[#dde2ea] text-[#18181b] hover:border-[#2e2459]'
-                : 'bg-[#171719] border-[#2c2c31] text-[#e4e4e7] hover:border-[#f6d55c]'
+                ? 'bg-[#f4f6f8] border-[#dde2ea] text-[#18181b] hover:border-[#163a1c]'
+                : 'bg-[#171719] border-[#2c2c31] text-[#e4e4e7] hover:border-[#a5ec6d]'
             }`}
             title={isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
           >
@@ -183,7 +183,7 @@ export const BigPreview: React.FC<{
           <button
             onClick={onClose}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold active:scale-95 transition-all whitespace-nowrap ${
-              isLight ? 'bg-[#2e2459] text-white hover:bg-[#3d3073]' : 'bg-[#f6d55c] text-[#1c1403] hover:bg-[#ebc334]'
+              isLight ? 'bg-[#163a1c] text-white hover:bg-[#1f4d26]' : 'bg-[#a5ec6d] text-[#0d2210] hover:bg-[#93e454]'
             }`}
           >
             <X size={14} /> Cerrar
@@ -194,7 +194,7 @@ export const BigPreview: React.FC<{
       <div className="flex-1 overflow-y-auto flex items-center justify-center px-6 sm:px-14 lg:px-24 py-10" onClick={onClose}>
         <div className="max-w-6xl w-full" onClick={e => e.stopPropagation()}>
           <h2
-            className={`font-extrabold tracking-tight mb-6 ${isLight ? 'text-[#2e2459]' : 'text-[#f6d55c]'}`}
+            className={`font-extrabold tracking-tight mb-6 ${isLight ? 'text-[#163a1c]' : 'text-[#a5ec6d]'}`}
             style={{ fontSize: `calc(2.75rem * ${scale / 100})`, lineHeight: 1.15 }}
           >
             {item.title}
@@ -227,8 +227,8 @@ export const BigPreview: React.FC<{
             onClick={() => onIndexChange(index - 1)}
             className={`flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold border disabled:opacity-30 active:scale-95 whitespace-nowrap ${
               isLight
-                ? 'bg-white border-[#dde2ea] text-[#09090b] hover:border-[#2e2459]'
-                : 'bg-[#111113] border-[#2c2c31] text-[#f4f4f5] hover:border-[#f6d55c]'
+                ? 'bg-white border-[#dde2ea] text-[#09090b] hover:border-[#163a1c]'
+                : 'bg-[#111113] border-[#2c2c31] text-[#f4f4f5] hover:border-[#a5ec6d]'
             }`}
           >
             <ChevronLeft size={16} /> Anterior
@@ -238,8 +238,8 @@ export const BigPreview: React.FC<{
             onClick={() => onIndexChange(index + 1)}
             className={`flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold border disabled:opacity-30 active:scale-95 whitespace-nowrap ${
               isLight
-                ? 'bg-white border-[#dde2ea] text-[#09090b] hover:border-[#2e2459]'
-                : 'bg-[#111113] border-[#2c2c31] text-[#f4f4f5] hover:border-[#f6d55c]'
+                ? 'bg-white border-[#dde2ea] text-[#09090b] hover:border-[#163a1c]'
+                : 'bg-[#111113] border-[#2c2c31] text-[#f4f4f5] hover:border-[#a5ec6d]'
             }`}
           >
             Siguiente <ChevronRight size={16} />
@@ -575,32 +575,79 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
         </>
       )}
 
-      {/* BARRA FLOTANTE LIQUID GLASS iOS 27 (6 tabs en smartphone, cápsula centrada en escritorio) */}
+      {/* DEGRADADO SUTIL INFERIOR EN SMARTPHONE (integra el dock con el borde sin cortes bruscos) */}
+      {!preview && (
+        <div
+          aria-hidden="true"
+          className="no-print sm:hidden pointer-events-none fixed inset-x-0 bottom-0 h-[84px] z-[60] bg-gradient-to-t from-[var(--sn-bg)] via-[var(--sn-bg)]/65 to-transparent"
+        />
+      )}
+
+      {/* DOCK FLOTANTE iOS 27 LIQUID GLASS (Cápsula de 5 pestañas + Botón circular Buscar en móvil; cápsula unificada en escritorio) */}
       {!preview && (
         <nav
-          className={`no-print ios-dock fixed z-[66] inset-x-3 sm:inset-x-auto ${dockCenterClass} sm:-translate-x-1/2 bottom-[max(0.75rem,env(safe-area-inset-bottom,0px))] sm:bottom-4 sm:max-w-[calc(100vw-1.5rem)] grid grid-cols-6 sm:flex sm:items-center gap-0.5 sm:gap-1 p-1.5 rounded-[26px] sm:rounded-full font-sans border border-[var(--sn-border-strong)]/80 transition-[left] duration-200`}
+          aria-label="Acceso rápido"
+          className={`no-print fixed z-[66] inset-x-3.5 sm:inset-x-auto ${dockCenterClass} sm:-translate-x-1/2 bottom-[max(0.75rem,calc(env(safe-area-inset-bottom,0px)+0.25rem))] sm:bottom-4 flex items-center gap-2 sm:gap-0 font-sans transition-[left] duration-200`}
         >
-          {dockButtons.map(b => {
-            const active = sheet === b.key || (b.key === 'buscar' && searchOpen);
-            return (
-              <button
-                key={b.key}
-                onClick={() => onDock(b.key)}
-                className={`relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-2 sm:px-4 sm:py-2 min-h-[46px] sm:min-h-0 rounded-[20px] sm:rounded-full text-[10px] sm:text-xs font-semibold transition-all active:scale-95 whitespace-nowrap ${
-                  active
-                    ? 'sn-pill-active'
-                    : 'text-[var(--sn-muted)] hover:bg-[var(--sn-surface-2)] hover:text-[var(--sn-text-strong)]'
-                }`}
-                title={b.key === 'buscar' ? 'Buscar (⌘K)' : b.label}
-              >
-                <b.icon size={17} className="sm:w-[15px] sm:h-[15px]" />
-                <span className="leading-none">{b.label}</span>
-                {!!b.count && (
-                  <span className="hidden sm:inline text-[10px] font-bold opacity-75 tabular-nums">{b.count}</span>
-                )}
-              </button>
-            );
-          })}
+          {/* Cápsula principal de cristal */}
+          <div className="ios-dock flex-1 sm:flex-none h-[54px] sm:h-auto rounded-full p-1 sm:p-1.5 grid grid-cols-5 sm:flex sm:items-center gap-0.5 sm:gap-1">
+            {/* Botón Buscar integrado solo en escritorio (en iPhone va separado como esfera iOS 27) */}
+            <button
+              type="button"
+              onClick={() => onDock('buscar')}
+              className={`hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-all active:scale-95 whitespace-nowrap ${
+                searchOpen
+                  ? 'sn-pill-active'
+                  : 'bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] hover:opacity-90'
+              }`}
+              title="Buscar (⌘K)"
+            >
+              <Search size={14} />
+              <span>Buscar</span>
+            </button>
+
+            <span className="hidden sm:block w-px h-5 bg-[var(--sn-border-strong)] mx-0.5 flex-shrink-0" />
+
+            {dockButtons
+              .filter(b => b.key !== 'buscar')
+              .map(b => {
+                const active = sheet === b.key;
+                return (
+                  <button
+                    key={b.key}
+                    type="button"
+                    onClick={() => onDock(b.key)}
+                    className={`relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 h-full sm:h-auto px-1 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[9.5px] sm:text-xs font-semibold transition-all duration-150 active:scale-95 whitespace-nowrap ${
+                      active
+                        ? 'sn-pill-active shadow-sm'
+                        : 'text-[var(--sn-muted)] hover:bg-[var(--sn-surface-2)] hover:text-[var(--sn-text-strong)]'
+                    }`}
+                    title={b.label}
+                  >
+                    <b.icon size={17} strokeWidth={active ? 2.3 : 1.9} className="sm:w-[15px] sm:h-[15px]" />
+                    <span className="leading-none tracking-[-0.01em]">{b.label}</span>
+                    {!!b.count && (
+                      <span className="hidden sm:inline text-[10px] font-bold opacity-75 tabular-nums">{b.count}</span>
+                    )}
+                  </button>
+                );
+              })}
+          </div>
+
+          {/* Botón circular independiente de Búsqueda (firma visual iOS 27 en smartphone) */}
+          <button
+            type="button"
+            onClick={() => onDock('buscar')}
+            className={`sm:hidden w-[54px] h-[54px] rounded-full flex-shrink-0 flex items-center justify-center transition-all duration-150 active:scale-95 ${
+              searchOpen
+                ? 'sn-pill-active shadow-lg'
+                : 'bg-[#163a1c] text-[#a5ec6d] dark:bg-[#a5ec6d] dark:text-[#0d2210] shadow-[0_10px_26px_rgba(22,58,28,0.32)] dark:shadow-[0_10px_26px_rgba(0,0,0,0.6)] border border-white/15 dark:border-black/10'
+            }`}
+            title="Buscar en toda la prédica y Biblia"
+            aria-label="Buscar"
+          >
+            <Search size={20} strokeWidth={2.2} />
+          </button>
         </nav>
       )}
 

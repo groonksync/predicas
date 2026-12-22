@@ -14,7 +14,7 @@ export default {
         'sn-popover': '0 18px 44px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06)',
         'sn-dialog': '0 24px 64px rgba(15, 23, 42, 0.22)',
         'sn-btn': '0 2px 8px rgba(15, 23, 42, 0.06)',
-        'sn-btn-hover': '0 6px 18px rgba(46, 36, 89, 0.16)',
+        'sn-btn-hover': '0 6px 18px rgba(22, 58, 28, 0.12)',
       },
       colors: {
         sn: {

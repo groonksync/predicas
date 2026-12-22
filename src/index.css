@@ -14,27 +14,26 @@
   --sn-text: #18181b;
   --sn-muted: #6b7280;
   --sn-dim: #9ca3af;
-  /* Espiritualidad: Índigo Sagrado (primario) + Oro Remarcador Bíblico (énfasis) */
-  --sn-forest: #2e2459;
-  --sn-forest-hover: #3d3073;
+  --sn-forest: #163a1c;
+  --sn-forest-hover: #1f4d26;
   --sn-forest-ink: #ffffff;
-  --sn-lime: #f6d55c;
-  --sn-lime-strong: #ebc334;
-  --sn-lime-ink: #241a05;
-  --sn-emerald: #5b46b8;
-  --sn-emerald-hover: #49369c;
+  --sn-lime: #a5ec6d;
+  --sn-lime-strong: #93e454;
+  --sn-lime-ink: #123117;
+  --sn-emerald: #1ea952;
+  --sn-emerald-hover: #168a41;
   --sn-coral: #dc4c54;
   --sn-amber: #d98218;
-  --sn-hero-bg: #f8e284;
-  --sn-hero-border: #e8cc5c;
-  --sn-hero-ink: #241a05;
-  --sn-hero-sub-bg: rgba(255, 255, 255, 0.52);
-  --sn-hero-sub-border: rgba(255, 255, 255, 0.75);
-  --sn-chip-bg: rgba(46, 36, 89, 0.08);
-  --sn-chip-border: rgba(46, 36, 89, 0.18);
-  --sn-chip-ink: #2e2459;
-  --sn-icon-tile-bg: rgba(46, 36, 89, 0.08);
-  --sn-icon-tile-ink: #2e2459;
+  --sn-hero-bg: #a5ec6d;
+  --sn-hero-border: #96e05b;
+  --sn-hero-ink: #123117;
+  --sn-hero-sub-bg: rgba(255, 255, 255, 0.44);
+  --sn-hero-sub-border: rgba(255, 255, 255, 0.65);
+  --sn-chip-bg: rgba(22, 58, 28, 0.08);
+  --sn-chip-border: rgba(22, 58, 28, 0.16);
+  --sn-chip-ink: #163a1c;
+  --sn-icon-tile-bg: rgba(22, 58, 28, 0.08);
+  --sn-icon-tile-ink: #163a1c;
 }
 
 .dark {
@@ -49,40 +48,48 @@
   --sn-text: #e4e4e7;
   --sn-muted: #8c8c94;
   --sn-dim: #64646c;
-  /* Modo oscuro: Oro Remarcador (primario luminoso) + Amatista suave */
-  --sn-forest: #f6d55c;
-  --sn-forest-hover: #ebc334;
-  --sn-forest-ink: #1c1403;
-  --sn-lime: #f6d55c;
-  --sn-lime-strong: #ebc334;
-  --sn-lime-ink: #1c1403;
-  --sn-emerald: #a78bfa;
-  --sn-emerald-hover: #c4b5fd;
+  --sn-forest: #a5ec6d;
+  --sn-forest-hover: #93e454;
+  --sn-forest-ink: #0d2210;
+  --sn-lime: #a5ec6d;
+  --sn-lime-strong: #93e454;
+  --sn-lime-ink: #0d2210;
+  --sn-emerald: #1ea952;
+  --sn-emerald-hover: #168a41;
   --sn-coral: #f0656d;
-  --sn-amber: #f5b942;
-  --sn-hero-bg: #171422;
-  --sn-hero-border: rgba(246, 213, 92, 0.30);
-  --sn-hero-ink: #f4f4f5;
+  --sn-amber: #f0a442;
+  --sn-hero-bg: #141715;
+  --sn-hero-border: rgba(165, 236, 109, 0.28);
+  --sn-hero-ink: #f2f2f3;
   --sn-hero-sub-bg: rgba(255, 255, 255, 0.06);
-  --sn-hero-sub-border: rgba(255, 255, 255, 0.12);
-  --sn-chip-bg: rgba(246, 213, 92, 0.14);
-  --sn-chip-border: rgba(246, 213, 92, 0.30);
-  --sn-chip-ink: #f6d55c;
-  --sn-icon-tile-bg: rgba(167, 139, 250, 0.14);
-  --sn-icon-tile-ink: #c4b5fd;
+  --sn-hero-sub-border: rgba(255, 255, 255, 0.11);
+  --sn-chip-bg: rgba(165, 236, 109, 0.14);
+  --sn-chip-border: rgba(165, 236, 109, 0.30);
+  --sn-chip-ink: #a5ec6d;
+  --sn-icon-tile-bg: rgba(165, 236, 109, 0.12);
+  --sn-icon-tile-ink: #a5ec6d;
 }
 
 @layer base {
   * {
     -webkit-tap-highlight-color: transparent;
   }
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--sn-bg);
+  }
   ::selection {
-    background-color: rgba(246, 213, 92, 0.52);
-    color: #1c1403;
+    background-color: rgba(165, 236, 109, 0.45);
+    color: #123117;
   }
   .dark ::selection {
-    background-color: rgba(246, 213, 92, 0.32);
-    color: #fef9c3;
+    background-color: rgba(165, 236, 109, 0.28);
+    color: #f4f4f5;
   }
   body {
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
@@ -110,7 +117,7 @@
 }
 
 @layer components {
-  /* iOS 27 Liquid Glass surfaces (especialmente en smartphone) */
+  /* iOS 27 Liquid Glass surfaces */
   .ios-topbar {
     background-color: var(--sn-topbar-bg);
     -webkit-backdrop-filter: blur(26px) saturate(185%);
@@ -119,20 +126,22 @@
   }
 
   .ios-dock {
-    background-color: rgba(255, 255, 255, 0.84);
-    -webkit-backdrop-filter: blur(30px) saturate(195%);
-    backdrop-filter: blur(30px) saturate(195%);
+    background-color: rgba(255, 255, 255, 0.90);
+    -webkit-backdrop-filter: blur(32px) saturate(190%);
+    backdrop-filter: blur(32px) saturate(190%);
+    border: 1px solid rgba(221, 226, 234, 0.92);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.78),
-      0 14px 34px rgba(15, 23, 42, 0.14),
-      0 2px 8px rgba(15, 23, 42, 0.06);
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 12px 32px rgba(15, 23, 42, 0.14),
+      0 2px 6px rgba(15, 23, 42, 0.05);
   }
   .dark .ios-dock {
-    background-color: rgba(18, 18, 22, 0.82);
+    background-color: rgba(17, 17, 20, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.14),
-      0 16px 38px rgba(0, 0, 0, 0.65),
-      0 2px 10px rgba(0, 0, 0, 0.4);
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 16px 38px rgba(0, 0, 0, 0.68),
+      0 2px 10px rgba(0, 0, 0, 0.42);
   }
 
   .ios-sheet-handle {
