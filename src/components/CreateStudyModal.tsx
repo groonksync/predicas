@@ -322,28 +322,24 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 lg:p-7 font-sans select-none overflow-y-auto animate-fadeIn">
-      {/* Contenedor Modal Amplio y Cuadradito Adaptable a Modo Claro y Modo Gris */}
+    <div className="fixed inset-0 z-[80] bg-[#0f172a]/50 dark:bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-5 lg:p-7 font-sans select-none overflow-y-auto animate-fadeIn">
+      {/* Contenedor Modal (iOS Bottom Sheet en móvil, Modal centrado en escritorio) */}
       <div 
-        className={`w-[96vw] max-w-6xl h-[94vh] max-h-[920px] rounded-2xl shadow-2xl flex flex-col overflow-hidden my-auto transition-colors duration-200 ${
-          isLight 
-            ? 'bg-[#F8F9FB] text-[#1C1C1E]' 
-            : 'bg-[#0B0B0B] text-[#F5F5F7]'
-        }`}
+        className="sn-dialog w-full sm:w-[96vw] max-w-6xl h-[94dvh] sm:h-[94vh] max-h-[920px] rounded-t-[28px] rounded-b-none sm:rounded-[24px] pb-[env(safe-area-inset-bottom,0px)] sm:pb-0 flex flex-col overflow-hidden sm:my-auto text-[var(--sn-text)] transition-colors duration-200 animate-slideUp sm:animate-none"
         onClick={(e) => e.stopPropagation()}
       >
-        
-        {/* Cabecera Espaciosa con Márgenes Generosos */}
-        <div className={`px-8 pt-7 pb-5 flex items-center justify-between flex-shrink-0 transition-colors ${
-          isLight ? 'bg-white' : 'bg-[#121212]'
-        }`}>
-          <div>
-            <h2 className={`text-xl sm:text-2xl font-bold tracking-tight leading-tight ${
-              isLight ? 'text-[#1C1C1E]' : 'text-white'
-            }`}>
+        {/* Grabber iOS en móvil */}
+        <div className="pt-2.5 pb-1 sm:hidden flex-shrink-0 bg-[var(--sn-surface)]">
+          <div className="ios-sheet-handle" />
+        </div>
+
+        {/* Cabecera */}
+        <div className="px-5 sm:px-8 pt-3 sm:pt-6 pb-4 sm:pb-5 flex items-center justify-between gap-3 flex-shrink-0 bg-[var(--sn-surface)] border-b border-[var(--sn-border)]">
+          <div className="min-w-0">
+            <h2 className="text-lg sm:text-2xl font-bold tracking-[-0.03em] leading-tight text-[var(--sn-text-strong)] truncate">
               Nueva Prédica o Estudio
             </h2>
-            <p className="text-xs sm:text-sm text-[#8E8E93] font-normal mt-1">
+            <p className="text-xs sm:text-sm text-[var(--sn-muted)] font-normal mt-0.5 sm:mt-1 line-clamp-1">
               Organiza el tema, pasajes bíblicos y visualiza la estructura en tiempo real
             </p>
           </div>
@@ -353,14 +349,10 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
             <button
               type="button"
               onClick={() => setShowLivePreview(prev => !prev)}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all active:scale-95 ${
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-all active:scale-95 ${
                 showLivePreview
-                  ? isLight
-                    ? 'bg-[#EAEAEE] text-slate-800 hover:bg-[#DEDEE4]'
-                    : 'bg-[#1E1E1E] text-neutral-200 hover:bg-[#282828]'
-                  : isLight
-                    ? 'bg-[#1C1C1E] text-white hover:bg-black shadow-xs'
-                    : 'bg-white text-black hover:bg-neutral-200 shadow-xs'
+                  ? 'sn-btn-sec'
+                  : 'sn-btn-primary'
               }`}
               title={showLivePreview ? 'Ocultar vista previa para ampliar espacio de edición' : 'Mostrar vista previa en vivo'}
             >
@@ -371,48 +363,40 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all active:scale-95 ${
-                isLight 
-                  ? 'bg-[#EAEAEE] text-slate-700 hover:bg-[#DEDEE4] hover:text-black' 
-                  : 'bg-[#1E1E1E] text-neutral-300 hover:bg-[#282828] hover:text-white'
-              }`}
+              className="sn-circle-btn w-10 h-10"
               title="Cerrar modal"
             >
-              <X size={18} />
+              <X size={17} />
             </button>
           </div>
         </div>
 
         {/* Cuerpo Principal Dividido en Columnas */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 flex-1 min-h-0 overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 flex-1 min-h-0 overflow-hidden bg-[var(--sn-bg)]">
           
-          {/* COLUMNA IZQUIERDA: Formulario de Configuración (7 o 12 columnas) */}
+          {/* COLUMNA IZQUIERDA: Formulario de Configuración */}
           <form 
             id={`form-${inputId}`}
             onSubmit={handleSubmit} 
             className={`${
               showLivePreview ? 'lg:col-span-7' : 'lg:col-span-12 max-w-4xl mx-auto w-full'
-            } flex flex-col min-h-0 overflow-y-auto px-6 sm:px-8 py-6 space-y-6 scrollbar-thin scrollbar-thumb-neutral-400/20`}
+            } flex flex-col min-h-0 overflow-y-auto px-6 sm:px-8 py-6 space-y-6 scrollbar-thin`}
           >
             
             {/* 1. TEMA BÍBLICO AL QUE PERTENECE */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider flex items-center gap-1.5">
-                  <FolderOpen size={12} className="text-[#8E8E93]" />
+                <label className="sn-eyebrow flex items-center gap-1.5">
+                  <FolderOpen size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                   <span>Tema Bíblico al que pertenece:</span>
                 </label>
                 {onCreateTopicOnly && !isCreatingTopic && (
                   <button
                     type="button"
                     onClick={() => setIsCreatingTopic(true)}
-                    className={`text-[11px] font-semibold flex items-center gap-1 transition-colors px-2.5 py-1 rounded-xl ${
-                      isLight 
-                        ? 'bg-[#EAEAEE] text-slate-800 hover:bg-[#DEDEE4]' 
-                        : 'bg-[#242429] text-neutral-300 hover:bg-[#2F2F35] hover:text-white'
-                    }`}
+                    className="sn-btn-sec text-[11px] flex items-center gap-1 px-3 py-1"
                   >
-                    <Plus size={11} />
+                    <Plus size={11} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                     <span>Nuevo Tema</span>
                   </button>
                 )}
@@ -420,19 +404,13 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
 
               {/* Input inline para crear nuevo tema */}
               {isCreatingTopic && (
-                <div className={`flex items-center gap-2 p-2.5 rounded-2xl animate-fadeIn ${
-                  isLight ? 'bg-white shadow-xs' : 'bg-[#1A1A1A]'
-                }`}>
+                <div className="sn-card flex items-center gap-2 p-2.5 animate-fadeIn">
                   <input
                     type="text"
                     value={newTopicName}
                     onChange={(e) => setNewTopicName(e.target.value)}
                     placeholder="Nombre del nuevo tema bíblico..."
-                    className={`flex-1 rounded-xl px-3.5 py-2 text-xs outline-none ${
-                      isLight 
-                        ? 'bg-[#F2F2F7] text-slate-900 focus:bg-white' 
-                        : 'bg-[#18181C] text-white focus:bg-[#202026]'
-                    }`}
+                    className="sn-input flex-1 px-3.5 py-2 text-xs"
                     autoFocus
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
@@ -447,11 +425,7 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                     type="button"
                     onClick={handleSaveNewTopic}
                     disabled={!newTopicName.trim()}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1 shadow-sm active:scale-95 disabled:opacity-40 ${
-                      isLight 
-                        ? 'bg-[#1C1C1E] text-white hover:bg-black' 
-                        : 'bg-white text-black hover:bg-neutral-200'
-                    }`}
+                    className="sn-btn-primary px-4 py-2 text-xs flex items-center gap-1 disabled:opacity-40"
                   >
                     <Check size={13} />
                     <span>Guardar</span>
@@ -459,14 +433,14 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsCreatingTopic(false)}
-                    className="p-2 text-neutral-400 hover:text-neutral-600 dark:hover:text-white rounded-xl"
+                    className="sn-circle-btn w-8 h-8"
                   >
-                    <X size={15} />
+                    <X size={14} />
                   </button>
                 </div>
               )}
 
-              {/* Chips de temas bíblicos limpios */}
+              {/* Chips de temas bíblicos */}
               <div className="flex flex-wrap gap-2 pt-0.5">
                 {topics.map((t) => {
                   const isSelected = selectedTopicId === t.id;
@@ -475,14 +449,10 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                       key={t.id}
                       type="button"
                       onClick={() => setSelectedTopicId(t.id)}
-                      className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all active:scale-95 ${
+                      className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all active:scale-95 border ${
                         isSelected
-                          ? isLight
-                            ? 'bg-[#1C1C1E] text-white shadow-md font-bold scale-[1.02]'
-                            : 'bg-white text-black shadow-md font-bold scale-[1.02]'
-                          : isLight
-                            ? 'bg-[#EAEAEE] text-slate-800 hover:bg-[#DEDEE4]'
-                            : 'bg-[#1A1A1A] text-neutral-300 hover:bg-[#2A2A30] hover:text-white'
+                          ? 'sn-pill-active border-transparent'
+                          : 'bg-[var(--sn-surface)] border-[var(--sn-border-strong)] text-[var(--sn-text)] hover:border-[var(--sn-forest)]'
                       }`}
                     >
                       {t.name}
@@ -495,21 +465,17 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
             {/* 2. TÍTULO DEL MENSAJE */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider block">
+                <label className="sn-eyebrow block">
                   Título del Mensaje *
                 </label>
-                <span className="text-[10px] text-neutral-400 font-medium">Requerido</span>
+                <span className="text-[10px] text-[var(--sn-muted)] font-medium">Requerido</span>
               </div>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Ej. El Regalo Inmerecido de la Gracia, Poder para Vencer..."
-                className={`w-full rounded-2xl px-4 py-3 text-sm font-semibold transition-all outline-none ${
-                  isLight 
-                    ? 'bg-white text-slate-900 placeholder:text-neutral-400 shadow-xs focus:ring-2 focus:ring-black/10' 
-                    : 'bg-[#1E1E23] text-white placeholder:text-neutral-500 focus:bg-[#24242A] focus:ring-1 focus:ring-white/30'
-                }`}
+                className="w-full rounded-[14px] px-4 py-3 text-sm font-semibold bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] outline-none transition-colors"
                 required
                 autoFocus
               />
@@ -518,7 +484,7 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
             {/* 3. SUBTÍTULO O PROPÓSITO + FECHA */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="sm:col-span-2 space-y-1.5">
-                <label className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider block">
+                <label className="sn-eyebrow block">
                   Subtítulo o Propósito
                 </label>
                 <input
@@ -526,66 +492,50 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                   value={subtitle}
                   onChange={(e) => setSubtitle(e.target.value)}
                   placeholder="Ej. Bosquejo expositivo para culto dominical..."
-                  className={`w-full rounded-2xl px-4 py-2.5 text-xs transition-all outline-none ${
-                    isLight 
-                      ? 'bg-white text-slate-900 placeholder:text-neutral-400 shadow-xs' 
-                      : 'bg-[#1E1E23] text-white placeholder:text-neutral-500 focus:bg-[#24242A]'
-                  }`}
+                  className="w-full rounded-[14px] px-4 py-2.5 text-xs bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] outline-none transition-colors"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider flex items-center gap-1">
-                  <Calendar size={12} className="text-[#8E8E93]" />
+                <label className="sn-eyebrow flex items-center gap-1">
+                  <Calendar size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                   <span>Fecha</span>
                 </label>
                 <input
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className={`w-full rounded-2xl px-3.5 py-2.5 text-xs font-medium transition-all outline-none ${
-                    isLight 
-                      ? 'bg-white text-slate-900 shadow-xs' 
-                      : 'bg-[#1E1E23] text-white focus:bg-[#24242A] scheme-dark'
+                  className={`w-full rounded-[14px] px-3.5 py-2.5 text-xs font-medium bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] outline-none transition-colors ${
+                    !isLight ? 'scheme-dark' : ''
                   }`}
                 />
               </div>
             </div>
 
-            {/* 4. PASAJE BÍBLICO CENTRAL (EXPLORADOR COMPLETO O ESCRITURA DIRECTA) */}
-            <div className={`rounded-3xl p-5 space-y-4 ${
-              isLight ? 'bg-white shadow-xs' : 'bg-[#1E1E23]'
-            }`}>
+            {/* 4. PASAJE BÍBLICO CENTRAL */}
+            <div className="sn-card p-5 space-y-4">
               
-              {/* Selector de Modo: Explorador de Biblia Completa vs Entrada Rápida */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-black/[0.04] dark:border-white/[0.04]">
+              {/* Selector de Modo */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--sn-border)]">
                 <div>
-                  <h3 className={`text-xs font-bold uppercase tracking-wider flex items-center gap-2 ${
-                    isLight ? 'text-slate-900' : 'text-white'
-                  }`}>
-                    <Quote size={14} className="text-[#8E8E93]" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider flex items-center gap-2 text-[var(--sn-text-strong)]">
+                    <Quote size={14} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                     <span>Pasaje Bíblico Central</span>
                   </h3>
-                  <p className="text-[11px] text-[#8E8E93] mt-0.5">
+                  <p className="text-[11px] text-[var(--sn-muted)] mt-0.5">
                     Selecciona explorando la Biblia completa o escribe la cita directamente
                   </p>
                 </div>
 
-                {/* Tabs de Modo: Luz y Gris */}
-                <div className={`flex items-center gap-1 p-1 rounded-2xl self-start sm:self-auto ${
-                  isLight ? 'bg-[#EAEAEE]' : 'bg-[#0E0E0E]'
-                }`}>
+                {/* Tabs de Modo */}
+                <div className="flex items-center gap-1 p-1 rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] self-start sm:self-auto">
                   <button
                     type="button"
                     onClick={() => setPassageMode('explorer')}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                       passageMode === 'explorer'
-                        ? isLight 
-                          ? 'bg-[#1C1C1E] text-white shadow-xs' 
-                          : 'bg-white text-black shadow-xs'
-                        : isLight 
-                          ? 'text-slate-600 hover:text-black' 
-                          : 'text-neutral-400 hover:text-white'
+                        ? 'sn-pill-active'
+                        : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
                     }`}
                   >
                     <BookOpen size={12} className="inline mr-1.5" />
@@ -594,14 +544,10 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setPassageMode('direct')}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                       passageMode === 'direct'
-                        ? isLight 
-                          ? 'bg-[#1C1C1E] text-white shadow-xs' 
-                          : 'bg-white text-black shadow-xs'
-                        : isLight 
-                          ? 'text-slate-600 hover:text-black' 
-                          : 'text-neutral-400 hover:text-white'
+                        ? 'sn-pill-active'
+                        : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
                     }`}
                   >
                     <Edit3 size={12} className="inline mr-1.5" />
@@ -616,70 +562,45 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                   
                   {/* Filtro de Testamento y Búsqueda de Libros */}
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-                    {/* Filtros de Testamento */}
-                    <div className={`flex items-center gap-1 p-1 rounded-xl ${
-                      isLight ? 'bg-[#F2F2F7]' : 'bg-[#0E0E0E]'
-                    }`}>
-                      <button
-                        type="button"
-                        onClick={() => setTestamentFilter('ALL')}
-                        className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
-                          testamentFilter === 'ALL'
-                            ? isLight ? 'bg-white text-black font-bold shadow-xs' : 'bg-white text-black font-bold shadow-xs'
-                            : isLight ? 'text-slate-600 hover:text-black' : 'text-neutral-400 hover:text-white'
-                        }`}
-                      >
-                        Todos (66)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setTestamentFilter('AT')}
-                        className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
-                          testamentFilter === 'AT'
-                            ? isLight ? 'bg-white text-black font-bold shadow-xs' : 'bg-white text-black font-bold shadow-xs'
-                            : isLight ? 'text-slate-600 hover:text-black' : 'text-neutral-400 hover:text-white'
-                        }`}
-                      >
-                        Antiguo (39)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setTestamentFilter('NT')}
-                        className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
-                          testamentFilter === 'NT'
-                            ? isLight ? 'bg-white text-black font-bold shadow-xs' : 'bg-white text-black font-bold shadow-xs'
-                            : isLight ? 'text-slate-600 hover:text-black' : 'text-neutral-400 hover:text-white'
-                        }`}
-                      >
-                        Nuevo (27)
-                      </button>
+                    <div className="flex items-center gap-1 p-1 rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)]">
+                      {([
+                        { k: 'ALL', l: 'Todos (66)' },
+                        { k: 'AT', l: 'Antiguo (39)' },
+                        { k: 'NT', l: 'Nuevo (27)' },
+                      ] as const).map(t => (
+                        <button
+                          key={t.k}
+                          type="button"
+                          onClick={() => setTestamentFilter(t.k)}
+                          className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+                            testamentFilter === t.k
+                              ? 'sn-pill-active'
+                              : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
+                          }`}
+                        >
+                          {t.l}
+                        </button>
+                      ))}
                     </div>
 
-                    {/* Buscador de Libro */}
                     <div className="relative flex-1 max-w-xs">
-                      <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
+                      <Search size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--sn-dim)]" />
                       <input
                         type="text"
                         value={bookSearchQuery}
                         onChange={(e) => setBookSearchQuery(e.target.value)}
                         placeholder="Buscar libro (ej. Juan, Romanos)..."
-                        className={`w-full rounded-xl pl-8 pr-3 py-1.5 text-xs outline-none ${
-                          isLight 
-                            ? 'bg-[#F2F2F7] text-slate-900 placeholder:text-neutral-400' 
-                            : 'bg-[#0E0E0E] text-white placeholder:text-neutral-500'
-                        }`}
+                        className="w-full rounded-full pl-8 pr-3 py-1.5 text-xs bg-[var(--sn-surface-2)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   {/* Rejilla de Libros */}
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-bold text-[#8E8E93] uppercase tracking-wider block">
+                    <span className="sn-eyebrow block">
                       1. Selecciona el Libro:
                     </span>
-                    <div className={`flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 rounded-2xl scrollbar-thin scrollbar-thumb-neutral-400/20 ${
-                      isLight ? 'bg-[#F4F4F7]' : 'bg-[#0E0E0E]'
-                    }`}>
+                    <div className="sn-tile flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 scrollbar-thin">
                       {filteredBooks.map((b) => {
                         const isBookActive = selectedBook.name === b.name;
                         return (
@@ -693,18 +614,14 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                               setSelectedVerseEnd(1);
                               handleSelectExplorerVerse(1);
                             }}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all active:scale-95 ${
+                            className={`px-3 py-1.5 rounded-[10px] text-xs font-medium whitespace-nowrap transition-all active:scale-95 border ${
                               isBookActive
-                                ? isLight
-                                  ? 'bg-[#1C1C1E] text-white font-bold shadow-xs scale-[1.02]'
-                                  : 'bg-white text-black font-bold shadow-xs scale-[1.02]'
-                                : isLight
-                                  ? 'bg-white text-slate-800 hover:bg-[#EAEAEA]'
-                                  : 'bg-[#1A1A1A] text-neutral-300 hover:bg-[#2B2B31] hover:text-white'
+                                ? 'bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] border-transparent font-bold'
+                                : 'bg-[var(--sn-surface)] border-[var(--sn-border)] text-[var(--sn-text)] hover:border-[var(--sn-forest)]'
                             }`}
                           >
                             <span>{b.name}</span>
-                            <span className="text-[10px] opacity-60 ml-1">({b.chaptersCount})</span>
+                            <span className="text-[10px] opacity-65 ml-1 tabular-nums">({b.chaptersCount})</span>
                           </button>
                         );
                       })}
@@ -714,17 +631,15 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                   {/* Selector de Capítulos */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-[#8E8E93] uppercase tracking-wider">
+                      <span className="sn-eyebrow">
                         2. Capítulos de {selectedBook.name} ({selectedBook.chaptersCount} en total):
                       </span>
-                      <span className={`text-xs font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                      <span className="text-xs font-bold text-[var(--sn-text-strong)] tabular-nums">
                         Capítulo {selectedChapter}
                       </span>
                     </div>
 
-                    <div className={`flex flex-wrap gap-1 max-h-24 overflow-y-auto p-2 rounded-2xl scrollbar-thin scrollbar-thumb-neutral-400/20 ${
-                      isLight ? 'bg-[#F4F4F7]' : 'bg-[#0E0E0E]'
-                    }`}>
+                    <div className="sn-tile flex flex-wrap gap-1 max-h-24 overflow-y-auto p-2 scrollbar-thin">
                       {Array.from({ length: selectedBook.chaptersCount }, (_, i) => i + 1).map((ch) => {
                         const isChActive = selectedChapter === ch;
                         return (
@@ -737,14 +652,10 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                               setSelectedVerseEnd(1);
                               handleSelectExplorerVerse(1);
                             }}
-                            className={`w-9 h-8 rounded-xl text-xs font-bold transition-all active:scale-95 flex items-center justify-center ${
+                            className={`w-9 h-8 rounded-[9px] text-xs font-bold transition-all active:scale-95 flex items-center justify-center tabular-nums border ${
                               isChActive
-                                ? isLight
-                                  ? 'bg-[#1C1C1E] text-white shadow-xs scale-105'
-                                  : 'bg-white text-black shadow-xs scale-105'
-                                : isLight
-                                  ? 'bg-white text-slate-800 hover:bg-[#EAEAEA]'
-                                  : 'bg-[#1A1A1A] text-neutral-300 hover:bg-[#2B2B31] hover:text-white'
+                                ? 'bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] border-transparent'
+                                : 'bg-[var(--sn-surface)] border-[var(--sn-border)] text-[var(--sn-text)] hover:border-[var(--sn-forest)]'
                             }`}
                           >
                             {ch}
@@ -757,22 +668,20 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                   {/* Selector de Versículos */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-[#8E8E93] uppercase tracking-wider">
+                      <span className="sn-eyebrow">
                         3. Versículos de {selectedBook.name} {selectedChapter}:
                       </span>
-                      <span className={`text-xs font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                      <span className="text-xs font-bold text-[var(--sn-text-strong)]">
                         {verseRef}
                       </span>
                     </div>
 
                     {isLoadingVerses ? (
-                      <div className="p-3 text-center text-xs text-neutral-400">
+                      <div className="p-3 text-center text-xs text-[var(--sn-muted)]">
                         Cargando versículos de {selectedBook.name} {selectedChapter}...
                       </div>
                     ) : (
-                      <div className={`flex flex-wrap gap-1 max-h-28 overflow-y-auto p-2 rounded-2xl scrollbar-thin scrollbar-thumb-neutral-400/20 ${
-                        isLight ? 'bg-[#F4F4F7]' : 'bg-[#0E0E0E]'
-                      }`}>
+                      <div className="sn-tile flex flex-wrap gap-1 max-h-28 overflow-y-auto p-2 scrollbar-thin">
                         {chapterVerses.map((item) => {
                           const isStart = item.verse === selectedVerseStart;
                           const inRange = item.verse >= Math.min(selectedVerseStart, selectedVerseEnd) && 
@@ -783,18 +692,12 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                               type="button"
                               onClick={() => handleSelectExplorerVerse(item.verse)}
                               onDoubleClick={() => handleSelectExplorerRange(selectedVerseStart, item.verse)}
-                              className={`w-9 h-8 rounded-xl text-xs font-bold transition-all active:scale-95 flex items-center justify-center ${
+                              className={`w-9 h-8 rounded-[9px] text-xs font-bold transition-all active:scale-95 flex items-center justify-center tabular-nums border ${
                                 isStart
-                                  ? isLight
-                                    ? 'bg-[#1C1C1E] text-white shadow-xs scale-105'
-                                    : 'bg-white text-black shadow-xs scale-105'
+                                  ? 'bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] border-transparent'
                                   : inRange
-                                  ? isLight
-                                    ? 'bg-black/15 text-black font-bold'
-                                    : 'bg-white/20 text-white font-bold'
-                                  : isLight
-                                    ? 'bg-white text-slate-800 hover:bg-[#EAEAEA]'
-                                    : 'bg-[#1A1A1A] text-neutral-300 hover:bg-[#2B2B31] hover:text-white'
+                                  ? 'bg-[var(--sn-lime)]/40 text-[var(--sn-text-strong)] border-transparent font-extrabold'
+                                  : 'bg-[var(--sn-surface)] border-[var(--sn-border)] text-[var(--sn-text)] hover:border-[var(--sn-forest)]'
                               }`}
                               title={`Versículo ${item.verse}: ${item.text.substring(0, 60)}...`}
                             >
@@ -807,22 +710,16 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                   </div>
 
                   {/* Texto del Pasaje Seleccionado en RVR1960 */}
-                  <div className={`p-4 rounded-2xl space-y-1.5 ${
-                    isLight ? 'bg-[#F4F4F7]' : 'bg-[#0E0E0E]'
-                  }`}>
+                  <div className="sn-tile p-4 space-y-1.5">
                     <div className="flex items-center justify-between text-xs font-bold">
-                      <span className={isLight ? 'text-slate-900' : 'text-white'}>
+                      <span className="text-[var(--sn-text-strong)]">
                         {verseRef || 'Pasaje seleccionado'}
                       </span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                        isLight ? 'bg-black/10 text-slate-800' : 'bg-white/10 text-neutral-300'
-                      }`}>
+                      <span className="sn-live-chip text-[10px] px-2.5 py-0.5 font-bold">
                         RVR1960
                       </span>
                     </div>
-                    <p className={`text-xs italic leading-relaxed ${
-                      isLight ? 'text-slate-700' : 'text-neutral-300'
-                    }`}>
+                    <p className="text-xs italic leading-relaxed text-[var(--sn-muted)]">
                       "{verseText || 'Selecciona un versículo arriba para ver su contenido...'}"
                     </p>
                   </div>
@@ -834,10 +731,9 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
               {passageMode === 'direct' && (
                 <div className="space-y-4 pt-1 animate-fadeIn">
                   
-                  {/* Fila con Input de Cita Bíblica y Botón Buscar */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider">
+                      <label className="sn-eyebrow">
                         Cita Bíblica Directa
                       </label>
                       <div className="flex items-center gap-2">
@@ -846,9 +742,7 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                             type="button"
                             onClick={handleAutoLookupRVR1960}
                             disabled={isLookingUp}
-                            className={`text-xs flex items-center gap-1 font-semibold underline ${
-                              isLight ? 'text-slate-900 hover:text-black' : 'text-white/90 hover:text-white'
-                            }`}
+                            className="text-xs flex items-center gap-1 font-semibold underline text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]"
                           >
                             <Search size={11} />
                             <span>{isLookingUp ? 'Buscando...' : 'Buscar en RVR1960'}</span>
@@ -857,13 +751,9 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                         <button
                           type="button"
                           onClick={() => setShowSuggestions(!showSuggestions)}
-                          className={`text-xs font-bold px-2.5 py-1 rounded-xl transition-all flex items-center gap-1 ${
-                            isLight 
-                              ? 'bg-[#EAEAEE] text-slate-800 hover:bg-[#DEDEE4]' 
-                              : 'bg-[#28282D] text-white/80 hover:text-white'
-                          }`}
+                          className="sn-btn-soft text-xs px-3 py-1 rounded-full flex items-center gap-1"
                         >
-                          <Sparkles size={11} />
+                          <Sparkles size={11} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                           <span>Sugerencias</span>
                         </button>
                       </div>
@@ -875,25 +765,18 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                       onChange={(e) => setVerseRef(e.target.value)}
                       onBlur={handleAutoLookupRVR1960}
                       placeholder="Ej. Efesios 2:8-9, Romanos 8:28, Juan 3:16..."
-                      className={`w-full rounded-2xl px-4 py-2.5 text-xs font-semibold transition-all outline-none ${
-                        isLight 
-                          ? 'bg-[#F2F2F7] text-slate-900 placeholder:text-neutral-400 focus:bg-white' 
-                          : 'bg-[#0E0E0E] text-white placeholder:text-neutral-500 focus:bg-[#202026]'
-                      }`}
+                      className="sn-input w-full px-4 py-2.5 text-xs font-semibold"
                     />
                   </div>
 
-                  {/* Sugerencias Rápidas desplegables */}
                   {showSuggestions && (
-                    <div className={`p-3 rounded-2xl space-y-2 animate-fadeIn ${
-                      isLight ? 'bg-[#F4F4F7]' : 'bg-[#0E0E0E]'
-                    }`}>
-                      <div className="flex items-center justify-between text-[10px] font-bold text-[#8E8E93] uppercase tracking-wider">
+                    <div className="sn-tile p-3 space-y-2 animate-fadeIn">
+                      <div className="flex items-center justify-between sn-eyebrow">
                         <span>Pasajes clave para prédica:</span>
                         <button
                           type="button"
                           onClick={() => setShowSuggestions(false)}
-                          className="text-neutral-400 hover:text-black dark:hover:text-white"
+                          className="text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
                         >
                           ✕
                         </button>
@@ -904,11 +787,7 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                             key={v.id}
                             type="button"
                             onClick={() => handleSelectSuggestedVerse(v.reference, v.text, v.version)}
-                            className={`px-3 py-1 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
-                              isLight 
-                                ? 'bg-white hover:bg-[#1C1C1E] hover:text-white text-slate-800' 
-                                : 'bg-[#1A1A1A] hover:bg-white hover:text-black text-neutral-300'
-                            }`}
+                            className="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-[var(--sn-surface)] border border-[var(--sn-border)] text-[var(--sn-text-strong)] hover:bg-[var(--sn-forest)] hover:text-[var(--sn-forest-ink)] hover:border-transparent transition-colors"
                           >
                             {v.reference}
                           </button>
@@ -917,9 +796,8 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                     </div>
                   )}
 
-                  {/* Selector de Versión Bíblica con Espaciado Holgado y Proporcional */}
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider block">
+                    <label className="sn-eyebrow block">
                       Versión de la Traducción
                     </label>
                     <div className="flex flex-wrap items-center gap-2">
@@ -930,14 +808,10 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                             key={ver}
                             type="button"
                             onClick={() => setVerseVersion(ver)}
-                            className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                            className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all border ${
                               isVerActive
-                                ? isLight
-                                  ? 'bg-[#1C1C1E] text-white shadow-md scale-[1.02]'
-                                  : 'bg-white text-black shadow-md scale-[1.02]'
-                                : isLight
-                                  ? 'bg-[#F2F2F7] text-slate-700 hover:bg-[#EAEAEE]'
-                                  : 'bg-[#0E0E0E] text-neutral-400 hover:text-white hover:bg-[#202026]'
+                                ? 'sn-pill-active border-transparent'
+                                : 'bg-[var(--sn-surface-2)] border-[var(--sn-border)] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
                             }`}
                           >
                             {ver}
@@ -947,9 +821,8 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Textarea del versículo con espaciado amplio */}
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider block">
+                    <label className="sn-eyebrow block">
                       Texto del Versículo
                     </label>
                     <textarea
@@ -957,11 +830,7 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                       onChange={(e) => setVerseText(e.target.value)}
                       placeholder="Escribe o pega el texto bíblico que se leerá en el púlpito..."
                       rows={3}
-                      className={`w-full rounded-2xl p-3 text-xs leading-relaxed outline-none resize-none transition-all ${
-                        isLight 
-                          ? 'bg-[#F2F2F7] text-slate-900 placeholder:text-neutral-400 focus:bg-white' 
-                          : 'bg-[#0E0E0E] text-neutral-200 placeholder:text-neutral-500 focus:bg-[#202026]'
-                      }`}
+                      className="sn-input w-full p-3 text-xs leading-relaxed resize-none"
                     />
                   </div>
 
@@ -972,252 +841,141 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
 
             {/* 5. PLANTILLA INICIAL DEL BOSQUEJO */}
             <div className="space-y-2.5">
-              <label className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider flex items-center gap-1.5">
-                <ListOrdered size={12} className="text-[#8E8E93]" />
+              <label className="sn-eyebrow flex items-center gap-1.5">
+                <ListOrdered size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                 <span>Plantilla Inicial del Bosquejo:</span>
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {/* Opción 1: Clásico Expositivo */}
-                <button
-                  type="button"
-                  onClick={() => setTemplate('clasico')}
-                  className={`p-4 rounded-2xl text-left transition-all active:scale-[0.98] flex flex-col justify-between ${
-                    template === 'clasico'
-                      ? isLight
-                        ? 'bg-[#1C1C1E] text-white shadow-lg scale-[1.01]'
-                        : 'bg-white text-black shadow-lg scale-[1.01]'
-                      : isLight
-                        ? 'bg-white hover:bg-[#F2F2F7] text-slate-900 shadow-xs'
-                        : 'bg-[#1E1E23] hover:bg-[#24242A] text-white'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <h4 className={`text-xs font-bold whitespace-nowrap ${
-                        template === 'clasico'
-                          ? isLight ? 'text-white' : 'text-black'
-                          : isLight ? 'text-slate-900' : 'text-white'
-                      }`}>
-                        Clásico Expositivo
-                      </h4>
-                      {template === 'clasico' && (
-                        <Check size={14} className={isLight ? 'text-white' : 'text-black'} />
-                      )}
-                    </div>
-                    <p className={`text-[11px] mt-1.5 leading-snug ${
-                      template === 'clasico'
-                        ? isLight ? 'text-neutral-300 font-medium' : 'text-neutral-700 font-medium'
-                        : 'text-[#8E8E93]'
-                    }`}>
-                      4 puntos: Intro, Doctrina, Práctica, Llamado
-                    </p>
-                  </div>
-                </button>
-
-                {/* Opción 2: Temático Dinámico */}
-                <button
-                  type="button"
-                  onClick={() => setTemplate('tematico')}
-                  className={`p-4 rounded-2xl text-left transition-all active:scale-[0.98] flex flex-col justify-between ${
-                    template === 'tematico'
-                      ? isLight
-                        ? 'bg-[#1C1C1E] text-white shadow-lg scale-[1.01]'
-                        : 'bg-white text-black shadow-lg scale-[1.01]'
-                      : isLight
-                        ? 'bg-white hover:bg-[#F2F2F7] text-slate-900 shadow-xs'
-                        : 'bg-[#1E1E23] hover:bg-[#24242A] text-white'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <h4 className={`text-xs font-bold whitespace-nowrap ${
-                        template === 'tematico'
-                          ? isLight ? 'text-white' : 'text-black'
-                          : isLight ? 'text-slate-900' : 'text-white'
-                      }`}>
-                        Temático Dinámico
-                      </h4>
-                      {template === 'tematico' && (
-                        <Check size={14} className={isLight ? 'text-white' : 'text-black'} />
-                      )}
-                    </div>
-                    <p className={`text-[11px] mt-1.5 leading-snug ${
-                      template === 'tematico'
-                        ? isLight ? 'text-neutral-300 font-medium' : 'text-neutral-700 font-medium'
-                        : 'text-[#8E8E93]'
-                    }`}>
-                      3 puntos: Necesidad, Solución en Dios, Pasos
-                    </p>
-                  </div>
-                </button>
-
-                {/* Opción 3: Lienzo en Blanco */}
-                <button
-                  type="button"
-                  onClick={() => setTemplate('blanco')}
-                  className={`p-4 rounded-2xl text-left transition-all active:scale-[0.98] flex flex-col justify-between ${
-                    template === 'blanco'
-                      ? isLight
-                        ? 'bg-[#1C1C1E] text-white shadow-lg scale-[1.01]'
-                        : 'bg-white text-black shadow-lg scale-[1.01]'
-                      : isLight
-                        ? 'bg-white hover:bg-[#F2F2F7] text-slate-900 shadow-xs'
-                        : 'bg-[#1E1E23] hover:bg-[#24242A] text-white'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <h4 className={`text-xs font-bold whitespace-nowrap ${
-                        template === 'blanco'
-                          ? isLight ? 'text-white' : 'text-black'
-                          : isLight ? 'text-slate-900' : 'text-white'
-                      }`}>
-                        Lienzo en Blanco
-                      </h4>
-                      {template === 'blanco' && (
-                        <Check size={14} className={isLight ? 'text-white' : 'text-black'} />
-                      )}
-                    </div>
-                    <p className={`text-[11px] mt-1.5 leading-snug ${
-                      template === 'blanco'
-                        ? isLight ? 'text-neutral-300 font-medium' : 'text-neutral-700 font-medium'
-                        : 'text-[#8E8E93]'
-                    }`}>
-                      Empieza desde cero con tus propios puntos
-                    </p>
-                  </div>
-                </button>
+                {([
+                  { key: 'clasico', title: 'Clásico Expositivo', desc: '4 puntos: Intro, Doctrina, Práctica, Llamado' },
+                  { key: 'tematico', title: 'Temático Dinámico', desc: '3 puntos: Necesidad, Solución en Dios, Pasos' },
+                  { key: 'blanco', title: 'Lienzo en Blanco', desc: 'Empieza desde cero con tus propios puntos' },
+                ] as const).map(opt => {
+                  const active = template === opt.key;
+                  return (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      onClick={() => setTemplate(opt.key)}
+                      className={`p-4 rounded-[18px] text-left transition-all active:scale-[0.98] flex flex-col justify-between border ${
+                        active
+                          ? 'bg-[var(--sn-hero-bg)] border-[var(--sn-hero-border)] text-[var(--sn-hero-ink)]'
+                          : 'bg-[var(--sn-surface)] border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] text-[var(--sn-text-strong)]'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <h4 className="text-xs font-bold whitespace-nowrap">
+                            {opt.title}
+                          </h4>
+                          {active && <Check size={14} />}
+                        </div>
+                        <p className={`text-[11px] mt-1.5 leading-snug ${
+                          active ? 'opacity-80 font-medium' : 'text-[var(--sn-muted)]'
+                        }`}>
+                          {opt.desc}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
           </form>
 
-          {/* COLUMNA DERECHA: Previsualización en Vivo de la Prédica (5 columnas, colapsable) */}
+          {/* COLUMNA DERECHA: Previsualización en Vivo */}
           {showLivePreview && (
-            <div className={`lg:col-span-5 flex flex-col min-h-0 overflow-y-auto px-6 sm:px-8 py-6 space-y-4 scrollbar-thin scrollbar-thumb-neutral-400/20 transition-colors border-l ${
-              isLight ? 'bg-[#EFF1F4] border-black/[0.04]' : 'bg-[#060606] border-white/[0.04]'
-            }`}>
+            <div className="lg:col-span-5 flex flex-col min-h-0 overflow-y-auto px-6 sm:px-8 py-6 space-y-4 scrollbar-thin transition-colors border-l border-[var(--sn-border)] bg-[var(--sn-surface-2)]">
             
-            {/* Cabecera de Previsualización */}
             <div className="flex items-center justify-between pb-1">
               <div className="flex items-center gap-2">
-                <Eye size={14} className={isLight ? 'text-slate-900' : 'text-white'} />
-                <span className={`text-[11px] font-bold uppercase tracking-wider ${
-                  isLight ? 'text-slate-900' : 'text-white'
-                }`}>
+                <Eye size={14} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
+                <span className="sn-eyebrow text-[var(--sn-text-strong)]">
                   Vista Previa en Vivo
                 </span>
               </div>
-              <div className={`flex items-center gap-1.5 text-[10px] font-semibold px-2.5 py-1 rounded-full ${
-                isLight ? 'bg-black/10 text-slate-800' : 'bg-white/10 text-neutral-300'
-              }`}>
-                <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${
-                  isLight ? 'bg-black' : 'bg-white'
-                }`} />
+              <div className="sn-live-chip flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--sn-emerald)] dark:bg-[var(--sn-lime)] animate-pulse" />
                 <span>Tiempo Real</span>
               </div>
             </div>
 
-            {/* Hoja de Estudio / Tarjeta del Púlpito en Blanco y Gris */}
-            <div className={`rounded-3xl p-5 sm:p-6 shadow-xl space-y-4 flex-1 ${
-              isLight ? 'bg-white text-slate-900' : 'bg-[#141414] text-white'
-            }`}>
+            {/* Tarjeta de Vista Previa */}
+            <div className="sn-card p-5 sm:p-6 space-y-4 flex-1">
               
-              {/* Metadatos Superiores */}
-              <div className="flex items-center justify-between gap-2 pb-2">
-                <span className={`px-3 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase shadow-xs ${
-                  isLight ? 'bg-[#1C1C1E] text-white' : 'bg-white text-black'
-                }`}>
+              <div className="flex items-center justify-between gap-2 pb-1">
+                <span className="sn-live-chip px-3 py-1 text-[10px] font-bold tracking-wide uppercase">
                   {currentTopic?.name || 'Tema Bíblico'}
                 </span>
               </div>
 
-              {/* Módulo de fecha de predicación y aviso */}
-              <div className={`rounded-2xl p-4 flex items-center gap-3.5 ${
-                isLight ? 'bg-[#F4F4F7]' : 'bg-[#1A1A1A]'
-              }`}>
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                  isLight ? 'bg-[#1C1C1E] text-white' : 'bg-white text-black'
-                }`}>
-                  <Calendar size={20} />
+              <div className="sn-tile p-3.5 flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-[12px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] flex items-center justify-center flex-shrink-0">
+                  <Calendar size={18} />
                 </div>
                 <div className="min-w-0">
-                  <p className={`text-sm font-bold leading-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                  <p className="text-sm font-bold leading-tight text-[var(--sn-text-strong)]">
                     {dateInfo.weekday ? `${dateInfo.weekday}, ${dateInfo.long}` : dateInfo.long}
                   </p>
-                  <p className="text-xs text-[#8E8E93] mt-0.5">{dateInfo.message}</p>
+                  <p className="text-xs text-[var(--sn-muted)] mt-0.5">{dateInfo.message}</p>
                 </div>
               </div>
 
-              {/* Título y Subtítulo Dinámicos */}
               <div className="space-y-1">
                 {title.trim() ? (
-                  <h3 className={`text-base sm:text-lg font-bold leading-snug tracking-tight ${
-                    isLight ? 'text-slate-900' : 'text-white'
-                  }`}>
+                  <h3 className="text-base sm:text-lg font-bold leading-snug tracking-[-0.02em] text-[var(--sn-text-strong)]">
                     {title}
                   </h3>
                 ) : (
-                  <h3 className="text-sm sm:text-base font-semibold text-neutral-400 italic">
+                  <h3 className="text-sm sm:text-base font-semibold text-[var(--sn-dim)] italic">
                     Título de la prédica aparecerá aquí...
                   </h3>
                 )}
 
-                <p className="text-xs text-[#8E8E93] font-normal leading-relaxed">
+                <p className="text-xs text-[var(--sn-muted)] font-normal leading-relaxed">
                   {subtitle.trim() || 'Subtítulo o propósito del mensaje'}
                 </p>
               </div>
 
-              {/* Cita Bíblica Central */}
               {verseRef.trim() ? (
-                <div className={`rounded-2xl p-4 space-y-2 ${
-                  isLight ? 'bg-[#F4F4F7]' : 'bg-[#1A1A1A]'
-                }`}>
-                  <div className={`flex items-center justify-between text-xs font-bold ${
-                    isLight ? 'text-slate-900' : 'text-white'
-                  }`}>
+                <div className="sn-hero-card p-4 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold">
                     <span className="flex items-center gap-1.5">
-                      <Quote size={13} className="text-[#8E8E93]" />
+                      <Quote size={13} className="opacity-70" />
                       <span>{verseRef}</span>
                     </span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
-                      isLight ? 'bg-black/10 text-slate-800' : 'bg-white/10 text-neutral-200'
-                    }`}>
+                    <span className="sn-hero-sub text-[10px] px-2 py-0.5 rounded-full font-mono">
                       {verseVersion}
                     </span>
                   </div>
                   {verseText.trim() ? (
-                    <p className={`text-xs italic leading-relaxed line-clamp-4 ${
-                      isLight ? 'text-slate-700' : 'text-neutral-300'
-                    }`}>
+                    <p className="text-xs font-serif italic leading-relaxed line-clamp-4 opacity-90">
                       "{verseText}"
                     </p>
                   ) : (
-                    <p className="text-[11px] text-[#8E8E93] italic">
+                    <p className="text-[11px] opacity-70 italic">
                       Texto bíblico listo para ser leído en el púlpito...
                     </p>
                   )}
                 </div>
               ) : (
-                <div className={`p-3 rounded-2xl text-center ${
-                  isLight ? 'bg-[#F4F4F7]' : 'bg-[#1A1A1A]'
-                }`}>
-                  <p className="text-[11px] text-[#8E8E93] flex items-center justify-center gap-1.5">
+                <div className="sn-tile p-3 text-center">
+                  <p className="text-[11px] text-[var(--sn-muted)] flex items-center justify-center gap-1.5">
                     <Quote size={12} />
                     <span>Pasaje central pendiente (podrás asignarlo después)</span>
                   </p>
                 </div>
               )}
 
-              {/* Estructura del Bosquejo en Tiempo Real */}
               <div className="space-y-2.5 pt-1">
-                <div className="flex items-center justify-between text-[10px] font-bold text-[#8E8E93] uppercase tracking-wider">
+                <div className="flex items-center justify-between sn-eyebrow">
                   <span className="flex items-center gap-1.5">
-                    <Layers size={12} className="text-[#8E8E93]" />
+                    <Layers size={12} />
                     <span>Estructura del Bosquejo ({previewPoints.length} Puntos)</span>
                   </span>
-                  <span className={`font-semibold capitalize ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                  <span className="font-semibold capitalize text-[var(--sn-text-strong)]">
                     {template}
                   </span>
                 </div>
@@ -1226,23 +984,17 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                   {previewPoints.map((pt, idx) => (
                     <div 
                       key={pt.id || idx}
-                      className={`p-3 rounded-2xl space-y-1 ${
-                        isLight ? 'bg-[#F4F4F7]' : 'bg-[#1A1A1A]'
-                      }`}
+                      className="sn-tile p-3 space-y-1"
                     >
                       <div className="flex items-center gap-2">
-                        <span className={`w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center flex-shrink-0 ${
-                          isLight ? 'bg-[#1C1C1E] text-white' : 'bg-white text-black'
-                        }`}>
+                        <span className="w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center flex-shrink-0 bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] tabular-nums">
                           {idx + 1}
                         </span>
-                        <h5 className={`text-xs font-bold truncate ${
-                          isLight ? 'text-slate-900' : 'text-white'
-                        }`}>
+                        <h5 className="text-xs font-bold truncate text-[var(--sn-text-strong)]">
                           {pt.title.replace(/^\d+\.\s*/, '')}
                         </h5>
                       </div>
-                      <p className="text-[11px] text-[#8E8E93] pl-7 line-clamp-1 leading-snug">
+                      <p className="text-[11px] text-[var(--sn-muted)] pl-7 line-clamp-1 leading-snug">
                         {pt.content}
                       </p>
                     </div>
@@ -1250,24 +1002,20 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
                 </div>
               </div>
 
-              {/* Nota de Preparación Inicial */}
-              <div className="pt-2 flex items-center gap-2 text-[11px] text-[#8E8E93]">
-                <BookmarkCheck size={13} className="text-[#8E8E93] flex-shrink-0" />
+              <div className="pt-2 flex items-center gap-2 text-[11px] text-[var(--sn-muted)]">
+                <BookmarkCheck size={13} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
                 <span className="truncate">
-                  Nota inicial: <span className={isLight ? 'text-slate-800' : 'text-neutral-300'}>Pausa de silencio antes de predicar</span>
+                  Nota inicial: <span className="text-[var(--sn-text-strong)] font-medium">Pausa de silencio antes de predicar</span>
                 </span>
               </div>
 
             </div>
 
-            {/* Tarjeta de Información Complementaria */}
-            <div className={`p-4 rounded-2xl text-[11px] space-y-1 ${
-              isLight ? 'bg-white text-slate-700 shadow-xs' : 'bg-[#141414] text-neutral-400'
-            }`}>
-              <span className={`font-bold block ${isLight ? 'text-slate-900' : 'text-white'}`}>
+            <div className="sn-card p-4 text-[11px] space-y-1">
+              <span className="font-bold block text-[var(--sn-text-strong)]">
                 Suite de Predicación Lista
               </span>
-              <p className="text-[10px] leading-relaxed text-[#8E8E93]">
+              <p className="text-[10px] leading-relaxed text-[var(--sn-muted)]">
                 Al crear el estudio tendrás acceso al bosquejo interactivo, exégesis en Griego y Hebreo, citas cruzadas y modo presentación.
               </p>
             </div>
@@ -1277,27 +1025,25 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
 
         </div>
 
-        {/* Footer Global de Acciones con Espaciado Generoso y Botones Compactos */}
-        <div className={`px-8 py-5 flex items-center justify-between flex-shrink-0 transition-colors ${
-          isLight ? 'bg-white border-t border-black/[0.04]' : 'bg-[#121212] border-t border-white/[0.04]'
-        }`}>
-          <div className="hidden sm:flex items-center gap-2 text-xs text-[#8E8E93]">
+        {/* Footer Global de Acciones */}
+        <div className="px-6 sm:px-8 py-4 flex items-center justify-between flex-shrink-0 bg-[var(--sn-surface)] border-t border-[var(--sn-border)]">
+          <div className="hidden sm:flex items-center gap-2 text-xs text-[var(--sn-muted)]">
             <span>Tema:</span>
-            <span className={`font-semibold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+            <span className="font-semibold text-[var(--sn-text-strong)]">
               {currentTopic?.name || 'Por defecto'}
             </span>
-            <span>•</span>
+            <span>·</span>
             <span>Plantilla:</span>
-            <span className={`font-semibold capitalize ${isLight ? 'text-slate-900' : 'text-white'}`}>
+            <span className="font-semibold capitalize text-[var(--sn-text-strong)]">
               {template}
             </span>
           </div>
 
-          <div className="flex items-center gap-3 ml-auto">
+          <div className="flex items-center gap-2.5 ml-auto">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 text-xs font-bold rounded-xl text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all"
+              className="sn-btn-sec px-5 py-2.5 text-xs"
             >
               Cancelar
             </button>
@@ -1306,11 +1052,7 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
               form={`form-${inputId}`}
               type="submit"
               disabled={!title.trim()}
-              className={`px-6 py-2.5 text-xs font-bold rounded-xl transition-all shadow-md active:scale-95 flex items-center gap-2 disabled:opacity-40 ${
-                isLight 
-                  ? 'bg-[#1C1C1E] text-white hover:bg-black disabled:hover:bg-[#1C1C1E]' 
-                  : 'bg-white text-black hover:bg-neutral-200 disabled:hover:bg-white'
-              }`}
+              className="sn-btn-primary px-6 py-2.5 text-xs flex items-center gap-2 disabled:opacity-40"
             >
               <FileText size={14} />
               <span>Crear Prédica</span>

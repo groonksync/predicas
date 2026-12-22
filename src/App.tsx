@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpen, Plus, Sparkles } from 'lucide-react';
+import { BookOpen, Plus, Sparkles, ArrowRight, ListOrdered, BookMarked, ShieldCheck, Clock } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { StudyCanvas } from './components/StudyCanvas';
 import { RightNotesPanel } from './components/RightNotesPanel';
@@ -14,10 +14,10 @@ import { INITIAL_TOPICS, INITIAL_STUDIES } from './data/initialData';
 import { Topic, Study, BibleVerse } from './types';
 
 export const App: React.FC = () => {
-  // Theme state: 'light' (Luz) | 'dark' (Gris oscuro)
+  // Theme state: 'light' (default Finanzas) | 'dark'
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('study_theme');
-    return saved === 'light' ? 'light' : 'dark';
+    return saved === 'dark' ? 'dark' : 'light';
   });
 
   const CLEAN_VERSION = 'v3_empty_clean';
@@ -51,7 +51,9 @@ export const App: React.FC = () => {
     return currentList[0]?.id || '';
   });
 
-  const [isOutlineOpen, setIsOutlineOpen] = useState(true);
+  const [isOutlineOpen, setIsOutlineOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   const [isPulpitMode, setIsPulpitMode] = useState(false);
 
   const [verseModalOpen, setVerseModalOpen] = useState(false);
@@ -71,7 +73,12 @@ export const App: React.FC = () => {
   useEffect(() => {
     localStorage.setItem('study_theme', theme);
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    document.body.style.backgroundColor = theme === 'dark' ? '#000000' : '#FAFAFB';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.body.style.backgroundColor = theme === 'dark' ? '#080809' : '#f3f4f6';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#080809' : '#f3f4f6');
+    }
   }, [theme]);
 
   useEffect(() => {
@@ -419,7 +426,7 @@ export const App: React.FC = () => {
         onConfigureLock={() => setIsSettingUpLock(true)}
       />
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden min-h-0">
         {currentStudy ? (
           <StudyCanvas
             study={currentStudy}
@@ -439,35 +446,137 @@ export const App: React.FC = () => {
             isOutlineOpen={isOutlineOpen}
           />
         ) : (
-          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[#F4F5F7] dark:bg-[#000000]">
-            <div className="max-w-lg w-full p-9 rounded-3xl surface-card bg-white dark:bg-[#111111] space-y-5 animate-scaleIn">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-[#F2F3F6] dark:bg-[#1A1A1A] text-[#1C1C1E] dark:text-white flex items-center justify-center font-bold">
-                <BookOpen size={26} />
-              </div>
-              <div className="space-y-1.5">
-                <h3 className="text-xl font-black text-[#1C1C1E] dark:text-white tracking-tight">
-                  Estudio y Púlpito Bíblico
-                </h3>
-                <p className="text-xs sm:text-sm text-[#6E6E77] dark:text-[#9E9EA8] leading-relaxed">
-                  Crea una nueva prédica con el explorador completo de los 66 libros de la Biblia, diccionario Strong Grego/Hebreo, bosquejo interactivo y modo Púlpito.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-                <button
-                  onClick={() => setIsCreateStudyModalOpen(true)}
-                  className="flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-[#1C1C1E] text-white dark:bg-white dark:text-[#121214] active:scale-95 transition-all shadow-xs whitespace-nowrap"
-                >
-                  <Plus size={15} />
-                  <span>Nueva Prédica</span>
-                </button>
-                <button
-                  onClick={handleLoadSampleStudy}
-                  className="flex items-center gap-2 px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-[#F2F3F6] hover:bg-[#E6E8EC] dark:bg-[#1A1A1A] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-white active:scale-95 transition-all whitespace-nowrap"
-                >
-                  <Sparkles size={15} />
-                  <span>Cargar Prédica de Ejemplo</span>
-                </button>
-              </div>
+          <div className="flex-1 overflow-y-auto flex items-start lg:items-center justify-center p-3.5 sm:p-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] bg-[var(--sn-bg)]">
+            <div className="w-full max-w-[980px] grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-3.5 sm:gap-[18px] animate-scaleIn">
+              {/* Tarjeta Izquierda: Resumen del espacio de estudio (en móvil va debajo de las acciones) */}
+              <section className="order-2 lg:order-1 sn-card p-5 sm:p-7 flex flex-col justify-between gap-5">
+                <div className="space-y-4 sm:space-y-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="sn-live-chip inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold tracking-[0.05em] uppercase">
+                      <Sparkles size={13} />
+                      <span>Estudio Bíblico</span>
+                    </span>
+                    <span className="text-[11px] font-medium text-[var(--sn-muted)]">
+                      RVR1960 · Strong
+                    </span>
+                  </div>
+
+                  {/* Tarjeta Hero interna destacada */}
+                  <div className="sn-hero-card p-4 sm:p-6 space-y-2.5 sm:space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] opacity-75">
+                        Palabra Viva · 2 Timoteo 3:16
+                      </span>
+                      <span className="sn-hero-sub px-2.5 py-0.5 rounded-full text-[10px] font-bold">
+                        66 Libros
+                      </span>
+                    </div>
+                    <p className="font-serif text-[15px] sm:text-lg font-medium leading-relaxed">
+                      “Toda la Escritura es inspirada por Dios, y útil para enseñar, para redargüir, para corregir, para instruir en justicia.”
+                    </p>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h2 className="text-[18px] sm:text-[19px] font-bold text-[var(--sn-text-strong)] tracking-[-0.02em] leading-snug">
+                      Control total de tus prédicas, bosquejos y citas
+                    </h2>
+                    <p className="text-[13px] text-[var(--sn-muted)] leading-relaxed">
+                      Centraliza pasajes bíblicos, apuntes exegéticos en Griego y Hebreo, recursos visuales y presentación directa en modo Púlpito.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Dos cuadros anidados */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="sn-tile p-3 flex items-center gap-3">
+                    <div className="sn-icon-tile w-8 h-8">
+                      <BookMarked size={15} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-[var(--sn-text-strong)] truncate">Biblia y Léxico</p>
+                      <p className="text-[11px] text-[var(--sn-muted)] truncate">RVR1960 y diccionario Strong</p>
+                    </div>
+                  </div>
+                  <div className="sn-tile p-3 flex items-center gap-3">
+                    <div className="sn-icon-tile w-8 h-8">
+                      <ListOrdered size={15} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-[var(--sn-text-strong)]">Bosquejo y Púlpito</p>
+                      <p className="text-[11px] text-[var(--sn-muted)]">Proyección e impresión directa</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Tarjeta Derecha: Acciones principales (primero en iPhone para acceso instantáneo) */}
+              <section className="order-1 lg:order-2 sn-card p-5 sm:p-7 flex flex-col justify-between gap-5 sm:gap-6">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-12 h-12 rounded-[14px] bg-[#163a1c] text-[#a5ec6d] flex items-center justify-center shadow-sn-btn">
+                      <BookOpen size={22} />
+                    </div>
+                    <div className="w-11 h-11 rounded-[14px] bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex items-center justify-center">
+                      <Sparkles size={19} />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h1 className="text-2xl font-bold text-[var(--sn-text-strong)] tracking-[-0.03em] leading-[1.18]">
+                      Organiza y predica con claridad
+                    </h1>
+                    <p className="text-[13.5px] text-[var(--sn-muted)] leading-relaxed">
+                      Crea una nueva prédica desde cero o carga un estudio modelo completo para explorar todas las herramientas.
+                    </p>
+                  </div>
+
+                  {/* Botones de acción principales estilo Finanzas */}
+                  <div className="space-y-2.5 pt-1">
+                    <button
+                      onClick={() => setIsCreateStudyModalOpen(true)}
+                      className="sn-btn-primary w-full h-[52px] px-5 flex items-center justify-between text-[14.5px] shadow-sn-btn"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <span className="w-7 h-7 rounded-full bg-white/15 dark:bg-black/15 flex items-center justify-center">
+                          <Plus size={15} />
+                        </span>
+                        <span>Nueva Prédica</span>
+                      </span>
+                      <ArrowRight size={16} />
+                    </button>
+
+                    <button
+                      onClick={handleLoadSampleStudy}
+                      className="w-full h-[50px] px-5 rounded-[15px] bg-[var(--sn-surface)] hover:bg-[var(--sn-surface-2)] border border-[var(--sn-border-strong)] hover:border-[var(--sn-forest)] text-[var(--sn-text-strong)] font-semibold text-sm flex items-center justify-between transition-all hover:-translate-y-[1px] active:scale-[0.98] shadow-sn-btn"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <span className="w-7 h-7 rounded-full bg-[var(--sn-chip-bg)] text-[var(--sn-chip-ink)] flex items-center justify-center">
+                          <Sparkles size={14} />
+                        </span>
+                        <span>Cargar Prédica de Ejemplo</span>
+                      </span>
+                      <ArrowRight size={15} className="text-[var(--sn-muted)]" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Bloque inferior informativo (exacto al trust box de Finanzas) */}
+                <div className="space-y-3">
+                  <div className="sn-tile p-3.5 space-y-2.5 text-xs text-[var(--sn-muted)]">
+                    <div className="flex items-center gap-2.5">
+                      <ShieldCheck size={15} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
+                      <span>Guardado automático local con respaldo instantáneo en tu navegador</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <Clock size={15} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
+                      <span>Cronómetro de púlpito, búsqueda rápida (⌘K) y hoja lista para imprimir</span>
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-[var(--sn-dim)] leading-relaxed">
+                    Tus estudios se mantienen privados en este dispositivo y listos para el atril incluso sin conexión.
+                  </p>
+                </div>
+              </section>
             </div>
           </div>
         )}
@@ -475,7 +584,7 @@ export const App: React.FC = () => {
         {currentStudy && isOutlineOpen && (
           <>
             <div
-              className="lg:hidden fixed inset-0 z-30 bg-black/40 backdrop-blur-xs animate-fadeIn"
+              className="lg:hidden fixed inset-0 z-30 bg-[#0f172a]/40 dark:bg-black/60 backdrop-blur-sm animate-fadeIn"
               onClick={() => setIsOutlineOpen(false)}
             />
             <RightNotesPanel
@@ -508,6 +617,7 @@ export const App: React.FC = () => {
           onAddVerse={handleAddVerseToCurrentStudy}
           variant="normal"
           onOpenNotesPanel={() => setIsOutlineOpen(true)}
+          rightPanelOpen={isOutlineOpen}
         />
       )}
 

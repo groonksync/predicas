@@ -375,7 +375,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   // ¿Solo están activos Pasaje y Notas?
   const isDuoPasajeNotas = modules.pasaje && modules.notas && !modules.citas && !modules.bosquejo;
 
-  // Hero del pasaje principal: escenario oscuro de alto contraste con tipografía editorial
+  // Hero del pasaje principal: tarjeta destacada estilo Finanzas (lima en claro, carbón-bosque con borde lima en oscuro)
   const renderMainHero = () => {
     const v = study.mainVerse;
     return (
@@ -384,27 +384,31 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
         <div className="relative space-y-5">
           {/* Cabecera: etiqueta, referencia y acciones */}
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0">
+          <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">
-                  <BookOpen size={12} />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-[#163a1c] text-white dark:bg-[#a5ec6d]/15 dark:text-[#a5ec6d] dark:border dark:border-[#a5ec6d]/30">
+                  <BookOpen size={11} />
                   Pasaje principal
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/[0.08] text-white/70">
+                <span className="sn-hero-sub text-[10px] font-bold px-2.5 py-1 rounded-full">
                   {v.version}
                 </span>
               </div>
-              <h2 className="mt-1.5 text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+              <h2 className="mt-2 sm:mt-2.5 text-[22px] sm:text-3xl font-extrabold tracking-[-0.03em] leading-tight">
                 {v.reference || 'Sin pasaje asignado'}
               </h2>
             </div>
 
-            <div className="flex items-center gap-1 flex-shrink-0 p-1 rounded-2xl bg-white/[0.06] border border-white/[0.06]">
+            <div className="sn-hero-sub flex items-center gap-0.5 sm:gap-1 flex-shrink-0 p-1 rounded-full">
               <button
                 type="button"
                 onClick={() => setShowChapterContext(!showChapterContext)}
-                className={`p-2 rounded-xl transition-colors ${showChapterContext ? 'bg-white text-[#111116]' : 'text-white/70 hover:text-white hover:bg-white/10'}`}
+                className={`p-2 rounded-full transition-colors ${
+                  showChapterContext
+                    ? 'bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210]'
+                    : 'opacity-80 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10'
+                }`}
                 title="Leer el capítulo completo"
               >
                 <BookOpen size={15} />
@@ -412,7 +416,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopyText(v.text, 'main')}
-                className="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                className="p-2 rounded-full opacity-80 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                 title="Copiar texto"
               >
                 {copiedVerseId === 'main' ? <Check size={15} /> : <Copy size={15} />}
@@ -427,7 +431,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                     title: v.reference,
                     body: v.text
                   })}
-                  className="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                  className="p-2 rounded-full opacity-80 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                   title="Proyectar a pantalla completa"
                 >
                   <Maximize2 size={15} />
@@ -437,7 +441,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 <button
                   type="button"
                   onClick={onOpenApplyMainVerse}
-                  className="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                  className="p-2 rounded-full opacity-80 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                   title="Cambiar pasaje central"
                 >
                   <Edit2 size={15} />
@@ -450,7 +454,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           <div className="flex gap-4">
             <span className="w-1 rounded-full bg-[#38BDF8]/80 flex-shrink-0" />
             <p
-              className="font-serif leading-[1.6] text-white/95 select-text"
+              className="font-serif leading-[1.6] select-text"
               style={{ fontSize: `calc(1.3rem * ${fontScale / 100})` }}
             >
               {v.text || 'Selecciona o añade un pasaje bíblico central para comenzar el estudio.'}
@@ -458,39 +462,41 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           </div>
 
           {v.notes && (
-            <p className="text-xs text-white/55 leading-relaxed">
-              <span className="font-bold text-white/80">Nota exegética:</span> {v.notes}
+            <p className="text-xs opacity-80 leading-relaxed">
+              <span className="font-bold">Nota exegética:</span> {v.notes}
             </p>
           )}
 
           {/* Contexto del capítulo */}
           {showChapterContext && (
-            <div className="rounded-2xl bg-black/30 p-4 space-y-3 animate-fadeIn">
+            <div className="sn-hero-sub rounded-[18px] p-4 space-y-3 animate-fadeIn">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-white/80">
+                <span className="text-[11px] font-bold uppercase tracking-wider opacity-90">
                   Contexto · {contextTitle} (RVR1960)
                 </span>
-                <span className="text-[10px] text-white/45">Toca + Cita para añadir</span>
+                <span className="text-[10px] opacity-70">Toca + Cita para añadir</span>
               </div>
               {loadingContext ? (
-                <div className="py-5 text-center text-xs text-white/50">Cargando capítulo completo...</div>
+                <div className="py-5 text-center text-xs opacity-70">Cargando capítulo completo...</div>
               ) : (
                 <div className="max-h-56 overflow-y-auto space-y-1 pr-1 scrollbar-thin">
                   {contextVerses.map(cv => {
                     const refString = `${contextTitle}:${cv.verse}`;
                     const added = study.relatedVerses.some(rv => rv.reference === refString);
                     return (
-                      <div key={cv.verse} className="group flex items-start justify-between gap-3 p-2 rounded-xl hover:bg-white/[0.06] transition-colors">
-                        <p className="text-xs sm:text-sm text-white/85 leading-relaxed select-text">
-                          <span className="font-bold text-white/40 mr-2 font-mono">{cv.verse}</span>
+                      <div key={cv.verse} className="group flex items-start justify-between gap-3 p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/[0.06] transition-colors">
+                        <p className="text-xs sm:text-sm leading-relaxed select-text">
+                          <span className="font-bold opacity-55 mr-2 font-mono tabular-nums">{cv.verse}</span>
                           {cv.text}
                         </p>
                         <button
                           type="button"
                           onClick={() => handleAddContextVerse(cv.verse, cv.text)}
                           disabled={added}
-                          className={`px-2.5 py-1 rounded-lg text-[10px] font-bold flex-shrink-0 transition-all ${
-                            added ? 'bg-white/10 text-white/50' : 'opacity-0 group-hover:opacity-100 bg-white text-[#17171A]'
+                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold flex-shrink-0 transition-all ${
+                            added
+                              ? 'bg-black/10 dark:bg-white/10 opacity-60'
+                              : 'opacity-0 group-hover:opacity-100 bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210]'
                           }`}
                         >
                           {added ? 'En citas' : '+ Cita'}
@@ -519,13 +525,13 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       : study.relatedVerses;
 
     return (
-      <section className="rounded-[26px] bg-white dark:bg-[#111111] border border-black/[0.04] dark:border-white/[0.06] surface-card p-5 sm:p-6 space-y-4">
-        <div className="flex items-center justify-between gap-3">
+      <section className="sn-card-lg p-5 sm:p-6 space-y-4">
+        <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8E8E93]">Refuerzan el mensaje</p>
-            <h3 className="text-base font-black tracking-tight text-[#1C1C1E] dark:text-white mt-0.5 flex items-center gap-2">
-              <span className="truncate">Versículos complementarios</span>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F2F3F5] dark:bg-[#1C1C1C] text-[#8E8E93]">
+            <p className="sn-eyebrow">Refuerzan el mensaje</p>
+            <h3 className="text-[16.5px] font-bold tracking-[-0.025em] text-[var(--sn-text-strong)] mt-0.5 flex flex-wrap items-center gap-2">
+              <span>Versículos complementarios</span>
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--sn-chip-bg)] text-[var(--sn-chip-ink)] border border-[var(--sn-chip-border)] tabular-nums">
                 {visibleVerses.length}
               </span>
             </h3>
@@ -542,37 +548,37 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
         {study.relatedVerses.length === 0 ? (
           <button
             onClick={onOpenVerseModal}
-            className="w-full py-7 rounded-2xl bg-[#F6F7F9] dark:bg-[#191919] border border-dashed border-black/[0.08] dark:border-white/[0.08] text-xs text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white transition-colors flex flex-col items-center gap-1.5"
+            className="w-full py-7 rounded-[16px] bg-[var(--sn-surface-2)] border border-dashed border-[var(--sn-border-strong)] text-xs text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:border-[var(--sn-emerald)] transition-colors flex flex-col items-center gap-1.5"
           >
-            <Plus size={16} />
+            <Plus size={16} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
             <span>Añade versículos que complementen el pasaje principal</span>
           </button>
         ) : visibleVerses.length === 0 ? (
-          <div className="py-6 text-center text-xs text-[#8E8E93] rounded-2xl bg-[#F6F7F9] dark:bg-[#191919]">
+          <div className="sn-tile py-6 text-center text-xs text-[var(--sn-muted)]">
             Sin coincidencias para “{canvasQuery}”
           </div>
         ) : (
-          <ol className="relative space-y-1">
-            <span className="absolute left-[14px] top-4 bottom-4 w-px bg-black/[0.07] dark:bg-white/[0.07]" />
+          <ol className="relative space-y-2">
+            <span className="absolute left-[18px] top-5 bottom-5 w-px bg-[var(--sn-border-strong)]" />
             {visibleVerses.map((verse, idx) => (
               <li key={verse.id} className="group relative flex gap-3.5 p-2 -mx-2 rounded-2xl hover:bg-[#F6F7F9] dark:hover:bg-[#191919] transition-colors">
                 <span className="relative z-10 w-[28px] h-[28px] rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0 bg-[#0284C7] text-white dark:bg-[#38BDF8] dark:text-[#04121E] ring-4 ring-white dark:ring-[#111111]">
                   {idx + 1}
                 </span>
-                <div className="min-w-0 flex-1 pb-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-sm font-bold text-[#1C1C1E] dark:text-white truncate">{verse.reference}</span>
-                      <span className="text-[10px] font-semibold text-[#8E8E93]">{verse.version}</span>
+                <div className="min-w-0 flex-1 pb-0.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2 min-w-0">
+                      <span className="text-sm font-bold text-[var(--sn-text-strong)]">{verse.reference}</span>
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-muted)]">{verse.version}</span>
                     </div>
                     <div className="flex items-center opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
                       <button
                         type="button"
                         onClick={() => handleCopyText(verse.text, verse.id)}
-                        className="p-1.5 rounded-lg text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white"
+                        className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
                         title="Copiar texto"
                       >
-                        {copiedVerseId === verse.id ? <Check size={13} /> : <Copy size={13} />}
+                        {copiedVerseId === verse.id ? <Check size={13} className="text-[var(--sn-emerald)]" /> : <Copy size={13} />}
                       </button>
                       {verse.text && (
                         <button
@@ -584,7 +590,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                             title: verse.reference,
                             body: verse.text
                           })}
-                          className="p-1.5 rounded-lg text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white"
+                          className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
                           title="Proyectar a pantalla completa"
                         >
                           <Maximize2 size={13} />
@@ -593,7 +599,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                       <button
                         type="button"
                         onClick={() => handleDeleteRelatedVerse(verse.id)}
-                        className="p-1.5 rounded-lg text-[#8E8E93] hover:text-red-500"
+                        className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-coral)]"
                         title="Eliminar versículo"
                       >
                         <Trash2 size={13} />
@@ -601,14 +607,14 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                     </div>
                   </div>
                   <p
-                    className="mt-1 font-serif leading-relaxed text-[#48484D] dark:text-neutral-300 select-text"
+                    className="mt-1 font-serif leading-relaxed text-[var(--sn-text)] select-text"
                     style={{ fontSize: `calc(0.92rem * ${fontScale / 100})` }}
                   >
                     {verse.text}
                   </p>
                   {verse.notes && (
-                    <p className="mt-1.5 text-[11px] text-[#8E8E93] leading-relaxed">
-                      <span className="font-bold">Nota:</span> {verse.notes}
+                    <p className="mt-1.5 text-[11px] text-[var(--sn-muted)] leading-relaxed">
+                      <span className="font-bold text-[var(--sn-text-strong)]">Nota:</span> {verse.notes}
                     </p>
                   )}
                 </div>
@@ -620,19 +626,19 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
     );
   };
 
-  // 2. Render Citas Bíblicas de Referencia (Sin Trazos, Enfoque Monocromático Luz/Gris)
+  // 2. Render Citas Bíblicas de Referencia (Estilo Finanzas)
   const renderCitasBiblicasSection = () => (
-    <section className="surface-card bg-white dark:bg-[#18181C] rounded-3xl p-6 space-y-4 transition-all duration-200">
+    <section className="sn-card-lg p-6 space-y-4 transition-all duration-200">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-2xl bg-[#F2F3F5] dark:bg-[#1A1A1A] text-[#1C1C1E] dark:text-white flex items-center justify-center font-bold">
+          <div className="sn-icon-tile w-9 h-9">
             <Bookmark size={16} />
           </div>
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#1C1C1E] dark:text-white">
+            <h3 className="text-sm font-bold text-[var(--sn-text-strong)] tracking-[-0.01em]">
               Citas Bíblicas de Referencia
             </h3>
-            <span className="text-[11px] text-[#8E8E93]">
+            <span className="text-[11px] text-[var(--sn-muted)] tabular-nums">
               {study.relatedVerses.length + (study.mainVerse?.reference ? 1 : 0)} pasajes vinculados al sermón
             </span>
           </div>
@@ -640,23 +646,23 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
         <div className="flex items-center gap-2">
           {/* Stepper de navegación < y > */}
-          <div className="flex items-center bg-[#F2F3F5] dark:bg-[#1A1A1A] p-1 rounded-2xl text-xs">
+          <div className="flex items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-full text-xs">
             <button
               type="button"
               onClick={() => handleStepVerse('prev')}
-              className="px-2.5 py-1 text-[#636366] dark:text-neutral-300 hover:text-[#1C1C1E] dark:hover:text-white rounded-xl transition-colors flex items-center gap-1 font-bold text-[11px] active:scale-95"
+              className="px-2.5 py-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-full transition-colors flex items-center gap-1 font-semibold text-[11px] active:scale-95"
               title="Cita anterior"
             >
               <ChevronLeft size={13} />
               <span className="hidden sm:inline">Anterior</span>
             </button>
-            <span className="px-2 text-[11px] font-bold text-[#8E8E93] font-mono">
+            <span className="px-2 text-[11px] font-bold text-[var(--sn-text-strong)] font-mono tabular-nums">
               {getCurrentVerseIndex()} / {study.relatedVerses.length + (study.mainVerse?.reference ? 1 : 0)}
             </span>
             <button
               type="button"
               onClick={() => handleStepVerse('next')}
-              className="px-2.5 py-1 text-[#636366] dark:text-neutral-300 hover:text-[#1C1C1E] dark:hover:text-white rounded-xl transition-colors flex items-center gap-1 font-bold text-[11px] active:scale-95"
+              className="px-2.5 py-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-full transition-colors flex items-center gap-1 font-semibold text-[11px] active:scale-95"
               title="Cita siguiente"
             >
               <span className="hidden sm:inline">Siguiente</span>
@@ -666,7 +672,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
           <button
             onClick={onOpenVerseModal}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold bg-[#1C1C1E] hover:bg-black text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-[#121214] active:scale-95 transition-all shadow-xs whitespace-nowrap"
+            className="sn-btn-primary flex items-center gap-1.5 px-4 py-2 text-xs whitespace-nowrap"
           >
             <Plus size={13} />
             <span>Añadir Cita</span>
@@ -674,24 +680,24 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
         </div>
       </div>
 
-      {/* Cápsulas de citas (Flex Wrap limpio sin cortes ni bordes) */}
+      {/* Cápsulas de citas */}
       <div className="flex flex-wrap items-center gap-2">
         {study.mainVerse?.reference && (
           <button
             type="button"
             onClick={() => setActiveVerseId('main')}
-            className={`group flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-bold transition-all duration-200 active:scale-95 ${
+            className={`group flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all duration-150 active:scale-95 border ${
               isMainActive
-                ? 'bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black shadow-sm'
-                : 'bg-[#F2F3F5] dark:bg-[#191919] text-[#1C1C1E] dark:text-neutral-200 hover:bg-[#E6E8EC] dark:hover:bg-[#2B2B32]'
+                ? 'sn-pill-active border-transparent'
+                : 'bg-[var(--sn-surface-2)] border-[var(--sn-border)] text-[var(--sn-text-strong)] hover:border-[var(--sn-border-strong)]'
             }`}
           >
             <BookOpen size={13} className="opacity-80" />
             <span>{study.mainVerse.reference}</span>
-            <span className={`text-[10px] px-2 py-0.5 rounded-full font-extrabold uppercase ${
+            <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
               isMainActive
-                ? 'bg-white/20 text-white dark:bg-black/15 dark:text-[#121214]'
-                : 'bg-black/[0.06] dark:bg-white/[0.08] text-[#636366] dark:text-neutral-300'
+                ? 'bg-[#123117]/15 text-[#123117]'
+                : 'bg-[var(--sn-surface)] text-[var(--sn-muted)] border border-[var(--sn-border)]'
             }`}>Base</span>
           </button>
         )}
@@ -702,15 +708,15 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             <div
               key={verse.id}
               onClick={() => setActiveVerseId(verse.id)}
-              className={`group flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-bold transition-all duration-200 active:scale-95 cursor-pointer ${
+              className={`group flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all duration-150 active:scale-95 cursor-pointer border ${
                 isSelected
-                  ? 'bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black shadow-sm'
-                  : 'bg-[#F2F3F5] dark:bg-[#191919] text-[#1C1C1E] dark:text-neutral-200 hover:bg-[#E6E8EC] dark:hover:bg-[#2B2B32]'
+                  ? 'sn-pill-active border-transparent'
+                  : 'bg-[var(--sn-surface-2)] border-[var(--sn-border)] text-[var(--sn-text-strong)] hover:border-[var(--sn-border-strong)]'
               }`}
             >
               <BookOpen size={13} className="opacity-75" />
               <span>{verse.reference}</span>
-              <span className={`text-[10px] ${isSelected ? 'opacity-80' : 'text-[#8E8E93] font-semibold'}`}>
+              <span className={`text-[10px] ${isSelected ? 'opacity-80' : 'text-[var(--sn-muted)] font-medium'}`}>
                 ({verse.version})
               </span>
               
@@ -719,7 +725,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   e.stopPropagation();
                   handleDeleteRelatedVerse(verse.id);
                 }}
-                className="opacity-0 group-hover:opacity-100 p-1 rounded-lg hover:bg-black/10 dark:hover:bg-white/15 transition-opacity ml-0.5"
+                className="opacity-0 group-hover:opacity-100 p-1 rounded-full hover:bg-black/10 transition-opacity ml-0.5"
                 title="Eliminar cita"
               >
                 <Trash2 size={11} />
@@ -731,13 +737,13 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
       {/* Vista Previa Expandida del Pasaje Seleccionado */}
       {currentActiveVerse && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#F6F7F9] dark:bg-[#191919] space-y-2 animate-fadeIn">
+        <div className="sn-tile p-4 sm:p-5 space-y-2.5 animate-fadeIn">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-[#1C1C1E] dark:text-white">
+              <span className="text-sm font-bold text-[var(--sn-text-strong)]">
                 {currentActiveVerse.reference}
               </span>
-              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-black/[0.06] dark:bg-white/[0.08] text-[#636366] dark:text-neutral-300 font-bold">
+              <span className="sn-live-chip text-[10px] px-2.5 py-0.5 font-bold">
                 {currentActiveVerse.version}
               </span>
             </div>
@@ -746,9 +752,9 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopyText(currentActiveVerse.text, currentActiveVerse.id)}
-                className="text-xs font-semibold text-[#636366] hover:text-[#1C1C1E] dark:text-neutral-300 dark:hover:text-white flex items-center gap-1 px-3 py-1 rounded-xl bg-white dark:bg-[#1C1C1C]"
+                className="sn-btn-sec text-xs flex items-center gap-1 px-3 py-1"
               >
-                {copiedVerseId === currentActiveVerse.id ? <Check size={12} /> : <Copy size={12} />}
+                {copiedVerseId === currentActiveVerse.id ? <Check size={12} className="text-[var(--sn-emerald)]" /> : <Copy size={12} />}
                 <span>{copiedVerseId === currentActiveVerse.id ? 'Copiado' : 'Copiar'}</span>
               </button>
               {currentActiveVerse.text && (
@@ -761,7 +767,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                     title: currentActiveVerse.reference,
                     body: currentActiveVerse.text
                   })}
-                  className="text-xs font-bold px-3 py-1 rounded-xl bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black flex items-center gap-1.5 active:scale-95 transition-all"
+                  className="sn-btn-primary text-xs px-3.5 py-1 flex items-center gap-1.5"
                 >
                   <Maximize2 size={12} />
                   <span>Proyectar</span>
@@ -770,7 +776,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             </div>
           </div>
 
-          <p className="text-sm font-serif italic text-[#1C1C1E] dark:text-neutral-100 leading-relaxed select-text">
+          <p className="text-sm font-serif italic text-[var(--sn-text)] leading-relaxed select-text">
             “{currentActiveVerse.text}”
           </p>
         </div>
@@ -778,14 +784,14 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
     </section>
   );
 
-  // 3. Render Notas Exegéticas, Léxico Bíblico y Bloques Homiléticos (Diseño compacto sin apilamiento)
+  // 3. Render Notas Exegéticas, Léxico Bíblico y Bloques Homiléticos
   const renderNotasExegeticas = () => (
-    <section className="surface-card bg-white dark:bg-[#111111] border border-black/[0.04] dark:border-white/[0.06] rounded-[26px] p-5 sm:p-6 flex flex-col justify-between transition-all duration-200">
+    <section className="sn-card-lg p-5 sm:p-6 flex flex-col justify-between transition-all duration-200">
       <div>
-        <div className="flex items-center justify-between gap-3 mb-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8E8E93]">Estudio y trasfondo</p>
-            <h3 className="text-base font-black tracking-tight text-[#1C1C1E] dark:text-white mt-0.5 truncate">
+            <p className="sn-eyebrow">Estudio y trasfondo</p>
+            <h3 className="text-[16.5px] font-bold tracking-[-0.025em] text-[var(--sn-text-strong)] mt-0.5 leading-snug">
               Notas Exegéticas y Léxico
             </h3>
           </div>
@@ -794,21 +800,21 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             <button
               type="button"
               onClick={() => setShowLexiconDrawer(!showLexiconDrawer)}
-              className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all active:scale-95 flex items-center gap-1 whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all active:scale-95 flex items-center gap-1 whitespace-nowrap border ${
                 showLexiconDrawer
-                  ? 'bg-[#1C1C1E] text-white dark:bg-white dark:text-black'
-                  : 'bg-[#F2F3F5] hover:bg-[#E6E8EC] dark:bg-[#1C1C1C] dark:hover:bg-[#23232D] text-[#1C1C1E] dark:text-neutral-200'
+                  ? 'sn-pill-active border-transparent'
+                  : 'bg-[var(--sn-surface-2)] border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] text-[var(--sn-text-strong)]'
               }`}
               title="Abrir diccionario rápido de términos en Griego y Hebreo"
             >
-              <Sparkles size={12} />
+              <Sparkles size={12} className={showLexiconDrawer ? '' : 'text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]'} />
               <span>Strong</span>
             </button>
 
             <button
               type="button"
               onClick={() => setIsEditingCanvasNotes(!isEditingCanvasNotes)}
-              className="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#1C1C1E] hover:bg-black text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black transition-all active:scale-95 flex items-center gap-1 whitespace-nowrap"
+              className="sn-btn-primary px-3.5 py-1.5 text-[11px] flex items-center gap-1 whitespace-nowrap"
             >
               {isEditingCanvasNotes ? (
                 <>
@@ -827,36 +833,36 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
         {/* Cajón de Diccionario Strong Rápido (Griego y Hebreo en 1 clic) */}
         {showLexiconDrawer && (
-          <div className="mb-4 p-3.5 rounded-2xl bg-[#F6F7F9] dark:bg-[#191919] border border-black/[0.04] dark:border-white/[0.05] space-y-2.5 animate-fadeIn">
+          <div className="sn-tile mb-4 p-3.5 space-y-2.5 animate-fadeIn">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#8E8E93]">
+              <span className="sn-eyebrow">
                 Diccionario Strong (Toca para insertar)
               </span>
               <button
                 type="button"
                 onClick={() => setShowLexiconDrawer(false)}
-                className="text-[11px] text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white"
+                className="text-[11px] font-semibold text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
               >
                 Cerrar
               </button>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {LEXICON_TERMS.map((item) => (
                 <button
                   key={item.strong}
                   type="button"
                   onClick={() => handleInsertPrebuiltLexicon(item)}
-                  className="p-2.5 rounded-xl bg-white dark:bg-[#111111] hover:bg-[#EAECEF] dark:hover:bg-[#1F1F1F] text-left transition-all active:scale-[0.99] space-y-0.5"
+                  className="p-2.5 rounded-[12px] bg-[var(--sn-surface)] border border-[var(--sn-border)] hover:border-[var(--sn-forest)] text-left transition-all active:scale-[0.99] space-y-0.5"
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-xs font-bold text-[#1C1C1E] dark:text-white truncate">
+                    <span className="text-xs font-bold text-[var(--sn-text-strong)] truncate">
                       {item.word}
                     </span>
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-[#F2F3F5] dark:bg-[#1D1D1D] text-[#636366] dark:text-neutral-300 flex-shrink-0">
+                    <span className="sn-live-chip text-[9px] font-mono font-bold px-2 py-0.5 flex-shrink-0">
                       {item.strong}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#636366] dark:text-neutral-400 line-clamp-1">
+                  <p className="text-[11px] text-[var(--sn-muted)] line-clamp-1">
                     {item.meaning}
                   </p>
                 </button>
@@ -865,46 +871,46 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           </div>
         )}
 
-        {/* Tira única compacta de inserción rápida */}
-        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1 mb-3">
+        {/* Tira compacta de inserción rápida */}
+        <div className="flex flex-wrap items-center gap-1.5 mb-3">
           <button
             type="button"
             onClick={() => handleInsertLexicon('Griego')}
-            className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#F6F7F9] hover:bg-[#EAECEF] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#636366] dark:text-neutral-300 flex items-center gap-1 transition-colors whitespace-nowrap flex-shrink-0"
+            className="sn-btn-soft px-3 py-1 rounded-full text-[11px] flex items-center gap-1 whitespace-nowrap flex-shrink-0"
           >
-            <BookA size={11} />
+            <BookA size={11} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
             <span>Griego</span>
           </button>
           <button
             type="button"
             onClick={() => handleInsertLexicon('Hebreo')}
-            className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#F6F7F9] hover:bg-[#EAECEF] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#636366] dark:text-neutral-300 flex items-center gap-1 transition-colors whitespace-nowrap flex-shrink-0"
+            className="sn-btn-soft px-3 py-1 rounded-full text-[11px] flex items-center gap-1 whitespace-nowrap flex-shrink-0"
           >
-            <BookA size={11} />
+            <BookA size={11} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
             <span>Hebreo</span>
           </button>
           <button
             type="button"
             onClick={() => handleInsertHomileticBlock('ilustracion')}
-            className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#F6F7F9] hover:bg-[#EAECEF] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#636366] dark:text-neutral-300 flex items-center gap-1 transition-colors whitespace-nowrap flex-shrink-0"
+            className="sn-btn-soft px-3 py-1 rounded-full text-[11px] flex items-center gap-1 whitespace-nowrap flex-shrink-0"
           >
-            <Lightbulb size={11} />
+            <Lightbulb size={11} className="text-[var(--sn-amber)]" />
             <span>Ilustración</span>
           </button>
           <button
             type="button"
             onClick={() => handleInsertHomileticBlock('aplicacion')}
-            className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#F6F7F9] hover:bg-[#EAECEF] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#636366] dark:text-neutral-300 flex items-center gap-1 transition-colors whitespace-nowrap flex-shrink-0"
+            className="sn-btn-soft px-3 py-1 rounded-full text-[11px] flex items-center gap-1 whitespace-nowrap flex-shrink-0"
           >
-            <Target size={11} />
+            <Target size={11} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
             <span>Aplicación</span>
           </button>
           <button
             type="button"
             onClick={() => handleInsertHomileticBlock('frase')}
-            className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#F6F7F9] hover:bg-[#EAECEF] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#636366] dark:text-neutral-300 flex items-center gap-1 transition-colors whitespace-nowrap flex-shrink-0"
+            className="sn-btn-soft px-3 py-1 rounded-full text-[11px] flex items-center gap-1 whitespace-nowrap flex-shrink-0"
           >
-            <Quote size={11} />
+            <Quote size={11} className="text-[var(--sn-muted)]" />
             <span>Frase</span>
           </button>
         </div>
@@ -921,7 +927,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
         ) : (
           <div
             onClick={() => setIsEditingCanvasNotes(true)}
-            className="p-4 sm:p-5 rounded-2xl bg-[#F6F7F9] dark:bg-[#191919] font-sans leading-relaxed text-[#1C1C1E] dark:text-neutral-200 cursor-text select-text min-h-[120px]"
+            className="sn-tile p-4 sm:p-5 font-sans leading-relaxed text-[var(--sn-text)] cursor-text select-text min-h-[120px] hover:border-[var(--sn-border-strong)] transition-colors"
             style={{ fontSize: `calc(0.92rem * ${fontScale / 100})` }}
           >
             {study.detailedNotes?.trim() ? (
@@ -974,13 +980,13 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       : study.outlinePoints;
 
     return (
-      <section className="surface-card bg-white dark:bg-[#111111] border border-black/[0.04] dark:border-white/[0.06] rounded-[26px] p-5 sm:p-7 space-y-4 transition-all duration-200">
+      <section className="sn-card-lg p-5 sm:p-7 space-y-4 transition-all duration-200">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8E8E93]">Flujo del mensaje</p>
-            <h3 className="text-base sm:text-lg font-black tracking-tight text-[#1C1C1E] dark:text-white mt-0.5 flex items-center gap-2">
+            <p className="sn-eyebrow">Flujo del mensaje</p>
+            <h3 className="text-[16.5px] sm:text-lg font-bold tracking-[-0.025em] text-[var(--sn-text-strong)] mt-0.5 flex items-center gap-2">
               <span>Estructura del Bosquejo</span>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F2F3F5] dark:bg-[#1C1C1C] text-[#8E8E93]">
+              <span className="sn-live-chip text-[11px] font-bold px-2.5 py-0.5 tabular-nums">
                 {visiblePoints.length}
               </span>
             </h3>
@@ -989,7 +995,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           <button
             type="button"
             onClick={handleAddPoint}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1C1C1E] hover:bg-black text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black active:scale-95 transition-all whitespace-nowrap"
+            className="sn-btn-primary flex items-center gap-1.5 px-4 py-2 text-xs whitespace-nowrap"
           >
             <Plus size={13} />
             <span>Nuevo Punto</span>
@@ -998,7 +1004,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
         <div className="space-y-2.5">
           {visiblePoints.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[#8E8E93] rounded-2xl bg-[#F6F7F9] dark:bg-[#191919]">
+            <div className="sn-tile py-8 text-center text-xs text-[var(--sn-muted)]">
               {q ? `Sin puntos que coincidan con “${canvasQuery}”` : 'Aún no hay puntos en este bosquejo.'}
             </div>
           ) : (
@@ -1008,27 +1014,29 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               return (
                 <div
                   key={point.id}
-                  className="group p-4 sm:p-5 rounded-2xl bg-[#F6F7F9] dark:bg-[#191919] hover:bg-[#EFEFF3] dark:hover:bg-[#222222] transition-all duration-200 space-y-2"
+                  className="sn-tile group p-4 sm:p-5 hover:border-[var(--sn-border-strong)] transition-all duration-150 space-y-2"
                 >
               {isEditing ? (
                 <div className="space-y-3 animate-fadeIn">
-                  <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-xl bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black text-xs font-bold flex items-center justify-center flex-shrink-0">
-                      {point.number}
-                    </span>
-                    <input
-                      type="text"
-                      value={point.title}
-                      onChange={(e) => handleUpdatePoint(point.id, { title: e.target.value })}
-                      className="flex-1 bg-white dark:bg-[#121212] px-3.5 py-2 rounded-xl text-sm font-bold text-[#1C1C1E] dark:text-white outline-none"
-                      placeholder="Título del punto..."
-                      autoFocus
-                    />
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <div className="flex items-center gap-2 flex-1">
+                      <span className="w-7 h-7 rounded-[10px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] text-xs font-bold flex items-center justify-center flex-shrink-0 tabular-nums">
+                        {point.number}
+                      </span>
+                      <input
+                        type="text"
+                        value={point.title}
+                        onChange={(e) => handleUpdatePoint(point.id, { title: e.target.value })}
+                        className="flex-1 bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] px-3.5 py-2 rounded-[12px] text-sm font-bold text-[var(--sn-text-strong)] outline-none transition-colors"
+                        placeholder="Título del punto..."
+                        autoFocus
+                      />
+                    </div>
                     <input
                       type="text"
                       value={point.scriptureRef || ''}
                       onChange={(e) => handleUpdatePoint(point.id, { scriptureRef: e.target.value })}
-                      className="w-36 sm:w-44 bg-white dark:bg-[#121212] px-3 py-2 rounded-xl text-xs font-mono text-[#1C1C1E] dark:text-neutral-200 outline-none"
+                      className="w-full sm:w-44 bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] px-3 py-2 rounded-[12px] text-xs font-mono text-[var(--sn-text)] outline-none transition-colors"
                       placeholder="Cita (ej. Ro 8:28)"
                     />
                   </div>
@@ -1036,14 +1044,14 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                     value={point.content}
                     onChange={(e) => handleUpdatePoint(point.id, { content: e.target.value })}
                     rows={3}
-                    className="w-full bg-white dark:bg-[#121212] p-3.5 rounded-xl text-xs sm:text-sm text-[#1C1C1E] dark:text-neutral-200 outline-none resize-y leading-relaxed"
+                    className="w-full bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] p-3.5 rounded-[12px] text-xs sm:text-sm text-[var(--sn-text)] outline-none resize-y leading-relaxed transition-colors"
                     placeholder="Explicación y desarrollo del punto..."
                   />
                   <div className="flex justify-end">
                     <button
                       type="button"
                       onClick={() => setEditingPointId(null)}
-                      className="px-4 py-1.5 rounded-xl text-xs font-bold bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black"
+                      className="sn-btn-primary px-4 py-1.5 text-xs"
                     >
                       Guardar Punto
                     </button>
@@ -1051,50 +1059,52 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 </div>
               ) : (
                 <>
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-2.5">
                     <div
                       onClick={() => setEditingPointId(point.id)}
-                      className="flex items-center gap-3 cursor-pointer flex-1 min-w-0"
+                      className="flex items-start gap-3 cursor-pointer flex-1 min-w-0"
                     >
-                      <span className="w-7 h-7 rounded-xl bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black text-xs font-bold flex items-center justify-center flex-shrink-0">
+                      <span className="w-7 h-7 rounded-[10px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] text-xs font-bold flex items-center justify-center flex-shrink-0 tabular-nums mt-0.5">
                         {point.number}
                       </span>
-                      <h4 className="text-sm sm:text-base font-bold text-[#1C1C1E] dark:text-white truncate">
-                        {point.title.replace(/^\d+\.\s*/, '')}
-                      </h4>
-                      {point.scriptureRef && (
-                        <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1C1C1C] text-[#636366] dark:text-neutral-300 flex-shrink-0">
-                          {point.scriptureRef}
-                        </span>
-                      )}
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0 pt-0.5">
+                        <h4 className="text-[15px] sm:text-base font-bold text-[var(--sn-text-strong)] leading-snug">
+                          {point.title.replace(/^\d+\.\s*/, '')}
+                        </h4>
+                        {point.scriptureRef && (
+                          <span className="sn-live-chip text-[11px] font-mono font-semibold px-2.5 py-0.5 flex-shrink-0">
+                            {point.scriptureRef}
+                          </span>
+                        )}
+                      </div>
                     </div>
 
-                    <div className="flex items-center gap-1 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                    <div className="flex items-center justify-end gap-1 opacity-100 sm:opacity-75 sm:group-hover:opacity-100 transition-opacity flex-shrink-0 pt-0.5 sm:pt-0">
                       <button
                         type="button"
                         onClick={() => handleMovePoint(idx, 'up')}
                         disabled={idx === 0}
-                        className="p-1.5 rounded-lg text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white disabled:opacity-25"
+                        className="p-2 sm:p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] disabled:opacity-25"
                         title="Subir punto"
                       >
-                        <ChevronUp size={14} />
+                        <ChevronUp size={15} className="sm:w-[14px] sm:h-[14px]" />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleMovePoint(idx, 'down')}
                         disabled={idx === study.outlinePoints.length - 1}
-                        className="p-1.5 rounded-lg text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white disabled:opacity-25"
+                        className="p-2 sm:p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] disabled:opacity-25"
                         title="Bajar punto"
                       >
-                        <ChevronDown size={14} />
+                        <ChevronDown size={15} className="sm:w-[14px] sm:h-[14px]" />
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditingPointId(point.id)}
-                        className="p-1.5 rounded-lg text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white"
+                        className="p-2 sm:p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
                         title="Editar punto"
                       >
-                        <Edit2 size={13} />
+                        <Edit2 size={14} className="sm:w-[13px] sm:h-[13px]" />
                       </button>
                       <button
                         type="button"
@@ -1105,18 +1115,18 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                           title: point.title,
                           body: point.content
                         })}
-                        className="p-1.5 rounded-lg text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white"
+                        className="p-2 sm:p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
                         title="Proyectar punto a pantalla completa"
                       >
-                        <Maximize2 size={13} />
+                        <Maximize2 size={14} className="sm:w-[13px] sm:h-[13px]" />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDeletePoint(point.id)}
-                        className="p-1.5 rounded-lg text-[#8E8E93] hover:text-red-500"
+                        className="p-2 sm:p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-coral)]"
                         title="Eliminar punto"
                       >
-                        <Trash2 size={13} />
+                        <Trash2 size={14} className="sm:w-[13px] sm:h-[13px]" />
                       </button>
                     </div>
                   </div>
@@ -1124,7 +1134,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   {point.content && (
                     <p
                       onClick={() => setEditingPointId(point.id)}
-                      className="text-[#636366] dark:text-neutral-300 leading-relaxed pl-10 cursor-pointer"
+                      className="text-[var(--sn-muted)] leading-relaxed pl-0 sm:pl-10 cursor-pointer"
                       style={{ fontSize: `calc(0.9rem * ${fontScale / 100})` }}
                     >
                       {point.content}
@@ -1146,42 +1156,42 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const hasRightCol = modules.citas || modules.notas;
 
   return (
-    <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-5 pb-28 mx-auto w-full max-w-[1720px] transition-all duration-200 font-sans select-none">
+    <main className="flex-1 overflow-y-auto px-3.5 sm:px-6 lg:px-8 pt-3.5 sm:py-5 pb-[calc(6.75rem+env(safe-area-inset-bottom,0px))] sm:pb-28 mx-auto w-full max-w-[1720px] transition-all duration-200 font-sans select-none">
       
-      {/* 1. CABECERA EDITORIAL UNIFICADA */}
-      <div className="mb-4">
+      {/* 1. CABECERA BENTO (iOS 27 en smartphone, intacta en escritorio) */}
+      <div className="mb-3.5 sm:mb-4">
         {isEditingHeader ? (
-          <div className="surface-card space-y-3 p-5 rounded-[24px] bg-white dark:bg-[#111111] border border-black/[0.05] dark:border-white/[0.07] animate-scaleIn">
+          <div className="sn-card space-y-3 p-4 sm:p-5 animate-scaleIn">
             <input
               type="text"
               value={study.title}
               onChange={(e) => onUpdateStudy({ ...study, title: e.target.value })}
               placeholder="Título del mensaje..."
-              className="w-full text-2xl font-black bg-[#F2F3F5] dark:bg-[#191919] p-3.5 rounded-2xl text-[#1C1C1E] dark:text-white outline-none"
+              className="sn-input w-full text-xl sm:text-2xl font-bold p-3.5"
             />
             <input
               type="text"
               value={study.subtitle}
               onChange={(e) => onUpdateStudy({ ...study, subtitle: e.target.value })}
               placeholder="Propósito o subtítulo..."
-              className="w-full text-sm bg-[#F2F3F5] dark:bg-[#191919] p-3.5 rounded-2xl text-[#1C1C1E] dark:text-neutral-200 outline-none"
+              className="sn-input w-full text-sm p-3.5"
             />
             <div className="flex justify-end gap-2 pt-1">
               <button
                 onClick={() => setIsEditingHeader(false)}
-                className="px-5 py-2 text-xs font-bold bg-[#1C1C1E] dark:bg-white text-white dark:text-black rounded-xl"
+                className="sn-btn-primary px-5 py-2 text-xs"
               >
                 Guardar Cambios
               </button>
             </div>
           </div>
         ) : (
-          <header className="surface-card rounded-[24px] bg-white dark:bg-[#111111] border border-black/[0.05] dark:border-white/[0.07] px-5 sm:px-6 py-4 sm:py-5 space-y-3.5 transition-colors duration-200">
+          <header className="sn-card p-4 sm:px-6 sm:py-5 space-y-3.5 sm:space-y-4 transition-colors duration-200">
             {/* Fila superior: Estado de fecha + Controles agrupados */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-black/[0.05] dark:border-white/[0.06]">
-              <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 sm:pb-3.5 border-b border-[var(--sn-border)]">
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <span
-                  className={`text-[11px] font-bold px-3 py-1 rounded-xl inline-flex items-center gap-2 ${
+                  className={`text-[11px] font-bold px-2.5 sm:px-3 py-1 rounded-full inline-flex items-center gap-1.5 sm:gap-2 ${
                     dateInfo.tone === 'hoy' || dateInfo.tone === 'proxima'
                       ? 'bg-sky-50 text-[#0284C7] border border-sky-200 dark:bg-[#38BDF8]/12 dark:text-[#38BDF8] dark:border-[#38BDF8]/25'
                       : 'bg-[#F2F3F5] dark:bg-[#191919] text-[#636366] dark:text-neutral-300'
@@ -1191,62 +1201,62 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   {(dateInfo.tone === 'hoy' || dateInfo.tone === 'proxima') && (
                     <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] flex-shrink-0" />
                   )}
-                  <Calendar size={12} className="opacity-70 flex-shrink-0" />
-                  <span>{dateInfo.weekday ? `${dateInfo.weekday}, ${dateInfo.long}` : study.date}</span>
-                  <span className="opacity-65 font-medium">· {dateInfo.message}</span>
+                  <Calendar size={12} className="opacity-75 flex-shrink-0" />
+                  <span className="truncate max-w-[205px] sm:max-w-none">{dateInfo.weekday ? `${dateInfo.weekday}, ${dateInfo.long}` : study.date}</span>
+                  <span className="hidden sm:inline opacity-70 font-medium">· {dateInfo.message}</span>
                 </span>
 
-                <span className="text-[11px] font-semibold px-2.5 py-1 rounded-xl bg-[#F2F3F5] dark:bg-[#191919] text-[#636366] dark:text-neutral-300 inline-flex items-center gap-1" title="Duración estimada">
-                  <Clock size={11} className="opacity-70" />
+                <span className="text-[11px] font-semibold px-2.5 sm:px-3 py-1 rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-muted)] inline-flex items-center gap-1 tabular-nums" title="Duración estimada">
+                  <Clock size={11} className="opacity-75" />
                   <span>~{estimatedMinutes} min</span>
                 </span>
 
                 {study.isArchived && (
-                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-xl bg-black/[0.08] dark:bg-white/[0.1] text-[#1C1C1E] dark:text-white">
+                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[var(--sn-amber)]/15 text-[var(--sn-amber)] border border-[var(--sn-amber)]/30">
                     Archivado
                   </span>
                 )}
               </div>
 
               {/* Grupo derecho: Zoom + Acciones del estudio + Panel Lateral */}
-              <div className="flex items-center gap-2 flex-wrap">
+              <div className="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 flex-wrap">
                 {!isMainActive && (
                   <button
                     onClick={() => setActiveVerseId('main')}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1C1C1E] text-white dark:bg-white dark:text-black text-xs font-bold active:scale-95 transition-all"
+                    className="sn-btn-primary flex items-center gap-1.5 px-3.5 py-1.5 text-xs"
                   >
                     <ArrowLeft size={12} />
                     <span>Pasaje Central</span>
                   </button>
                 )}
 
-                <div className="flex items-center bg-[#F4F5F7] dark:bg-[#191919] rounded-xl p-0.5 text-xs">
+                <div className="flex items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] rounded-full p-0.5 text-xs">
                   <button
                     onClick={() => setFontScale(Math.max(85, fontScale - 10))}
-                    className="px-2 py-1 text-[#636366] dark:text-neutral-300 hover:text-[#1C1C1E] dark:hover:text-white rounded-lg transition-colors"
+                    className="px-2 sm:px-2.5 py-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-full transition-colors"
                     title="Reducir tamaño de texto"
                   >
-                    <ZoomOut size={12} className="inline mr-0.5" />
+                    <ZoomOut size={12} className="hidden sm:inline mr-0.5" />
                     <span>A-</span>
                   </button>
-                  <span className="px-1.5 text-[11px] font-mono font-bold text-[#1C1C1E] dark:text-white">
+                  <span className="px-1.5 text-[11px] font-mono font-bold text-[var(--sn-text-strong)] tabular-nums">
                     {fontScale}%
                   </span>
                   <button
                     onClick={() => setFontScale(Math.min(165, fontScale + 10))}
-                    className="px-2 py-1 text-[#636366] dark:text-neutral-300 hover:text-[#1C1C1E] dark:hover:text-white rounded-lg transition-colors"
+                    className="px-2 sm:px-2.5 py-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-full transition-colors"
                     title="Aumentar tamaño de texto"
                   >
-                    <ZoomIn size={12} className="inline mr-0.5" />
+                    <ZoomIn size={12} className="hidden sm:inline mr-0.5" />
                     <span>A+</span>
                   </button>
                 </div>
 
                 {/* Acciones del estudio en cápsula limpia */}
-                <div className="flex items-center bg-[#F4F5F7] dark:bg-[#191919] rounded-xl p-0.5">
+                <div className="flex items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] rounded-full p-0.5">
                   <button
                     onClick={() => setIsEditingHeader(true)}
-                    className="p-1.5 rounded-lg text-[#636366] dark:text-neutral-300 hover:text-[#1C1C1E] dark:hover:text-white hover:bg-white dark:hover:bg-[#252525] transition-colors"
+                    className="p-2 sm:p-1.5 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface)] transition-colors"
                     title="Editar título y subtítulo"
                   >
                     <Edit2 size={13} />
@@ -1254,7 +1264,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   {onToggleArchiveStudy && (
                     <button
                       onClick={() => onToggleArchiveStudy(study.id)}
-                      className="p-1.5 rounded-lg text-[#636366] dark:text-neutral-300 hover:text-[#1C1C1E] dark:hover:text-white hover:bg-white dark:hover:bg-[#252525] transition-colors"
+                      className="p-2 sm:p-1.5 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface)] transition-colors"
                       title={study.isArchived ? "Restaurar prédica" : "Archivar prédica"}
                     >
                       {study.isArchived ? <ArchiveRestore size={13} /> : <Archive size={13} />}
@@ -1263,7 +1273,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   {onDeleteStudy && (
                     <button
                       onClick={() => setShowDeleteConfirm(true)}
-                      className="p-1.5 rounded-lg text-[#636366] dark:text-neutral-300 hover:text-red-500 hover:bg-red-500/10 transition-colors"
+                      className="p-2 sm:p-1.5 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-coral)] hover:bg-[var(--sn-coral)]/10 transition-colors"
                       title="Eliminar prédica"
                     >
                       <Trash2 size={13} />
@@ -1274,47 +1284,48 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 {onToggleOutline && (
                   <button
                     onClick={onToggleOutline}
-                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 active:scale-95 whitespace-nowrap ${
+                    className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 active:scale-95 whitespace-nowrap ${
                       isOutlineOpen
-                        ? 'bg-[#1C1C1E] text-white dark:bg-white dark:text-black'
-                        : 'bg-[#F4F5F7] dark:bg-[#191919] text-[#1C1C1E] dark:text-neutral-200 hover:bg-[#E8E9EE] dark:hover:bg-[#252525]'
+                        ? 'sn-btn-primary'
+                        : 'sn-btn-sec'
                     }`}
                     title={isOutlineOpen ? "Ocultar panel lateral de apuntes" : "Mostrar panel lateral de apuntes"}
                   >
                     <PanelRight size={13} />
-                    <span>{isOutlineOpen ? 'Ocultar Panel' : 'Panel Lateral'}</span>
+                    <span className="sm:hidden">Notas</span>
+                    <span className="hidden sm:inline">{isOutlineOpen ? 'Ocultar Panel' : 'Panel Lateral'}</span>
                   </button>
                 )}
               </div>
             </div>
 
-            {/* Fila inferior: Título, subtítulo y resumen rápido del sermón */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            {/* Fila inferior: Título, subtítulo y mini-cuadros de resumen */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3.5 sm:gap-4">
               <div className="min-w-0">
-                <h1 className="text-2xl sm:text-3xl font-black text-[#1C1C1E] dark:text-white tracking-tight leading-tight">
+                <h1 className="text-[22px] sm:text-[29px] font-bold text-[var(--sn-text-strong)] tracking-[-0.03em] leading-[1.2] sm:leading-tight">
                   {study.title}
                 </h1>
                 {study.subtitle && (
-                  <p className="text-xs sm:text-sm text-[#6E6E77] dark:text-neutral-400 font-normal mt-1 leading-relaxed">
+                  <p className="text-[13px] sm:text-[13.5px] text-[var(--sn-muted)] font-normal mt-1 leading-relaxed">
                     {study.subtitle}
                   </p>
                 )}
               </div>
 
-              {/* Resumen rápido del contenido de la prédica */}
-              <div className="flex items-center gap-2 flex-wrap flex-shrink-0 text-[11px] font-semibold text-[#6E6E77] dark:text-neutral-400">
+              {/* Resumen rápido en cuadros anidados (proporcionado en iPhone, flex en escritorio) */}
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap flex-shrink-0 text-[11px] font-semibold">
                 {study.mainVerse?.reference && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F4F5F7] dark:bg-[#191919] text-[#1C1C1E] dark:text-neutral-200 font-bold">
-                    <BookOpen size={11} className="opacity-70" />
+                  <span className="sn-tile inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[var(--sn-text-strong)] font-bold">
+                    <BookOpen size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
                     <span>{study.mainVerse.reference}</span>
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F4F5F7] dark:bg-[#191919]">
-                  <Bookmark size={11} className="opacity-70" />
+                <span className="sn-tile inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[var(--sn-muted)] tabular-nums">
+                  <Bookmark size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
                   <span>{study.relatedVerses.length} citas</span>
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F4F5F7] dark:bg-[#191919]">
-                  <ListOrdered size={11} className="opacity-70" />
+                <span className="sn-tile inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[var(--sn-muted)] tabular-nums">
+                  <ListOrdered size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
                   <span>{study.outlinePoints.length} pts</span>
                 </span>
               </div>
@@ -1323,33 +1334,33 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
         )}
       </div>
 
-      {/* 2. BARRA ÚNICA DE BÚSQUEDA INSTANTÁNEA Y VISTAS (Compacta, calmada y lista para el púlpito) */}
-      <div className="mb-5 p-2 rounded-2xl bg-white dark:bg-[#111111] border border-black/[0.04] dark:border-white/[0.06] flex flex-col lg:flex-row items-stretch lg:items-center gap-2 w-full">
-        {/* Buscador instantáneo en la prédica */}
+      {/* 2. BARRA ÚNICA DE BÚSQUEDA INSTANTÁNEA Y VISTAS (Segmented Control iOS en móvil, pills en escritorio) */}
+      <div className={`mb-4 sm:mb-5 p-2.5 rounded-[22px] sm:rounded-[20px] bg-[var(--sn-surface)] border border-[var(--sn-border)] flex flex-col ${isOutlineOpen ? '2xl:flex-row 2xl:items-center' : 'xl:flex-row xl:items-center'} items-stretch gap-2.5 w-full`}>
+        {/* Buscador instantáneo estilo pill */}
         <div className="relative flex-1 min-w-[200px]">
-          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8E8E93]" />
+          <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--sn-dim)]" />
           <input
             type="text"
             value={canvasQuery}
             onChange={(e) => setCanvasQuery(e.target.value)}
-            placeholder="Buscar punto del bosquejo o versículo al instante..."
-            className="w-full pl-8 pr-8 py-1.5 text-xs rounded-xl bg-[#F4F5F7] dark:bg-[#191919] text-[#1C1C1E] dark:text-white placeholder:text-[#8E8E93] outline-none"
+            placeholder="Buscar bosquejo o versículo..."
+            className="w-full pl-9 pr-8 py-2.5 sm:py-2 text-xs rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] outline-none transition-colors"
           />
           {canvasQuery && (
             <button
               type="button"
               onClick={() => setCanvasQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
               title="Limpiar búsqueda"
             >
-              <X size={12} />
+              <X size={14} className="sm:w-[12px] sm:h-[12px]" />
             </button>
           )}
         </div>
 
-        {/* Enfoques rápidos + interruptores de módulos en una sola línea */}
-        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-          <div className="flex items-center bg-[#F4F5F7] dark:bg-[#191919] p-0.5 rounded-xl text-[11px] font-bold flex-shrink-0">
+        {/* Enfoques rápidos (iOS Segmented Control 4-col en móvil) + interruptores de módulos */}
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+          <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-full text-[11px] font-semibold">
             {([
               { key: 'todo', label: 'Todo', icon: Layers },
               { key: 'pasaje-notas', label: 'Exégesis', icon: Sparkles },
@@ -1360,21 +1371,21 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 key={p.key}
                 type="button"
                 onClick={() => applyPreset(p.key)}
-                className={`px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1 whitespace-nowrap ${
+                className={`px-1.5 sm:px-3 py-1.5 sm:py-1 rounded-full transition-all flex items-center justify-center gap-1 whitespace-nowrap ${
                   activePreset === p.key
-                    ? 'bg-white dark:bg-[#242424] text-[#1C1C1E] dark:text-white shadow-2xs'
-                    : 'text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white'
+                    ? 'sn-pill-active'
+                    : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
                 }`}
               >
-                <p.icon size={12} />
+                <p.icon size={12} className="hidden sm:inline flex-shrink-0" />
                 <span>{p.label}</span>
               </button>
             ))}
           </div>
 
-          <span className="hidden sm:block w-px h-5 bg-black/[0.06] dark:bg-white/[0.08] flex-shrink-0" />
+          <span className="hidden sm:block w-px h-5 bg-[var(--sn-border-strong)] flex-shrink-0" />
 
-          <div className="flex items-center gap-1 flex-shrink-0 text-[11px] font-bold">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 text-[11px] font-semibold">
             {([
               { key: 'pasaje', label: 'Pasaje', icon: BookOpen },
               { key: 'citas', label: `Citas (${study.relatedVerses.length})`, icon: Bookmark },
@@ -1385,7 +1396,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 key={m.key}
                 type="button"
                 onClick={() => toggleModule(m.key)}
-                className={`px-2.5 py-1.5 rounded-xl transition-all flex items-center gap-1 whitespace-nowrap border ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-full transition-all flex items-center justify-center sm:justify-start gap-1.5 sm:gap-1 whitespace-nowrap border tabular-nums flex-shrink-0 ${
                   modules[m.key]
                     ? 'bg-[#0284C7] text-white border-transparent dark:bg-[#38BDF8]/15 dark:text-[#38BDF8] dark:border-[#38BDF8]/30'
                     : 'bg-transparent border-transparent text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.05]'
@@ -1399,22 +1410,22 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
         </div>
       </div>
 
-      {/* 3. ESPACIO DE TRABAJO BENTO DE ANCHO COMPLETO (Cero espacios muertos) */}
+      {/* 3. ESPACIO DE TRABAJO BENTO DE ANCHO COMPLETO */}
       <div className="transition-all duration-200 space-y-5">
         {isDuoPasajeNotas ? (
-          <div className="w-full grid gap-5 grid-cols-1 lg:grid-cols-2 items-start">
+          <div className={`w-full grid gap-5 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-2' : 'lg:grid-cols-2'} items-start`}>
             {renderMainHero()}
             {renderNotasExegeticas()}
           </div>
         ) : hasLeftCol && hasRightCol ? (
-          <div className="w-full grid gap-5 grid-cols-1 xl:grid-cols-12 items-start">
+          <div className={`w-full grid gap-5 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-12' : 'xl:grid-cols-12'} items-start`}>
             {/* Columna principal (Pasaje + Bosquejo): flujo central de predicación */}
-            <div className="xl:col-span-7 space-y-5 min-w-0">
+            <div className={`${isOutlineOpen ? '2xl:col-span-7' : 'xl:col-span-7'} space-y-5 min-w-0`}>
               {modules.pasaje && renderMainHero()}
               {modules.bosquejo && renderBosquejoSection()}
             </div>
             {/* Columna de apoyo (Versículos complementarios + Notas exegéticas) */}
-            <div className="xl:col-span-5 space-y-5 min-w-0">
+            <div className={`${isOutlineOpen ? '2xl:col-span-5' : 'xl:col-span-5'} space-y-5 min-w-0`}>
               {modules.citas && renderComplementPanel()}
               {modules.notas && renderNotasExegeticas()}
             </div>
@@ -1428,7 +1439,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           </div>
         )}
 
-        {/* RECURSOS VISUALES Y MULTIMEDIA (Imágenes en grande + Carátulas de video + Videos locales) */}
+        {/* RECURSOS VISUALES Y MULTIMEDIA */}
         <MediaGallery
           images={study.images}
           videos={study.videos}
@@ -1440,25 +1451,25 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
       {/* MODAL DE CONFIRMACIÓN DE ELIMINAR */}
       {showDeleteConfirm && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#1C1C20] w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4 animate-scaleIn">
+        <div className="fixed inset-0 z-50 bg-[#0f172a]/50 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="sn-dialog w-full max-w-sm p-6 space-y-4 animate-scaleIn">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-black/[0.05] dark:bg-white/[0.08] text-[#1C1C1E] dark:text-white flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-[12px] bg-[var(--sn-coral)]/12 text-[var(--sn-coral)] flex items-center justify-center font-bold">
                 <Trash2 size={18} />
               </div>
               <div>
-                <h3 className="font-bold text-[#1C1C1E] dark:text-white text-sm">¿Eliminar Prédica?</h3>
-                <p className="text-[11px] text-[#8E8E93]">Esta acción no se puede deshacer</p>
+                <h3 className="font-bold text-[var(--sn-text-strong)] text-sm">¿Eliminar Prédica?</h3>
+                <p className="text-[11px] text-[var(--sn-muted)]">Esta acción no se puede deshacer</p>
               </div>
             </div>
-            <p className="text-xs text-[#636366] dark:text-neutral-300 leading-relaxed">
-              ¿Estás seguro de que deseas eliminar permanentemente la prédica <strong className="text-[#1C1C1E] dark:text-white">"{study.title}"</strong>?
+            <p className="text-xs text-[var(--sn-muted)] leading-relaxed">
+              ¿Estás seguro de que deseas eliminar permanentemente la prédica <strong className="text-[var(--sn-text-strong)]">"{study.title}"</strong>?
             </p>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setShowDeleteConfirm(false)}
-                className="px-4 py-2 text-xs font-semibold text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white"
+                className="sn-btn-sec px-4 py-2 text-xs"
               >
                 Cancelar
               </button>
@@ -1468,7 +1479,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   if (onDeleteStudy) onDeleteStudy(study.id);
                   setShowDeleteConfirm(false);
                 }}
-                className="px-4 py-2 text-xs bg-[#1C1C1E] dark:bg-white text-white dark:text-[#121214] font-bold rounded-xl transition-all active:scale-95"
+                className="px-4 py-2 text-xs bg-[var(--sn-coral)] hover:opacity-90 text-white font-semibold rounded-full transition-all active:scale-95"
               >
                 Eliminar Definitivamente
               </button>

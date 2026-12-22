@@ -40,6 +40,7 @@ interface QuickAccessProps {
   onAddVerse?: (verse: BibleVerse) => void;
   variant?: 'normal' | 'pulpit';
   onOpenNotesPanel?: () => void;
+  rightPanelOpen?: boolean;
 }
 
 const norm = (s: string) =>
@@ -136,54 +137,43 @@ export const BigPreview: React.FC<{
 
   return createPortal(
     <div className={`fixed inset-0 z-[100] w-screen h-screen min-h-screen overflow-hidden flex flex-col font-sans select-none animate-fadeIn transition-colors duration-200 ${
-      isLight ? 'bg-[#FAFAFC] text-[#121214]' : 'bg-[#000000] text-white'
+      isLight ? 'bg-[#f3f4f6] text-[#09090b]' : 'bg-[#080809] text-[#f4f4f5]'
     }`}>
-      <div className={`flex items-center justify-between px-5 sm:px-8 py-3.5 flex-shrink-0 ${
-        isLight ? 'bg-white shadow-xs border-b border-black/[0.05]' : 'bg-[#0A0A0A] border-b border-white/[0.06]'
+      <div className={`flex items-center justify-between px-5 sm:px-8 py-3.5 flex-shrink-0 border-b ${
+        isLight ? 'bg-white border-[#eaedf2]' : 'bg-[#111113] border-[#202023]'
       }`}>
-        <span className={`text-xs font-bold uppercase tracking-wider ${isLight ? 'text-[#636366]' : 'text-neutral-400'}`}>
-          {item.label} {items.length > 1 && <span className="ml-2 opacity-60">{index + 1} / {items.length}</span>}
+        <span className={`text-xs font-bold uppercase tracking-wider ${isLight ? 'text-[#6b7280]' : 'text-[#8c8c94]'}`}>
+          {item.label} {items.length > 1 && <span className="ml-2 opacity-60 tabular-nums">{index + 1} / {items.length}</span>}
         </span>
         <div className="flex items-center gap-2">
-          {/* Alternar tema Claro / Gris */}
-          <div className={`flex items-center p-1 rounded-xl text-xs font-bold ${
-            isLight ? 'bg-[#F2F3F6]' : 'bg-[#1A1A1A]'
-          }`}>
-            <button
-              onClick={() => setPreviewTheme('light')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all whitespace-nowrap ${
-                isLight ? 'bg-white text-[#121214] shadow-xs' : 'opacity-60 hover:opacity-100 text-white'
-              }`}
-            >
-              <Sun size={12} />
-              <span>Claro</span>
-            </button>
-            <button
-              onClick={() => setPreviewTheme('dark')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all whitespace-nowrap ${
-                !isLight ? 'bg-white text-[#121214] shadow-xs' : 'opacity-60 hover:opacity-100 text-[#121214]'
-              }`}
-            >
-              <Moon size={12} />
-              <span>Oscuro</span>
-            </button>
-          </div>
+          {/* Alternar tema Claro / Oscuro */}
+          <button
+            onClick={() => setPreviewTheme(isLight ? 'dark' : 'light')}
+            className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all active:scale-95 ${
+              isLight
+                ? 'bg-[#f4f6f8] border-[#dde2ea] text-[#18181b] hover:border-[#163a1c]'
+                : 'bg-[#171719] border-[#2c2c31] text-[#e4e4e7] hover:border-[#a5ec6d]'
+            }`}
+            title={isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
+          >
+            {isLight ? <Moon size={15} /> : <Sun size={15} />}
+          </button>
 
           {/* Zoom tipográfico */}
-          <div className={`flex items-center rounded-xl p-1 gap-1 ${
-            isLight ? 'bg-[#F2F3F6]' : 'bg-[#1A1A1A]'
+          <div className={`flex items-center rounded-full p-1 gap-1 border ${
+            isLight ? 'bg-[#f4f6f8] border-[#eaedf2]' : 'bg-[#171719] border-[#202023]'
           }`}>
             <button
               onClick={() => setScale(s => Math.max(70, s - 15))}
-              className="p-1.5 rounded-lg opacity-75 hover:opacity-100 active:scale-90 transition-all"
+              className="p-1.5 rounded-full opacity-75 hover:opacity-100 active:scale-90 transition-all"
               title="Reducir tamaño de letra"
             >
               <ZoomOut size={15} />
             </button>
-            <span className="px-2 text-xs font-mono font-bold min-w-[45px] text-center">{scale}%</span>
+            <span className="px-2 text-xs font-mono font-bold min-w-[45px] text-center tabular-nums">{scale}%</span>
             <button
               onClick={() => setScale(s => Math.min(250, s + 15))}
-              className="p-1.5 rounded-lg opacity-75 hover:opacity-100 active:scale-90 transition-all"
+              className="p-1.5 rounded-full opacity-75 hover:opacity-100 active:scale-90 transition-all"
               title="Aumentar tamaño de letra"
             >
               <ZoomIn size={15} />
@@ -192,8 +182,8 @@ export const BigPreview: React.FC<{
 
           <button
             onClick={onClose}
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold active:scale-95 transition-all whitespace-nowrap ${
-              isLight ? 'bg-[#1C1C1E] text-white hover:bg-black' : 'bg-white text-[#141416] hover:bg-neutral-200'
+            className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold active:scale-95 transition-all whitespace-nowrap ${
+              isLight ? 'bg-[#163a1c] text-white hover:bg-[#1f4d26]' : 'bg-[#a5ec6d] text-[#0d2210] hover:bg-[#93e454]'
             }`}
           >
             <X size={14} /> Cerrar
@@ -204,21 +194,21 @@ export const BigPreview: React.FC<{
       <div className="flex-1 overflow-y-auto flex items-center justify-center px-6 sm:px-14 lg:px-24 py-10" onClick={onClose}>
         <div className="max-w-6xl w-full" onClick={e => e.stopPropagation()}>
           <h2
-            className={`font-black tracking-tight mb-6 ${isLight ? 'text-[#121214]' : 'text-white'}`}
+            className={`font-extrabold tracking-tight mb-6 ${isLight ? 'text-[#163a1c]' : 'text-[#a5ec6d]'}`}
             style={{ fontSize: `calc(2.75rem * ${scale / 100})`, lineHeight: 1.15 }}
           >
             {item.title}
           </h2>
           {item.markdown ? (
             <div
-              className={`leading-relaxed font-medium ${isLight ? 'text-[#1C1C1E]' : 'text-white'}`}
+              className={`leading-relaxed font-medium ${isLight ? 'text-[#18181b]' : 'text-[#e4e4e7]'}`}
               style={{ fontSize: `calc(1.65rem * ${scale / 100})`, lineHeight: 1.55 }}
             >
               <MarkdownRenderer content={item.body} />
             </div>
           ) : (
             <p
-              className={`font-extrabold leading-snug whitespace-pre-line ${isLight ? 'text-[#121214]' : 'text-white'}`}
+              className={`font-extrabold leading-snug whitespace-pre-line ${isLight ? 'text-[#09090b]' : 'text-[#f4f4f5]'}`}
               style={{
                 fontSize: `calc(${isLong ? '2.3rem' : '4rem'} * ${scale / 100})`,
                 lineHeight: 1.25
@@ -235,8 +225,10 @@ export const BigPreview: React.FC<{
           <button
             disabled={index === 0}
             onClick={() => onIndexChange(index - 1)}
-            className={`flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold disabled:opacity-30 active:scale-95 whitespace-nowrap ${
-              isLight ? 'bg-white text-[#1C1C1E] shadow-sm' : 'bg-[#161616] text-white hover:bg-[#282830]'
+            className={`flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold border disabled:opacity-30 active:scale-95 whitespace-nowrap ${
+              isLight
+                ? 'bg-white border-[#dde2ea] text-[#09090b] hover:border-[#163a1c]'
+                : 'bg-[#111113] border-[#2c2c31] text-[#f4f4f5] hover:border-[#a5ec6d]'
             }`}
           >
             <ChevronLeft size={16} /> Anterior
@@ -244,8 +236,10 @@ export const BigPreview: React.FC<{
           <button
             disabled={index === items.length - 1}
             onClick={() => onIndexChange(index + 1)}
-            className={`flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold disabled:opacity-30 active:scale-95 whitespace-nowrap ${
-              isLight ? 'bg-white text-[#1C1C1E] shadow-sm' : 'bg-[#161616] text-white hover:bg-[#282830]'
+            className={`flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold border disabled:opacity-30 active:scale-95 whitespace-nowrap ${
+              isLight
+                ? 'bg-white border-[#dde2ea] text-[#09090b] hover:border-[#163a1c]'
+                : 'bg-[#111113] border-[#2c2c31] text-[#f4f4f5] hover:border-[#a5ec6d]'
             }`}
           >
             Siguiente <ChevronRight size={16} />
@@ -292,21 +286,23 @@ const BibleRow: React.FC<{
   onPreview: () => void;
   onAdd?: () => void;
 }> = ({ r, added, onPreview, onAdd }) => (
-  <div className="flex items-start gap-3 p-3 rounded-2xl hover:bg-white/[0.04] transition-colors">
+  <div className="flex items-start gap-3 p-3 rounded-[14px] bg-[var(--sn-surface-2)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] transition-colors">
     <button onClick={onPreview} className="flex-1 text-left min-w-0">
-      <div className="text-sm font-bold text-white">{r.reference}</div>
-      <div className="text-xs text-neutral-400 leading-relaxed line-clamp-2 mt-0.5">{r.text}</div>
+      <div className="text-sm font-bold text-[var(--sn-text-strong)]">{r.reference}</div>
+      <div className="text-xs text-[var(--sn-muted)] leading-relaxed line-clamp-2 mt-0.5">{r.text}</div>
     </button>
     <div className="flex items-center gap-1.5 flex-shrink-0">
-      <button onClick={onPreview} className="p-2 rounded-full text-neutral-400 hover:text-white hover:bg-white/[0.08]" title="Ver en grande">
-        <Maximize2 size={14} />
+      <button onClick={onPreview} className="sn-circle-btn w-8 h-8" title="Ver en grande">
+        <Maximize2 size={13} />
       </button>
       {onAdd && (
         <button
           onClick={onAdd}
           disabled={added}
           className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all active:scale-95 whitespace-nowrap ${
-            added ? 'bg-white/10 text-neutral-300' : 'bg-white text-[#141416]'
+            added
+              ? 'sn-live-chip'
+              : 'sn-btn-primary'
           }`}
           title="Añadir al sermón"
         >
@@ -347,53 +343,53 @@ const UniversalSearch: React.FC<{
   ].filter(g => g.items.length > 0);
 
   return (
-    <div className="fixed inset-0 z-[75] bg-black/60 backdrop-blur-sm flex items-start justify-center pt-[10vh] px-4 font-sans" onClick={onClose}>
+    <div className="fixed inset-0 z-[75] bg-[#0f172a]/45 dark:bg-black/65 backdrop-blur-sm flex items-start justify-center pt-[10vh] px-4 font-sans" onClick={onClose}>
       <div
-        className="w-full max-w-2xl bg-[#161616] rounded-3xl shadow-2xl overflow-hidden text-white animate-scaleIn"
+        className="sn-dialog w-full max-w-2xl overflow-hidden text-[var(--sn-text)] animate-scaleIn"
         onClick={e => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-5 py-4 bg-[#23232A]">
-          <Search size={18} className="text-[#8E8E93]" />
+        <div className="flex items-center gap-3 px-5 py-4 bg-[var(--sn-surface-2)] border-b border-[var(--sn-border)]">
+          <Search size={17} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
           <input
             ref={inputRef}
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Buscar versículos, notas, bosquejo o en la Biblia (ej. Juan 3:16, gracia)…"
-            className="flex-1 bg-transparent text-base outline-none placeholder:text-neutral-500"
+            className="flex-1 bg-transparent text-sm sm:text-base text-[var(--sn-text-strong)] outline-none placeholder:text-[var(--sn-dim)]"
           />
-          <kbd className="hidden sm:inline text-[10px] font-bold text-neutral-400 bg-white/10 rounded-md px-2 py-0.5">ESC</kbd>
+          <kbd className="hidden sm:inline text-[10px] font-bold text-[var(--sn-muted)] bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] rounded-md px-2 py-0.5">ESC</kbd>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto p-3 space-y-4">
+        <div className="max-h-[60vh] overflow-y-auto p-3.5 space-y-4">
           {groups.map(g => (
-            <div key={g.name}>
-              <div className="flex items-center gap-2 px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
-                <g.icon size={12} /> {g.name}
+            <div key={g.name} className="space-y-1.5">
+              <div className="flex items-center gap-2 px-2 pb-1 sn-eyebrow">
+                <g.icon size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" /> {g.name}
               </div>
               {g.items.map((it, i) => (
                 <button
                   key={it.id}
                   onClick={() => onOpenPreview(g.items, i)}
-                  className="w-full text-left p-3 rounded-2xl hover:bg-white/[0.05] transition-colors"
+                  className="w-full text-left p-3 rounded-[14px] bg-[var(--sn-surface-2)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold truncate">{it.title}</span>
-                    <span className="text-[10px] font-semibold text-neutral-500 flex-shrink-0">{it.label}</span>
+                    <span className="text-sm font-bold text-[var(--sn-text-strong)] truncate">{it.title}</span>
+                    <span className="text-[10px] font-semibold text-[var(--sn-muted)] flex-shrink-0">{it.label}</span>
                   </div>
-                  <div className="text-xs text-neutral-400 line-clamp-1 mt-0.5">{it.body}</div>
+                  <div className="text-xs text-[var(--sn-muted)] line-clamp-1 mt-0.5">{it.body}</div>
                 </button>
               ))}
             </div>
           ))}
 
           {q.length >= 3 && (
-            <div>
-              <div className="flex items-center gap-2 px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
-                <BookMarked size={12} /> Biblia Reina Valera 1960
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 px-2 pb-1 sn-eyebrow">
+                <BookMarked size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" /> Biblia Reina Valera 1960
                 {loading && <Loader2 size={12} className="animate-spin" />}
               </div>
               {!loading && bibleResults.length === 0 && (
-                <div className="px-3 py-2 text-xs text-neutral-500">Sin resultados en la Biblia.</div>
+                <div className="px-3 py-2 text-xs text-[var(--sn-muted)]">Sin resultados en la Biblia.</div>
               )}
               {bibleResults.map((r, i) => (
                 <BibleRow
@@ -408,7 +404,7 @@ const UniversalSearch: React.FC<{
           )}
 
           {groups.length === 0 && q.length < 3 && (
-            <div className="px-3 py-8 text-center text-xs text-neutral-500">Escribe al menos 3 letras para buscar también en la Biblia.</div>
+            <div className="px-3 py-8 text-center text-xs text-[var(--sn-muted)]">Escribe al menos 3 letras para buscar también en la Biblia.</div>
           )}
         </div>
       </div>
@@ -416,7 +412,7 @@ const UniversalSearch: React.FC<{
   );
 };
 
-export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, variant = 'normal', onOpenNotesPanel }) => {
+export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, variant = 'normal', onOpenNotesPanel, rightPanelOpen = false }) => {
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [preview, setPreview] = useState<{ items: PreviewItem[]; index: number } | null>(null);
@@ -496,23 +492,28 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
     biblia: 'Biblia Reina Valera 1960',
   };
 
+  const dockCenterClass =
+    rightPanelOpen && variant === 'normal'
+      ? 'sm:left-1/2 lg:left-[calc(50%-200px)] xl:left-[calc(50%-215px)]'
+      : 'sm:left-1/2';
+
   const renderList = (items: PreviewItem[], emptyText: string) =>
     items.length === 0 ? (
-      <div className="py-8 text-center text-xs text-neutral-500">{emptyText}</div>
+      <div className="py-8 text-center text-xs text-[var(--sn-muted)]">{emptyText}</div>
     ) : (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {items.map((it, i) => (
           <button
             key={it.id}
             onClick={() => openPreview(items, i)}
-            className="text-left p-4 rounded-2xl bg-[#25252C] hover:bg-[#2E2E36] transition-all active:scale-[0.98] group"
+            className="text-left p-4 rounded-[16px] bg-[var(--sn-surface-2)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] transition-all active:scale-[0.98] group"
           >
             <div className="flex items-center justify-between gap-2 mb-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#8E8E93] truncate">{it.label}</span>
-              <Maximize2 size={13} className="text-neutral-500 group-hover:text-white flex-shrink-0" />
+              <span className="sn-eyebrow truncate">{it.label}</span>
+              <Maximize2 size={13} className="text-[var(--sn-dim)] group-hover:text-[var(--sn-emerald)] dark:group-hover:text-[var(--sn-lime)] flex-shrink-0" />
             </div>
-            <div className="text-sm font-bold text-white truncate">{it.title}</div>
-            <div className="text-xs text-neutral-400 line-clamp-2 mt-0.5">{it.body}</div>
+            <div className="text-sm font-bold text-[var(--sn-text-strong)] truncate">{it.title}</div>
+            <div className="text-xs text-[var(--sn-muted)] line-clamp-2 mt-0.5">{it.body}</div>
           </button>
         ))}
       </div>
@@ -530,29 +531,29 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
                 <X size={16} />
               </button>
             </div>
-            <div className="max-h-[55vh] overflow-y-auto px-4 pb-4">
+            <div className="max-h-[65dvh] sm:max-h-[55vh] overflow-y-auto p-4 pb-6 sm:pb-4">
               {sheet === 'citas' && renderList(verses, 'Aún no hay versículos en este sermón.')}
               {sheet === 'bosquejo' && renderList(points, 'El bosquejo está vacío.')}
               {sheet === 'notas' && renderList(notes, 'No hay notas todavía.')}
               {sheet === 'biblia' && (
                 <div className="space-y-2.5">
-                  <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-[#25252C]">
-                    <Search size={15} className="text-[#8E8E93]" />
+                  <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border-strong)] focus-within:border-[var(--sn-emerald)]">
+                    <Search size={15} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                     <input
                       autoFocus
                       value={bibleQuery}
                       onChange={e => setBibleQuery(e.target.value)}
                       placeholder="Cita (Romanos 8:28) o palabra (misericordia)…"
-                      className="flex-1 bg-transparent text-sm outline-none placeholder:text-neutral-500"
+                      className="flex-1 bg-transparent text-sm text-[var(--sn-text-strong)] outline-none placeholder:text-[var(--sn-dim)]"
                     />
-                    {bibleLoading && <Loader2 size={14} className="animate-spin text-neutral-400" />}
+                    {bibleLoading && <Loader2 size={14} className="animate-spin text-[var(--sn-muted)]" />}
                   </div>
                   {bibleQuery.trim().length < 3 ? (
-                    <div className="py-6 text-center text-xs text-neutral-500">
+                    <div className="py-6 text-center text-xs text-[var(--sn-muted)]">
                       Escribe una cita o palabra. Puedes verla en grande o añadirla al sermón al instante.
                     </div>
                   ) : bibleResults.length === 0 && !bibleLoading ? (
-                    <div className="py-6 text-center text-xs text-neutral-500">Sin resultados.</div>
+                    <div className="py-6 text-center text-xs text-[var(--sn-muted)]">Sin resultados.</div>
                   ) : (
                     bibleResults.map((r, i) => (
                       <BibleRow

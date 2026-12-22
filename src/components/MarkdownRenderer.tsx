@@ -49,7 +49,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
                 onVerseLinkClick(target, label);
               }
             }}
-            className={`inline-flex items-center gap-1 px-2 py-0.5 mx-0.5 rounded-lg text-[0.88em] font-bold align-baseline transition-all ${
+            className={`inline-flex items-center gap-1 px-2.5 py-0.5 mx-0.5 rounded-full text-[0.88em] font-bold align-baseline transition-all ${
               isMain
                 ? 'bg-sky-500/15 text-sky-700 dark:text-[#38BDF8] border border-sky-500/30 hover:bg-sky-500/25'
                 : 'bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-500/30 hover:bg-sky-500/25'
@@ -77,7 +77,10 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
       }
       if (token.startsWith('==') && token.endsWith('==')) {
         return (
-          <mark key={idx} className="bg-current/15 text-current px-1.5 py-0.5 rounded font-bold">
+          <mark
+            key={idx}
+            className="bg-[#a5ec6d]/65 text-[#123117] dark:bg-[#a5ec6d]/25 dark:text-[#a5ec6d] px-1.5 py-0.5 rounded-[5px] font-bold box-decoration-clone"
+          >
             {token.slice(2, -2)}
           </mark>
         );
@@ -176,7 +179,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
     // Citas tipo Blockquote
     if (trimmed.startsWith('> ')) {
       nodes.push(
-        <blockquote key={i} className="border-l-2 border-current/40 pl-3.5 py-1.5 my-1.5 text-current italic bg-current/[0.04] rounded-r-lg">
+        <blockquote key={i} className="border-l-2 border-[#1ea952] dark:border-[#a5ec6d] pl-3.5 py-1.5 my-1.5 text-current italic bg-[#1ea952]/[0.05] dark:bg-[#a5ec6d]/[0.06] rounded-r-lg">
           {renderFormattedText(trimmed.slice(2))}
         </blockquote>
       );

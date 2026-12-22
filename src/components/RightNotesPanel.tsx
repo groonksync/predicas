@@ -197,37 +197,37 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
     if (allVerses.length === 0) return null;
 
     return (
-      <div className="p-4 bg-[#F6F7F9] dark:bg-[#151515] rounded-2xl space-y-3">
+      <div className="sn-tile p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-[#E8E9EE] dark:bg-[#222222] text-[#1C1C1E] dark:text-white flex items-center justify-center font-bold">
-              <Bookmark size={13} />
+            <div className="sn-icon-tile w-6 h-6 rounded-lg">
+              <Bookmark size={12} />
             </div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#1C1C1E] dark:text-white">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--sn-text-strong)]">
               Citas Bíblicas
             </span>
-            <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-white dark:bg-[#141414] text-[#6E6E77] dark:text-[#9E9EA8]">
+            <span className="sn-live-chip text-[10px] font-bold px-2 py-0.5 tabular-nums">
               {allVerses.length}
             </span>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <div className="flex items-center bg-white dark:bg-[#141414] p-0.5 rounded-xl text-xs">
+            <div className="flex items-center bg-[var(--sn-surface)] border border-[var(--sn-border)] p-0.5 rounded-full text-xs">
               <button
                 type="button"
                 onClick={() => handleStepVerse('prev')}
-                className="p-1 px-1.5 text-[#6E6E77] dark:text-[#9E9EA8] hover:text-black dark:hover:text-white rounded-lg transition-colors active:scale-95"
+                className="p-1 px-1.5 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-full transition-colors active:scale-95"
                 title="Cita anterior"
               >
                 <ChevronLeft size={13} />
               </button>
-              <span className="px-1.5 text-[10px] font-bold text-[#8E8E98] font-mono">
+              <span className="px-1.5 text-[10px] font-bold text-[var(--sn-text-strong)] font-mono tabular-nums">
                 {(currentVerseIdx >= 0 ? currentVerseIdx : 0) + 1}/{allVerses.length}
               </span>
               <button
                 type="button"
                 onClick={() => handleStepVerse('next')}
-                className="p-1 px-1.5 text-[#6E6E77] dark:text-[#9E9EA8] hover:text-black dark:hover:text-white rounded-lg transition-colors active:scale-95"
+                className="p-1 px-1.5 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-full transition-colors active:scale-95"
                 title="Cita siguiente"
               >
                 <ChevronRight size={13} />
@@ -238,7 +238,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
               <button
                 type="button"
                 onClick={onOpenVerseModal}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black active:scale-95 transition-all whitespace-nowrap"
+                className="sn-btn-primary flex items-center gap-1 px-3 py-1.5 text-[11px] whitespace-nowrap"
                 title="Añadir nueva cita bíblica"
               >
                 <Plus size={12} />
@@ -253,18 +253,18 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
             <button
               type="button"
               onClick={() => setSelectedRefVerse(study.mainVerse)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all active:scale-95 whitespace-nowrap border ${
                 currentSelectedVerse?.id === study.mainVerse.id
-                  ? 'bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black shadow-xs'
-                  : 'bg-white dark:bg-[#141414] text-[#4A4A52] dark:text-[#C8C8D0] hover:bg-[#EAECEF] dark:hover:bg-[#282830]'
+                  ? 'sn-pill-active border-transparent'
+                  : 'bg-[var(--sn-surface)] border-[var(--sn-border)] text-[var(--sn-text)] hover:border-[var(--sn-border-strong)]'
               }`}
             >
               <BookOpen size={12} />
               <span>{study.mainVerse.reference}</span>
-              <span className={`text-[9px] px-1.5 py-0.5 rounded font-extrabold uppercase ${
+              <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase ${
                 currentSelectedVerse?.id === study.mainVerse.id
-                  ? 'bg-white/20 text-white dark:bg-black/15 dark:text-[#121214]'
-                  : 'bg-[#F0F1F4] dark:bg-[#26262E] text-[#6E6E77] dark:text-[#9E9EA8]'
+                  ? 'bg-[#123117]/15 text-[#123117]'
+                  : 'bg-[var(--sn-surface-2)] text-[var(--sn-muted)]'
               }`}>
                 Base
               </span>
@@ -277,13 +277,13 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
               <div
                 key={v.id}
                 onClick={() => setSelectedRefVerse(v)}
-                className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer whitespace-nowrap ${
+                className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all active:scale-95 cursor-pointer whitespace-nowrap border ${
                   isSelected
-                    ? 'bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black shadow-xs'
-                    : 'bg-white dark:bg-[#141414] text-[#4A4A52] dark:text-[#C8C8D0] hover:bg-[#EAECEF] dark:hover:bg-[#282830]'
+                    ? 'sn-pill-active border-transparent'
+                    : 'bg-[var(--sn-surface)] border-[var(--sn-border)] text-[var(--sn-text)] hover:border-[var(--sn-border-strong)]'
                 }`}
               >
-                <BookOpen size={12} className=" opacity-75" />
+                <BookOpen size={12} className="opacity-75" />
                 <span>{v.reference}</span>
                 <span className="text-[10px] opacity-65">({v.version})</span>
                 <button
@@ -292,7 +292,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                     e.stopPropagation();
                     handleDeleteRelatedVerse(v.id);
                   }}
-                  className="opacity-0 group-hover:opacity-100 p-0.5 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 transition-opacity ml-0.5"
+                  className="opacity-0 group-hover:opacity-100 p-0.5 rounded-full hover:bg-black/10 transition-opacity ml-0.5"
                   title="Eliminar cita"
                 >
                   <Trash2 size={10} />
@@ -303,13 +303,13 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
         </div>
 
         {currentSelectedVerse && (
-          <div className="p-3.5 bg-white dark:bg-[#141414] rounded-xl space-y-2 animate-fadeIn">
+          <div className="p-3.5 bg-[var(--sn-surface)] border border-[var(--sn-border)] rounded-[12px] space-y-2 animate-fadeIn">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
-                <span className="text-xs font-black text-[#1C1C1E] dark:text-white">
+                <span className="text-xs font-bold text-[var(--sn-text-strong)]">
                   {currentSelectedVerse.reference}
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded-md bg-[#F2F3F6] dark:bg-[#151515] text-[#6E6E77] dark:text-[#9E9EA8] font-bold">
+                <span className="sn-live-chip text-[10px] px-2 py-0.5 font-bold">
                   {currentSelectedVerse.version}
                 </span>
               </div>
@@ -318,7 +318,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => handleInsertVerseIntoNotes(currentSelectedVerse)}
-                  className="text-[10px] font-bold text-[#5A5A64] dark:text-[#B4B4BE] hover:text-black dark:hover:text-white flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F2F3F6] dark:bg-[#151515] active:scale-95 transition-all whitespace-nowrap"
+                  className="sn-btn-soft text-[10px] flex items-center gap-1 px-2.5 py-1 rounded-full whitespace-nowrap"
                   title="Pegar esta cita dentro de las notas"
                 >
                   <FileText size={10} />
@@ -327,21 +327,21 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => handleCopyVerse(currentSelectedVerse.text, currentSelectedVerse.id)}
-                  className="text-[10px] font-bold text-[#5A5A64] dark:text-[#B4B4BE] hover:text-black dark:hover:text-white flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F2F3F6] dark:bg-[#151515] active:scale-95 transition-all whitespace-nowrap"
+                  className="sn-btn-soft text-[10px] flex items-center gap-1 px-2.5 py-1 rounded-full whitespace-nowrap"
                 >
-                  {copiedVerseId === currentSelectedVerse.id ? <Check size={10} /> : <Copy size={10} />}
+                  {copiedVerseId === currentSelectedVerse.id ? <Check size={10} className="text-[var(--sn-emerald)]" /> : <Copy size={10} />}
                   <span>{copiedVerseId === currentSelectedVerse.id ? 'Copiado' : 'Copiar'}</span>
                 </button>
               </div>
             </div>
 
-            <p className="text-xs font-serif italic text-[#2C2C32] dark:text-[#D8D8E0] leading-relaxed select-text">
+            <p className="text-xs font-serif italic text-[var(--sn-text)] leading-relaxed select-text">
               “{currentSelectedVerse.text}”
             </p>
 
             {currentSelectedVerse.notes && (
-              <p className="text-[11px] text-[#6E6E77] dark:text-[#9E9EA8] pt-1">
-                <span className="font-bold text-[#1C1C1E] dark:text-white">Nota:</span> {currentSelectedVerse.notes}
+              <p className="text-[11px] text-[var(--sn-muted)] pt-1">
+                <span className="font-bold text-[var(--sn-text-strong)]">Nota:</span> {currentSelectedVerse.notes}
               </p>
             )}
           </div>
@@ -351,19 +351,24 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
   };
 
   return (
-    <aside className="fixed inset-y-0 right-0 z-40 w-full sm:w-[430px] lg:static lg:w-[400px] xl:w-[430px] flex-shrink-0 bg-white dark:bg-[#080808] border-l border-black/[0.05] dark:border-white/[0.06] flex flex-col h-full min-h-0 select-none font-sans shadow-2xl lg:shadow-none animate-slideRight">
+    <aside className="fixed inset-x-0 bottom-0 top-[max(1rem,env(safe-area-inset-top,0px))] lg:inset-auto lg:static z-[70] lg:z-40 w-full lg:w-[400px] xl:w-[430px] flex-shrink-0 bg-[var(--sn-surface)] rounded-t-[28px] lg:rounded-none border-t lg:border-t-0 lg:border-l border-[var(--sn-border)] flex flex-col lg:h-full min-h-0 select-none font-sans shadow-2xl lg:shadow-none animate-slideUp lg:animate-none overflow-hidden pb-[env(safe-area-inset-bottom,0px)] lg:pb-0">
       
-      {/* 1. CABECERA PRINCIPAL SIN TRAZOS */}
-      <div className="px-5 py-3.5 flex items-center justify-between gap-3 bg-white/95 dark:bg-[#080808]/95 backdrop-blur-xl">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black flex items-center justify-center font-bold text-xs shadow-xs">
+      {/* Indicador iOS Bottom Sheet en móvil */}
+      <div className="pt-2.5 pb-1 lg:hidden flex-shrink-0">
+        <div className="ios-sheet-handle" />
+      </div>
+
+      {/* 1. CABECERA PRINCIPAL */}
+      <div className="px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 border-b border-[var(--sn-border)]">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-9 h-9 rounded-[11px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] flex items-center justify-center font-bold text-xs flex-shrink-0">
             <FileText size={15} />
           </div>
-          <div>
-            <h3 className="font-bold text-sm text-[#1C1C1E] dark:text-white leading-tight">
+          <div className="min-w-0">
+            <h3 className="font-bold text-sm text-[var(--sn-text-strong)] leading-tight tracking-[-0.01em] truncate">
               Taller de Estudio y Notas
             </h3>
-            <span className="text-[10px] text-[#7A7A85] font-medium">
+            <span className="text-[11px] text-[var(--sn-muted)] font-medium block truncate">
               Exégesis, bosquejo y avisos de púlpito
             </span>
           </div>
@@ -371,50 +376,50 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
 
         <button
           onClick={onToggle}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-[#5A5A64] hover:text-black dark:text-[#A0A0AB] dark:hover:text-white bg-[#F2F3F6] hover:bg-[#E6E8EC] dark:bg-[#191919] dark:hover:bg-[#242424] transition-all active:scale-95 whitespace-nowrap"
+          className="sn-btn-sec flex items-center gap-1.5 px-3 py-1.5 text-xs whitespace-nowrap flex-shrink-0"
           title="Ocultar panel lateral"
         >
-          <span>Ocultar</span>
+          <span>Cerrar</span>
           <X size={13} />
         </button>
       </div>
 
-      {/* 2. PESTAÑAS SUPERIORES COMPACTAS SIN TRAZOS */}
-      <div className="px-4 pb-2">
-        <div className="flex bg-[#F2F3F6] dark:bg-[#151515] p-1 rounded-2xl gap-1">
+      {/* 2. PESTAÑAS SUPERIORES COMPACTAS (Segmented Control iOS) */}
+      <div className="px-4 pt-3 pb-2">
+        <div className="grid grid-cols-3 bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-full gap-1">
           <button
             onClick={() => setActiveTab('notas')}
-            className={`flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+            className={`py-2 sm:py-1.5 px-2 rounded-full text-[11.5px] sm:text-xs font-semibold transition-all flex items-center justify-center gap-1 whitespace-nowrap ${
               activeTab === 'notas'
-                ? 'bg-white dark:bg-[#141414] text-[#1C1C1E] dark:text-white shadow-xs'
-                : 'text-[#6E6E77] dark:text-[#9E9EA8] hover:text-black dark:hover:text-white'
+                ? 'sn-pill-active'
+                : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
             }`}
           >
-            <FileText size={13} />
+            <FileText size={13} className="flex-shrink-0" />
             <span>Exégesis</span>
           </button>
 
           <button
             onClick={() => setActiveTab('bosquejo')}
-            className={`flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+            className={`py-2 sm:py-1.5 px-2 rounded-full text-[11.5px] sm:text-xs font-semibold transition-all flex items-center justify-center gap-1 whitespace-nowrap tabular-nums ${
               activeTab === 'bosquejo'
-                ? 'bg-white dark:bg-[#141414] text-[#1C1C1E] dark:text-white shadow-xs'
-                : 'text-[#6E6E77] dark:text-[#9E9EA8] hover:text-black dark:hover:text-white'
+                ? 'sn-pill-active'
+                : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
             }`}
           >
-            <ListOrdered size={13} />
+            <ListOrdered size={13} className="flex-shrink-0" />
             <span>Bosquejo ({study.outlinePoints.length})</span>
           </button>
 
           <button
             onClick={() => setActiveTab('avisos')}
-            className={`flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+            className={`py-2 sm:py-1.5 px-2 rounded-full text-[11.5px] sm:text-xs font-semibold transition-all flex items-center justify-center gap-1 whitespace-nowrap tabular-nums ${
               activeTab === 'avisos'
-                ? 'bg-white dark:bg-[#141414] text-[#1C1C1E] dark:text-white shadow-xs'
-                : 'text-[#6E6E77] dark:text-[#9E9EA8] hover:text-black dark:hover:text-white'
+                ? 'sn-pill-active'
+                : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
             }`}
           >
-            <StickyNote size={13} />
+            <StickyNote size={13} className="flex-shrink-0" />
             <span>Avisos ({study.quickNotes.filter(n => !n.isArchived).length})</span>
           </button>
         </div>
@@ -430,7 +435,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
 
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#7A7A85]">
+                <span className="sn-eyebrow">
                   Apuntes Teológicos
                 </span>
 
@@ -438,45 +443,45 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => handleInsertLexicon('Griego')}
-                    className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F3F6] hover:bg-[#E6E8EC] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-white transition-all active:scale-95 flex items-center gap-1 whitespace-nowrap"
+                    className="sn-btn-soft px-2.5 py-1 rounded-full text-[11px] flex items-center gap-1 whitespace-nowrap"
                   >
-                    <BookA size={12} />
+                    <BookA size={11} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                     <span>+ Griego</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleInsertLexicon('Hebreo')}
-                    className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F3F6] hover:bg-[#E6E8EC] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-white transition-all active:scale-95 flex items-center gap-1 whitespace-nowrap"
+                    className="sn-btn-soft px-2.5 py-1 rounded-full text-[11px] flex items-center gap-1 whitespace-nowrap"
                   >
-                    <BookA size={12} />
+                    <BookA size={11} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                     <span>+ Hebreo</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleInsertBlock('ilustracion')}
-                    className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F3F6] hover:bg-[#E6E8EC] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-white transition-all active:scale-95 flex items-center gap-1 whitespace-nowrap"
+                    className="sn-btn-soft px-2.5 py-1 rounded-full text-[11px] flex items-center gap-1 whitespace-nowrap"
                     title="Insertar bloque de ilustración"
                   >
-                    <Lightbulb size={12} />
+                    <Lightbulb size={11} className="text-[var(--sn-amber)]" />
                     <span>+ Ilustración</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleInsertBlock('aplicacion')}
-                    className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F3F6] hover:bg-[#E6E8EC] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-white transition-all active:scale-95 flex items-center gap-1 whitespace-nowrap"
+                    className="sn-btn-soft px-2.5 py-1 rounded-full text-[11px] flex items-center gap-1 whitespace-nowrap"
                     title="Insertar bloque de aplicación práctica"
                   >
-                    <Target size={12} />
+                    <Target size={11} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                     <span>+ Aplicación</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setIsEditingNotes(!isEditingNotes)}
-                    className="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black transition-all active:scale-95 flex items-center gap-1 whitespace-nowrap"
+                    className="sn-btn-primary px-3 py-1 text-[11px] flex items-center gap-1 whitespace-nowrap"
                   >
                     {isEditingNotes ? (
                       <>
@@ -504,16 +509,16 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
               ) : (
                 <div 
                   onClick={() => setIsEditingNotes(true)}
-                  className="w-full p-4 bg-[#F6F7F9] dark:bg-[#151515] rounded-2xl cursor-text min-h-[220px]"
+                  className="sn-tile w-full p-4 cursor-text min-h-[220px] hover:border-[var(--sn-border-strong)] transition-colors"
                 >
                   {study.detailedNotes?.trim() ? (
-                    <div className="text-xs sm:text-sm font-sans leading-relaxed text-[#1C1C1E] dark:text-[#E5E5EA] select-text">
+                    <div className="text-xs sm:text-sm font-sans leading-relaxed text-[var(--sn-text)] select-text">
                       <MarkdownRenderer content={study.detailedNotes} />
                     </div>
                   ) : (
-                    <div className="py-10 text-center text-xs text-[#7A7A85] space-y-2">
+                    <div className="py-10 text-center text-xs text-[var(--sn-muted)] space-y-2">
                       <p>No hay notas exegéticas escritas aún.</p>
-                      <span className="inline-block text-[#1C1C1E] dark:text-white font-bold">
+                      <span className="inline-block text-[var(--sn-text-strong)] font-semibold">
                         Toca aquí o usa los botones superiores para añadir términos en Griego o notas
                       </span>
                     </div>
@@ -530,13 +535,13 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
             {renderCitasBiblicas()}
 
             <div className="flex items-center justify-between px-1 pt-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#7A7A85]">
+              <span className="sn-eyebrow tabular-nums">
                 Puntos del Bosquejo ({study.outlinePoints.length})
               </span>
               <button
                 type="button"
                 onClick={handleAddOutlinePoint}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black active:scale-95 transition-all whitespace-nowrap"
+                className="sn-btn-primary flex items-center gap-1.5 px-3.5 py-1.5 text-xs whitespace-nowrap"
               >
                 <Plus size={13} />
                 <span>Añadir Punto</span>
@@ -547,11 +552,11 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
               {study.outlinePoints.map((point, idx) => (
                 <div
                   key={point.id}
-                  className="bg-[#F6F7F9] dark:bg-[#151515] rounded-2xl p-4 space-y-2.5"
+                  className="sn-tile p-4 space-y-2.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 flex-1">
-                      <span className="w-6 h-6 rounded-lg bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black font-bold text-xs flex items-center justify-center flex-shrink-0">
+                      <span className="w-6 h-6 rounded-[8px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] font-bold text-xs flex items-center justify-center flex-shrink-0 tabular-nums">
                         {point.number}
                       </span>
                       <input
@@ -559,7 +564,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                         value={point.title}
                         onChange={(e) => handleUpdatePoint(point.id, { title: e.target.value })}
                         placeholder="Título del punto..."
-                        className="w-full font-bold text-xs sm:text-sm bg-transparent outline-none text-[#1C1C1E] dark:text-white"
+                        className="w-full font-bold text-xs sm:text-sm bg-transparent outline-none text-[var(--sn-text-strong)]"
                       />
                     </div>
                     <div className="flex items-center gap-1">
@@ -567,7 +572,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                         type="button"
                         disabled={idx === 0}
                         onClick={() => handleMovePoint(idx, 'up')}
-                        className="p-1 text-[#7A7A85] hover:text-black dark:hover:text-white disabled:opacity-25 rounded-lg"
+                        className="p-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] disabled:opacity-25 rounded-lg"
                         title="Subir punto"
                       >
                         <ChevronUp size={13} />
@@ -576,7 +581,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                         type="button"
                         disabled={idx === study.outlinePoints.length - 1}
                         onClick={() => handleMovePoint(idx, 'down')}
-                        className="p-1 text-[#7A7A85] hover:text-black dark:hover:text-white disabled:opacity-25 rounded-lg"
+                        className="p-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] disabled:opacity-25 rounded-lg"
                         title="Bajar punto"
                       >
                         <ChevronDown size={13} />
@@ -584,7 +589,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                       <button
                         type="button"
                         onClick={() => handleDeletePoint(point.id)}
-                        className="p-1 text-[#7A7A85] hover:text-black dark:hover:text-white rounded-lg"
+                        className="p-1 text-[var(--sn-muted)] hover:text-[var(--sn-coral)] rounded-lg"
                         title="Eliminar punto"
                       >
                         <Trash2 size={13} />
@@ -597,14 +602,14 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                     value={point.scriptureRef || ''}
                     onChange={(e) => handleUpdatePoint(point.id, { scriptureRef: e.target.value })}
                     placeholder="Cita bíblica de respaldo (ej. Juan 3:16)..."
-                    className="w-full text-xs font-mono bg-white dark:bg-[#141414] px-3 py-1.5 rounded-xl text-[#4A4A52] dark:text-[#C8C8D0] outline-none"
+                    className="w-full text-xs font-mono bg-[var(--sn-surface)] border border-[var(--sn-border)] focus:border-[var(--sn-emerald)] px-3 py-1.5 rounded-[10px] text-[var(--sn-text)] outline-none transition-colors"
                   />
 
                   <textarea
                     value={point.content}
                     onChange={(e) => handleUpdatePoint(point.id, { content: e.target.value })}
                     rows={3}
-                    className="w-full text-xs leading-relaxed bg-white dark:bg-[#141414] p-3 rounded-xl text-[#1C1C1E] dark:text-[#E5E5EA] outline-none resize-y"
+                    className="w-full text-xs leading-relaxed bg-[var(--sn-surface)] border border-[var(--sn-border)] focus:border-[var(--sn-emerald)] p-3 rounded-[10px] text-[var(--sn-text)] outline-none resize-y transition-colors"
                     placeholder="Contenido, explicación y aplicación..."
                   />
                 </div>
@@ -616,13 +621,13 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
         {/* PESTAÑA 3: AVISOS Y RECORDATORIOS DE PÚLPITO */}
         {activeTab === 'avisos' && (
           <div className="space-y-4">
-            <form onSubmit={handleAddQuickNote} className="p-4 bg-[#F6F7F9] dark:bg-[#151515] rounded-2xl space-y-3">
+            <form onSubmit={handleAddQuickNote} className="sn-tile p-4 space-y-3">
               <input
                 type="text"
                 placeholder="Escribe un recordatorio o pausa (ej. Hacer llamado al final)..."
                 value={newNoteText}
                 onChange={(e) => setNewNoteText(e.target.value)}
-                className="w-full text-xs p-3 bg-white dark:bg-[#141414] rounded-xl text-[#1C1C1E] dark:text-white outline-none"
+                className="w-full text-xs p-3 bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] rounded-[12px] text-[var(--sn-text-strong)] outline-none transition-colors"
               />
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 overflow-x-auto py-0.5 scrollbar-none">
@@ -631,10 +636,10 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                       key={tag}
                       type="button"
                       onClick={() => setNewNoteTag(tag)}
-                      className={`text-[10px] font-bold px-2.5 py-1 rounded-lg transition-all whitespace-nowrap ${
+                      className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-all whitespace-nowrap border ${
                         newNoteTag === tag
-                          ? 'bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black'
-                          : 'bg-white dark:bg-[#141414] text-[#6E6E77] dark:text-[#9E9EA8]'
+                          ? 'sn-pill-active border-transparent'
+                          : 'bg-[var(--sn-surface)] border-[var(--sn-border)] text-[var(--sn-muted)]'
                       }`}
                     >
                       {tag}
@@ -643,7 +648,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                 </div>
                 <button
                   type="submit"
-                  className="px-3.5 py-1.5 bg-[#1C1C1E] dark:bg-white text-white dark:text-[#121214] text-xs font-bold rounded-xl whitespace-nowrap"
+                  className="sn-btn-primary px-4 py-1.5 text-xs whitespace-nowrap"
                 >
                   Añadir
                 </button>
@@ -654,19 +659,19 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
               {study.quickNotes.map(n => (
                 <div
                   key={n.id}
-                  className="p-3.5 bg-[#F6F7F9] dark:bg-[#151515] rounded-2xl flex items-center justify-between gap-2"
+                  className="sn-tile p-3.5 flex items-center justify-between gap-2"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="text-[9px] font-black uppercase px-2.5 py-1 rounded-lg bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black whitespace-nowrap">
+                    <span className="sn-live-chip text-[9px] font-bold uppercase px-2.5 py-1 whitespace-nowrap">
                       {n.tag || 'Nota'}
                     </span>
-                    <span className="text-xs text-[#1C1C1E] dark:text-[#E5E5EA] truncate font-medium">
+                    <span className="text-xs text-[var(--sn-text-strong)] truncate font-medium">
                       {n.text}
                     </span>
                   </div>
                   <button
                     onClick={() => deleteQuickNote(n.id)}
-                    className="p-1.5 text-[#7A7A85] hover:text-black dark:hover:text-white rounded-lg"
+                    className="p-1.5 text-[var(--sn-muted)] hover:text-[var(--sn-coral)] rounded-lg"
                     title="Eliminar aviso"
                   >
                     <Trash2 size={12} />
