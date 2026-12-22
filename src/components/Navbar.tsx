@@ -91,154 +91,137 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="h-15 sm:h-16 bg-white/90 dark:bg-[#050505]/95 backdrop-blur-2xl border-b border-black/[0.04] dark:border-white/[0.06] px-4 sm:px-6 lg:px-8 flex items-center justify-between z-30 select-none font-sans flex-shrink-0 transition-colors duration-200">
+      <header className="h-16 bg-[var(--sn-topbar-bg)] backdrop-blur-md border-b border-[var(--sn-border)] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 z-30 select-none font-sans flex-shrink-0 transition-colors duration-200">
         
-        {/* Izquierda: Selector de Biblioteca y Creación Directa */}
+        {/* Izquierda: Pill de Biblioteca y Creación Directa */}
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             onClick={() => setIsSidebarOpen(true)}
-            className="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#F2F3F5] hover:bg-[#E6E8EC] dark:bg-[#151515] dark:hover:bg-[#1F1F1F] text-[#1C1C1E] dark:text-white transition-all duration-200 active:scale-95"
+            className="flex items-center gap-2.5 pl-3 pr-2.5 py-1.5 rounded-full bg-[var(--sn-surface)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] text-[var(--sn-text-strong)] transition-all duration-200 active:scale-[0.98]"
             title="Abrir biblioteca de temas y prédicas"
           >
-            <PanelLeft size={16} className="text-[#8E8E93]" />
-            <span className="font-bold text-xs sm:text-sm truncate max-w-[130px] sm:max-w-[190px]">
+            <PanelLeft size={15} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
+            <span className="font-semibold text-xs sm:text-[13px] truncate max-w-[130px] sm:max-w-[190px]">
               {activeTopicName || "Biblioteca"}
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/[0.06] dark:bg-white/[0.1] text-[#636366] dark:text-neutral-300">
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--sn-chip-bg)] text-[var(--sn-chip-ink)] border border-[var(--sn-chip-border)] tabular-nums">
               {studies.filter(s => !s.isArchived).length}
             </span>
           </button>
 
-          {/* Botón Directo: Nueva Prédica en 1 clic desde cualquier vista */}
+          {/* Botón Directo: Nueva Prédica */}
           <button
             onClick={onAddStudy}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-[#F2F3F5] hover:bg-[#E6E8EC] dark:bg-[#151515] dark:hover:bg-[#1F1F1F] text-[#1C1C1E] dark:text-white text-xs font-bold transition-all duration-200 active:scale-95 whitespace-nowrap"
+            className="sn-btn-sec flex items-center gap-1.5 px-3.5 py-1.5 text-xs whitespace-nowrap"
             title="Crear nueva prédica o estudio bíblico"
           >
-            <Plus size={14} />
+            <Plus size={14} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
             <span className="hidden sm:inline">Nueva Prédica</span>
           </button>
 
           {/* Indicador del estudio activo */}
           {activeStudyTitle && (
-            <div className="hidden lg:flex items-center gap-2 pl-1 text-xs text-[#8E8E93] font-medium truncate max-w-[300px] xl:max-w-[400px]">
+            <div className="hidden lg:flex items-center gap-2 pl-1 text-xs text-[var(--sn-muted)] font-medium truncate max-w-[300px] xl:max-w-[400px]">
               <ChevronRight size={13} className="opacity-50 flex-shrink-0" />
-              <span className="truncate text-[#1C1C1E]/80 dark:text-neutral-300 font-semibold">
+              <span className="truncate text-[var(--sn-text-strong)] font-semibold">
                 {activeStudyTitle}
               </span>
             </div>
           )}
         </div>
 
-        {/* Derecha: Selector de Tema (Luz / Gris), Imprimir y Modo Prédica */}
+        {/* Derecha: Botón circular de Tema (estilo Finanzas), Imprimir y Modo Prédica */}
         <div className="flex items-center gap-2 sm:gap-2.5">
-          {/* Selector de Modo: Luz y Gris (Sin trazos) */}
-          <div className="flex items-center bg-[#F2F3F5] dark:bg-[#151515] p-1 rounded-2xl text-xs font-medium">
-            <button
-              onClick={() => setTheme('light')}
-              className={`px-3.5 py-1.5 rounded-xl transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
-                theme === 'light'
-                  ? 'bg-white text-[#1C1C1E] shadow-xs font-bold'
-                  : 'text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white'
-              }`}
-              title="Modo Claro"
-            >
-              <Sun size={13} />
-              <span>Claro</span>
-            </button>
-            <button
-              onClick={() => setTheme('dark')}
-              className={`px-3.5 py-1.5 rounded-xl transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
-                theme === 'dark'
-                  ? 'bg-[#2E2E34] text-white shadow-xs font-bold'
-                  : 'text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white'
-              }`}
-              title="Modo Oscuro"
-            >
-              <Moon size={13} />
-              <span>Oscuro</span>
-            </button>
-          </div>
-
           {/* Botón Imprimir / Exportar */}
           {activeStudyTitle && (
             <button
               onClick={() => (onOpenPrintPreview ? onOpenPrintPreview() : window.print())}
-              className="hidden md:flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#1C1C1E] dark:text-neutral-200 bg-[#F2F3F5] hover:bg-[#E6E8EC] dark:bg-[#151515] dark:hover:bg-[#1F1F1F] rounded-2xl transition-all duration-200 active:scale-95 whitespace-nowrap"
+              className="hidden md:flex items-center gap-1.5 px-4 py-2 text-xs sn-btn-sec whitespace-nowrap"
               title="Vista previa de impresión y hoja de púlpito"
             >
-              <Printer size={14} />
+              <Printer size={14} className="text-[var(--sn-muted)]" />
               <span>Imprimir</span>
             </button>
           )}
 
-          {/* Modo Prédica (Púlpito) en Alto Contraste Luz/Gris */}
+          {/* Modo Prédica (CTA primario Forest / Lime) */}
           {activeStudyTitle && (
             <button
               onClick={onEnterPulpitMode}
-              className="flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#1C1C1E] hover:bg-black text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-[#121214] rounded-2xl shadow-sm transition-all duration-200 active:scale-95 whitespace-nowrap"
+              className="sn-btn-primary flex items-center gap-2 px-4 py-2 text-xs whitespace-nowrap"
               title="Abrir Modo Atril / Púlpito a pantalla completa"
             >
               <Maximize2 size={13} />
               <span>Modo Prédica</span>
             </button>
           )}
+
+          {/* Botón circular de cambio de tema (exacto al botón de Finanzas) */}
+          <button
+            type="button"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            className="sn-circle-btn w-[38px] h-[38px] flex-shrink-0"
+            title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+            aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+          >
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
         </div>
       </header>
 
-      {/* PANEL LATERAL DESLIZABLE (BIBLIOTECA DE TEMAS Y PRÉDICAS SIN TRAZOS) */}
+      {/* PANEL LATERAL DESLIZABLE (BIBLIOTECA ESTILO FINANZAS) */}
       {isSidebarOpen && (
         <>
           <div 
-            className="fixed inset-0 z-40 bg-black/40 dark:bg-black/60 backdrop-blur-xs transition-opacity duration-200"
+            className="fixed inset-0 z-40 bg-[#0f172a]/45 dark:bg-black/65 backdrop-blur-sm transition-opacity duration-200"
             onClick={() => setIsSidebarOpen(false)}
           />
 
-          <aside className="fixed top-0 left-0 bottom-0 w-[88vw] max-w-[400px] bg-[#F6F7F9] dark:bg-[#060606] border-r border-black/[0.05] dark:border-white/[0.06] z-50 shadow-2xl flex flex-col font-sans select-none animate-slideRight">
+          <aside className="fixed top-0 left-0 bottom-0 w-[88vw] max-w-[400px] bg-[var(--sn-bg)] border-r border-[var(--sn-border)] z-50 shadow-2xl flex flex-col font-sans select-none animate-slideRight">
             
             {/* Cabecera */}
             <div className="px-6 pt-6 pb-4 flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8E8E93]">Biblioteca</p>
-                <h3 className="font-black text-xl tracking-tight text-[#1C1C1E] dark:text-white leading-tight mt-0.5">
+                <p className="sn-eyebrow">Biblioteca</p>
+                <h3 className="font-bold text-xl tracking-[-0.03em] text-[var(--sn-text-strong)] leading-tight mt-0.5">
                   Mis Estudios
                 </h3>
               </div>
               <button
                 onClick={() => setIsSidebarOpen(false)}
-                className="w-9 h-9 rounded-xl bg-white dark:bg-[#141414] text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white flex items-center justify-center transition-colors active:scale-95"
+                className="sn-circle-btn w-9 h-9"
                 title="Cerrar biblioteca"
               >
-                <PanelLeftClose size={16} />
+                <PanelLeftClose size={15} />
               </button>
             </div>
 
-            {/* Buscador global */}
+            {/* Buscador global estilo pill */}
             <div className="px-6 pb-4">
               <div className="relative">
-                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8E8E93]" />
+                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--sn-dim)]" />
                 <input
                   type="text"
                   value={studySearch}
                   onChange={(e) => setStudySearch(e.target.value)}
                   placeholder="Buscar por título o pasaje..."
-                  className="w-full pl-10 pr-3 py-2.5 text-xs rounded-xl bg-white dark:bg-[#141414] text-[#1C1C1E] dark:text-white placeholder:text-[#8E8E93] outline-none transition-colors"
+                  className="w-full pl-10 pr-4 py-2.5 text-xs rounded-full bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] focus:border-[var(--sn-emerald)] outline-none transition-colors"
                 />
               </div>
             </div>
 
             {/* Contenido */}
-            <div className="flex-1 overflow-y-auto px-6 pb-6 space-y-7 scrollbar-none">
+            <div className="flex-1 overflow-y-auto px-6 pb-6 space-y-6 scrollbar-none">
 
               {/* CATEGORÍAS */}
-              <section className="space-y-3">
+              <section className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
+                  <h4 className="sn-eyebrow">
                     Categorías · {topics.length}
                   </h4>
                   <button
                     onClick={() => setIsAddingTopic(!isAddingTopic)}
-                    className="text-[11px] font-bold text-[#636366] dark:text-neutral-300 hover:text-[#1C1C1E] dark:hover:text-white flex items-center gap-1 transition-colors"
+                    className="text-[11px] font-semibold text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] hover:underline flex items-center gap-1 transition-colors"
                   >
                     <Plus size={12} />
                     <span>Nueva</span>
@@ -246,53 +229,55 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
 
                 {isAddingTopic && (
-                  <form onSubmit={handleCreateTopic} className="p-3 bg-white dark:bg-[#141414] rounded-2xl space-y-2.5 animate-fadeIn">
+                  <form onSubmit={handleCreateTopic} className="sn-card p-3.5 space-y-2.5 animate-fadeIn">
                     <input
                       type="text"
                       placeholder="Nombre de la categoría..."
                       value={newTopicName}
                       onChange={(e) => setNewTopicName(e.target.value)}
-                      className="w-full text-xs px-3.5 py-2.5 bg-[#F2F3F5] dark:bg-[#131316] rounded-xl text-[#1C1C1E] dark:text-white focus:outline-none"
+                      className="sn-input w-full text-xs px-3.5 py-2.5"
                       autoFocus
                     />
                     <div className="flex justify-end gap-2">
-                      <button type="button" onClick={() => setIsAddingTopic(false)} className="px-3 py-1.5 text-xs text-[#8E8E93] font-semibold">
+                      <button type="button" onClick={() => setIsAddingTopic(false)} className="px-3 py-1.5 text-xs text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] font-semibold">
                         Cancelar
                       </button>
-                      <button type="submit" className="px-4 py-1.5 text-xs bg-[#1C1C1E] dark:bg-white text-white dark:text-[#121214] font-bold rounded-xl">
+                      <button type="submit" className="sn-btn-primary px-4 py-1.5 text-xs">
                         Guardar
                       </button>
                     </div>
                   </form>
                 )}
 
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   {topics.map((t) => {
                     const isActive = t.id === activeTopicId;
                     return (
                       <div
                         key={t.id}
-                        className={`group flex items-center rounded-xl transition-all duration-200 ${
-                          isActive ? 'bg-white dark:bg-[#141414] shadow-xs' : 'hover:bg-white/70 dark:hover:bg-[#1A1A1E]'
+                        className={`group flex items-center rounded-[14px] border transition-all duration-150 ${
+                          isActive
+                            ? 'bg-[var(--sn-surface)] border-[var(--sn-border-strong)]'
+                            : 'bg-transparent border-transparent hover:bg-[var(--sn-surface)] hover:border-[var(--sn-border)]'
                         }`}
                       >
                         <button
                           onClick={() => onSelectTopic(t.id)}
-                          className="flex-1 min-w-0 flex items-center gap-3 px-3.5 py-3 text-left"
+                          className="flex-1 min-w-0 flex items-center gap-3 px-3 py-2.5 text-left"
                         >
-                          <span className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                          <span className={`w-8 h-8 rounded-[10px] flex items-center justify-center flex-shrink-0 transition-colors ${
                             isActive
-                              ? 'bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black'
-                              : 'bg-[#E9EAEE] dark:bg-[#1B1B1B] text-[#8E8E93]'
+                              ? 'bg-[var(--sn-forest)] text-[var(--sn-forest-ink)]'
+                              : 'sn-icon-tile'
                           }`}>
                             <FolderOpen size={14} />
                           </span>
                           <span className={`text-sm truncate ${
-                            isActive ? 'font-bold text-[#1C1C1E] dark:text-white' : 'font-medium text-[#48484D] dark:text-neutral-300'
+                            isActive ? 'font-bold text-[var(--sn-text-strong)]' : 'font-medium text-[var(--sn-text)]'
                           }`}>
                             {t.name}
                           </span>
-                          {isActive && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#34D399] flex-shrink-0" />}
+                          {isActive && <span className="ml-auto w-2 h-2 rounded-full bg-[var(--sn-emerald)] dark:bg-[var(--sn-lime)] flex-shrink-0" />}
                         </button>
                         {onDeleteTopic && (
                           <button
@@ -302,7 +287,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 onDeleteTopic(t.id);
                               }
                             }}
-                            className="p-2 mr-2 rounded-lg text-[#8E8E93] opacity-0 group-hover:opacity-100 hover:text-red-500 transition-all"
+                            className="p-2 mr-2 rounded-lg text-[var(--sn-dim)] opacity-0 group-hover:opacity-100 hover:text-[var(--sn-coral)] transition-all"
                             title="Eliminar categoría"
                           >
                             <Trash2 size={13} />
@@ -321,7 +306,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         onKeepOnlyTopic(activeTopicId);
                       }
                     }}
-                    className="w-full text-[11px] font-bold py-2 rounded-xl text-[#636366] dark:text-neutral-400 hover:text-[#1C1C1E] dark:hover:text-white bg-black/[0.04] dark:bg-white/[0.05] transition-colors"
+                    className="w-full text-[11px] font-semibold py-2 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] bg-[var(--sn-surface)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] transition-colors"
                   >
                     Conservar solo «{currentTopic?.name}»
                   </button>
@@ -330,11 +315,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* PRÉDICAS */}
               <section className="space-y-3">
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93] truncate">
+                <h4 className="sn-eyebrow truncate">
                   Prédicas · {currentTopic?.name || 'Tema'}
                 </h4>
 
-                <div className="flex bg-[#E9EAEE] dark:bg-[#141414] p-1 rounded-xl text-[11px] font-bold">
+                <div className="flex bg-[var(--sn-surface)] border border-[var(--sn-border)] p-1 rounded-full text-[11px] font-semibold">
                   {([
                     { key: 'activos', label: 'Activos', count: studies.filter(s => !s.isArchived).length },
                     { key: 'archivados', label: 'Archivo', count: studies.filter(s => s.isArchived).length },
@@ -344,21 +329,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                       key={tab.key}
                       type="button"
                       onClick={() => setStudyFilter(tab.key)}
-                      className={`flex-1 py-2 rounded-lg transition-all ${
+                      className={`flex-1 py-1.5 rounded-full transition-all tabular-nums ${
                         studyFilter === tab.key
-                          ? 'bg-white dark:bg-[#222222] text-[#1C1C1E] dark:text-white shadow-xs'
-                          : 'text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white'
+                          ? 'sn-pill-active'
+                          : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
                       }`}
                     >
-                      {tab.label} <span className="opacity-60">{tab.count}</span>
+                      {tab.label} <span className="opacity-70">{tab.count}</span>
                     </button>
                   ))}
                 </div>
 
                 <div className="space-y-2.5">
                   {filteredStudies.length === 0 ? (
-                    <div className="py-10 text-center text-xs text-[#8E8E93] space-y-2">
-                      <Sparkles size={20} className="mx-auto" />
+                    <div className="sn-card py-10 px-4 text-center text-xs text-[var(--sn-muted)] space-y-2">
+                      <Sparkles size={18} className="mx-auto text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                       <p>
                         {studySearch.trim()
                           ? 'Sin resultados para tu búsqueda.'
@@ -379,16 +364,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                             onSelectStudy(s.id);
                             setIsSidebarOpen(false);
                           }}
-                          className={`group relative p-4 rounded-2xl cursor-pointer transition-all duration-200 ${
+                          className={`group relative p-4 rounded-[18px] cursor-pointer border transition-all duration-150 ${
                             isSelected
-                              ? 'bg-white dark:bg-[#141414] shadow-md'
-                              : 'bg-white/60 dark:bg-[#111111] hover:bg-white dark:hover:bg-[#1A1A1A]'
+                              ? 'bg-[var(--sn-surface)] border-[var(--sn-forest)]'
+                              : 'bg-[var(--sn-surface)] border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] hover:-translate-y-[1px]'
                           }`}
                         >
-                          {isSelected && <span className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-[#1C1C1E] dark:bg-white" />}
-
                           <div className="flex items-start justify-between gap-2">
-                            <h5 className="font-bold text-sm leading-snug text-[#1C1C1E] dark:text-white line-clamp-2">
+                            <h5 className="font-bold text-sm leading-snug text-[var(--sn-text-strong)] line-clamp-2">
                               {s.title}
                             </h5>
                             <div className="flex items-center gap-0.5 flex-shrink-0 -mr-1.5 -mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -396,7 +379,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 <button
                                   type="button"
                                   onClick={(e) => { e.stopPropagation(); onToggleArchiveStudy(s.id); }}
-                                  className="p-1.5 rounded-lg text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
+                                  className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface-2)]"
                                   title={s.isArchived ? 'Restaurar prédica' : 'Archivar prédica'}
                                 >
                                   {s.isArchived ? <ArchiveRestore size={13} /> : <Archive size={13} />}
@@ -406,7 +389,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 <button
                                   type="button"
                                   onClick={(e) => { e.stopPropagation(); setStudyToDelete(s); }}
-                                  className="p-1.5 rounded-lg text-[#8E8E93] hover:text-red-500 hover:bg-red-500/10"
+                                  className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-coral)] hover:bg-[var(--sn-coral)]/10"
                                   title="Eliminar prédica"
                                 >
                                   <Trash2 size={13} />
@@ -415,24 +398,24 @@ export const Navbar: React.FC<NavbarProps> = ({
                             </div>
                           </div>
 
-                          <p className="text-xs text-[#8E8E93] mt-1 flex items-center gap-1.5">
-                            <BookOpen size={11} />
+                          <p className="text-xs text-[var(--sn-muted)] mt-1 flex items-center gap-1.5">
+                            <BookOpen size={11} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
                             <span className="truncate">{s.mainVerse?.reference || 'Sin pasaje central'}</span>
                             <span>·</span>
-                            <span className="whitespace-nowrap">{s.outlinePoints.length} pts</span>
+                            <span className="whitespace-nowrap tabular-nums">{s.outlinePoints.length} pts</span>
                           </p>
 
                           <div className="mt-3 flex items-center gap-2 flex-wrap">
-                            <span className={`inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-lg ${
+                            <span className={`inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-full ${
                               soon
-                                ? 'bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black'
-                                : 'bg-black/[0.05] dark:bg-white/[0.07] text-[#636366] dark:text-neutral-300'
+                                ? 'sn-live-chip'
+                                : 'bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-muted)]'
                             }`}>
                               <Calendar size={10} />
                               {info.weekday ? `${info.weekday.slice(0, 3)}. ${info.long.replace(/ de \d{4}$/, '')}` : 'Sin fecha'}
                             </span>
                             {info.tone !== 'vacia' && (
-                              <span className="text-[10px] font-medium text-[#8E8E93]">{info.message}</span>
+                              <span className="text-[10px] font-medium text-[var(--sn-muted)]">{info.message}</span>
                             )}
                           </div>
                         </div>
@@ -445,13 +428,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Acción principal fija */}
-            <div className="px-6 py-4 bg-[#F6F7F9] dark:bg-[#060606]">
+            <div className="px-6 py-4 bg-[var(--sn-surface)] border-t border-[var(--sn-border)]">
               <button
                 onClick={() => {
                   setIsSidebarOpen(false);
                   onAddStudy();
                 }}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-bold bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black hover:opacity-90 active:scale-[0.98] transition-all shadow-sm"
+                className="sn-btn-primary w-full flex items-center justify-center gap-2 py-3 text-sm"
               >
                 <Plus size={16} />
                 <span>Nueva Prédica</span>
@@ -461,25 +444,25 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Modal de Confirmación para Eliminar Prédica */}
           {studyToDelete && (
-            <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-              <div className="bg-white dark:bg-[#111111] w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4 animate-scaleIn">
+            <div className="fixed inset-0 z-50 bg-[#0f172a]/50 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="sn-dialog w-full max-w-sm p-6 space-y-4 animate-scaleIn">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-black/[0.05] dark:bg-white/[0.08] text-[#1C1C1E] dark:text-white flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-[12px] bg-[var(--sn-coral)]/12 text-[var(--sn-coral)] flex items-center justify-center font-bold">
                     <Trash2 size={18} />
                   </div>
                   <div>
-                    <h3 className="font-bold text-[#1C1C1E] dark:text-white text-sm">¿Eliminar Prédica?</h3>
-                    <p className="text-[11px] text-[#8E8E93]">Esta acción no se puede deshacer</p>
+                    <h3 className="font-bold text-[var(--sn-text-strong)] text-sm">¿Eliminar Prédica?</h3>
+                    <p className="text-[11px] text-[var(--sn-muted)]">Esta acción no se puede deshacer</p>
                   </div>
                 </div>
-                <p className="text-xs text-[#636366] dark:text-neutral-300 leading-relaxed">
-                  ¿Estás seguro de que deseas eliminar permanentemente <strong className="text-[#1C1C1E] dark:text-white">"{studyToDelete.title}"</strong>?
+                <p className="text-xs text-[var(--sn-muted)] leading-relaxed">
+                  ¿Estás seguro de que deseas eliminar permanentemente <strong className="text-[var(--sn-text-strong)]">"{studyToDelete.title}"</strong>?
                 </p>
                 <div className="flex justify-end gap-2 pt-2">
                   <button
                     type="button"
                     onClick={() => setStudyToDelete(null)}
-                    className="px-4 py-2 text-xs font-semibold text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white"
+                    className="sn-btn-sec px-4 py-2 text-xs"
                   >
                     Cancelar
                   </button>
@@ -489,7 +472,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       if (onDeleteStudy) onDeleteStudy(studyToDelete.id);
                       setStudyToDelete(null);
                     }}
-                    className="px-4 py-2 text-xs bg-[#1C1C1E] dark:bg-white text-white dark:text-[#121214] font-bold rounded-xl transition-all active:scale-95 shadow-xs"
+                    className="px-4 py-2 text-xs bg-[var(--sn-coral)] hover:opacity-90 text-white font-semibold rounded-full transition-all active:scale-95"
                   >
                     Eliminar Definitivamente
                   </button>

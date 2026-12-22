@@ -8,22 +8,35 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', 'Inter', 'Helvetica Neue', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Arial', 'sans-serif'],
       },
       boxShadow: {
-        'apple': '0 2px 10px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02)',
-        'apple-card': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+        'sn-popover': '0 18px 44px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06)',
+        'sn-dialog': '0 24px 64px rgba(15, 23, 42, 0.22)',
+        'sn-btn': '0 2px 8px rgba(15, 23, 42, 0.06)',
+        'sn-btn-hover': '0 6px 18px rgba(22, 58, 28, 0.12)',
       },
       colors: {
-        appleGray: {
-          50: '#FBFBFD',
-          100: '#F5F5F7',
-          200: '#E8E8ED',
-          300: '#D2D2D7',
-          400: '#86868B',
-          500: '#6E6E73',
-          800: '#1D1D1F',
-          900: '#161617',
+        sn: {
+          bg: 'var(--sn-bg)',
+          surface: 'var(--sn-surface)',
+          surface2: 'var(--sn-surface-2)',
+          border: 'var(--sn-border)',
+          borderStrong: 'var(--sn-border-strong)',
+          textStrong: 'var(--sn-text-strong)',
+          text: 'var(--sn-text)',
+          muted: 'var(--sn-muted)',
+          dim: 'var(--sn-dim)',
+          forest: 'var(--sn-forest)',
+          forestHover: 'var(--sn-forest-hover)',
+          forestInk: 'var(--sn-forest-ink)',
+          lime: 'var(--sn-lime)',
+          limeStrong: 'var(--sn-lime-strong)',
+          limeInk: 'var(--sn-lime-ink)',
+          emerald: 'var(--sn-emerald)',
+          emeraldHover: 'var(--sn-emerald-hover)',
+          coral: 'var(--sn-coral)',
+          amber: 'var(--sn-amber)',
         }
       }
     },

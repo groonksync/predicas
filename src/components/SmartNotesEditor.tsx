@@ -357,12 +357,12 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
     <div className="space-y-2.5 animate-fadeIn relative">
       {/* Barra de formato + Listas + Tabla + Insertar Citas */}
       <div className="flex flex-wrap items-center justify-between gap-1.5">
-        <div className="flex flex-wrap items-center gap-0.5 p-1 bg-[#F2F3F5] dark:bg-[#191919] rounded-xl border border-black/[0.04] dark:border-white/[0.06]">
+        <div className="flex flex-wrap items-center gap-0.5 p-1 bg-[var(--sn-surface-2)] rounded-full border border-[var(--sn-border)]">
           <button
             type="button"
             onClick={handleUndo}
             disabled={undoStack.length === 0}
-            className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300 disabled:opacity-30"
+            className="p-1.5 rounded-full hover:bg-[var(--sn-surface)] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] disabled:opacity-30 transition-colors"
             title="Deshacer (Ctrl+Z)"
           >
             <Undo2 size={13} />
@@ -371,18 +371,18 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
             type="button"
             onClick={handleRedo}
             disabled={redoStack.length === 0}
-            className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300 disabled:opacity-30"
+            className="p-1.5 rounded-full hover:bg-[var(--sn-surface)] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] disabled:opacity-30 transition-colors"
             title="Rehacer (Ctrl+Shift+Z)"
           >
             <Redo2 size={13} />
           </button>
 
-          <span className="w-px h-4 bg-black/10 dark:bg-white/10 mx-0.5" />
+          <span className="w-px h-4 bg-[var(--sn-border-strong)] mx-0.5" />
 
           <button
             type="button"
             onClick={() => wrapSelection('**', '**', 'negrita')}
-            className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300"
+            className="p-1.5 rounded-full hover:bg-[var(--sn-surface)] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] transition-colors"
             title="Negrita"
           >
             <Bold size={13} />
@@ -390,7 +390,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           <button
             type="button"
             onClick={() => wrapSelection('*', '*', 'cursiva')}
-            className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300"
+            className="p-1.5 rounded-full hover:bg-[var(--sn-surface)] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] transition-colors"
             title="Cursiva"
           >
             <Italic size={13} />
@@ -398,18 +398,18 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           <button
             type="button"
             onClick={() => wrapSelection('\n### ', '\n', 'Subtítulo')}
-            className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300"
+            className="p-1.5 rounded-full hover:bg-[var(--sn-surface)] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] transition-colors"
             title="Subtítulo"
           >
             <Heading size={13} />
           </button>
 
-          <span className="w-px h-4 bg-black/10 dark:bg-white/10 mx-0.5" />
+          <span className="w-px h-4 bg-[var(--sn-border-strong)] mx-0.5" />
 
           <button
             type="button"
             onClick={() => insertAtCursor('\n- Elemento 1\n- Elemento 2\n')}
-            className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300"
+            className="p-1.5 rounded-full hover:bg-[var(--sn-surface)] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] transition-colors"
             title="Lista con viñetas (/lista)"
           >
             <List size={13} />
@@ -417,7 +417,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           <button
             type="button"
             onClick={() => insertAtCursor('\n1. Primer punto\n2. Segundo punto\n')}
-            className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300"
+            className="p-1.5 rounded-full hover:bg-[var(--sn-surface)] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] transition-colors"
             title="Lista numerada (/numerada)"
           >
             <ListOrdered size={13} />
@@ -425,7 +425,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           <button
             type="button"
             onClick={() => insertAtCursor('\n- [ ] Tarea pendiente\n- [ ] Siguiente paso\n')}
-            className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300"
+            className="p-1.5 rounded-full hover:bg-[var(--sn-surface)] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] transition-colors"
             title="Checklist (/checklist)"
           >
             <CheckSquare size={13} />
@@ -435,7 +435,7 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
             onClick={() =>
               insertAtCursor('\n| Concepto | Referencia | Aplicación |\n| --- | --- | --- |\n| | | |\n')
             }
-            className="px-2 py-1 rounded-lg hover:bg-white dark:hover:bg-[#262626] text-[#636366] dark:text-neutral-300 flex items-center gap-1 text-[11px] font-bold"
+            className="px-2.5 py-1 rounded-full hover:bg-[var(--sn-surface)] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] flex items-center gap-1 text-[11px] font-semibold transition-colors"
             title="Insertar tabla (/tabla)"
           >
             <Table2 size={13} />
@@ -443,12 +443,12 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           </button>
         </div>
 
-        {/* Selector directo de versículos de la prédica (Principal, 1°, 2°, 3° o Todos) */}
+        {/* Selector directo de versículos de la prédica */}
         <div className="relative">
           <button
             type="button"
             onClick={() => setShowVersePicker(prev => !prev)}
-            className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F3F5] hover:bg-[#E6E8EC] dark:bg-[#191919] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-[#34D399] border border-black/[0.05] dark:border-[#34D399]/25 flex items-center gap-1 transition-all"
+            className="sn-live-chip px-3 py-1.5 text-[11px] font-bold flex items-center gap-1 transition-all hover:opacity-90"
             title="Insertar pasaje principal o versículos complementarios"
           >
             <BookOpen size={12} />
@@ -457,8 +457,8 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           </button>
 
           {showVersePicker && (
-            <div className="absolute right-0 mt-1.5 w-72 max-h-64 overflow-y-auto rounded-2xl bg-white dark:bg-[#111111] border border-black/[0.08] dark:border-white/[0.1] shadow-2xl p-1.5 z-30 animate-scaleIn">
-              <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#8E8E93]">
+            <div className="absolute right-0 mt-1.5 w-72 max-h-64 overflow-y-auto rounded-[20px] bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] shadow-sn-popover p-1.5 z-30 animate-scaleIn">
+              <div className="px-2.5 py-1 sn-eyebrow">
                 Versículos de esta prédica
               </div>
               {verseCommands.map(cmd => (
@@ -466,19 +466,19 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
                   key={cmd.id}
                   type="button"
                   onClick={() => insertAtCursor(cmd.snippet)}
-                  className="w-full flex items-start gap-2.5 px-2.5 py-2 rounded-xl hover:bg-[#F4F5F7] dark:hover:bg-[#1C1C1C] text-left transition-colors"
+                  className="w-full flex items-start gap-2.5 px-2.5 py-2 rounded-[12px] hover:bg-[var(--sn-surface-2)] text-left transition-colors"
                 >
-                  <cmd.icon size={14} className="mt-0.5 text-[#34D399] flex-shrink-0" />
+                  <cmd.icon size={14} className="mt-0.5 text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[#1C1C1E] dark:text-white truncate">
+                      <span className="text-xs font-bold text-[var(--sn-text-strong)] truncate">
                         {cmd.label}
                       </span>
-                      <span className="text-[10px] font-mono text-[#8E8E93] flex-shrink-0">
+                      <span className="text-[10px] font-mono text-[var(--sn-muted)] flex-shrink-0">
                         {cmd.trigger}
                       </span>
                     </div>
-                    <p className="text-[10px] text-[#8E8E93] truncate">{cmd.description}</p>
+                    <p className="text-[10px] text-[var(--sn-muted)] truncate">{cmd.description}</p>
                   </div>
                 </button>
               ))}
@@ -495,15 +495,15 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           rows={rows}
-          className="w-full text-xs sm:text-sm font-sans leading-relaxed text-[#1C1C1E] dark:text-neutral-100 bg-[#F6F7F9] dark:bg-[#161616] border border-black/[0.04] dark:border-white/[0.06] p-4 rounded-2xl outline-none focus:border-black/20 dark:focus:border-[#34D399]/40 resize-y transition-colors"
+          className="sn-input w-full text-xs sm:text-sm font-sans leading-relaxed p-4 rounded-[16px] resize-y"
           placeholder={placeholder}
           autoFocus={autoFocus}
         />
 
         {/* Menú flotante de Comandos Slash `/` */}
         {slashState && filteredCommands.length > 0 && (
-          <div className="absolute left-2 right-2 sm:right-auto sm:w-80 bottom-full mb-2 max-h-64 overflow-y-auto rounded-2xl bg-white dark:bg-[#111111] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl p-1.5 z-40 animate-scaleIn">
-            <div className="px-2.5 py-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#8E8E93]">
+          <div className="absolute left-2 right-2 sm:right-auto sm:w-80 bottom-full mb-2 max-h-64 overflow-y-auto rounded-[20px] bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] shadow-sn-popover p-1.5 z-40 animate-scaleIn">
+            <div className="px-2.5 py-1 flex items-center justify-between sn-eyebrow">
               <span className="flex items-center gap-1">
                 <Slash size={10} /> Comandos rápidos
               </span>
@@ -520,26 +520,30 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
                     insertAtCursor(cmd.snippet, slashState.start);
                   }}
                   onMouseEnter={() => setActiveCmdIdx(idx)}
-                  className={`w-full flex items-start gap-2.5 px-2.5 py-2 rounded-xl text-left transition-colors ${
+                  className={`w-full flex items-start gap-2.5 px-2.5 py-2 rounded-[12px] text-left transition-colors ${
                     active
-                      ? 'bg-[#1C1C1E] text-white dark:bg-[#222222] dark:text-white'
-                      : 'text-[#1C1C1E] dark:text-neutral-200 hover:bg-[#F4F5F7] dark:hover:bg-[#1A1A1A]'
+                      ? 'sn-pill-active'
+                      : 'text-[var(--sn-text)] hover:bg-[var(--sn-surface-2)]'
                   }`}
                 >
                   <cmd.icon
                     size={14}
                     className={`mt-0.5 flex-shrink-0 ${
-                      cmd.category === 'versiculos' ? 'text-[#34D399]' : 'opacity-70'
+                      active
+                        ? 'text-[#123117]'
+                        : cmd.category === 'versiculos'
+                          ? 'text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]'
+                          : 'opacity-70'
                     }`}
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold truncate">{cmd.label}</span>
-                      <span className={`text-[10px] font-mono flex-shrink-0 ${active ? 'text-[#34D399]' : 'text-[#8E8E93]'}`}>
+                      <span className={`text-[10px] font-mono flex-shrink-0 ${active ? 'opacity-85' : 'text-[var(--sn-muted)]'}`}>
                         {cmd.trigger}
                       </span>
                     </div>
-                    <p className={`text-[10px] truncate ${active ? 'text-white/70' : 'text-[#8E8E93]'}`}>
+                    <p className={`text-[10px] truncate ${active ? 'opacity-75' : 'text-[var(--sn-muted)]'}`}>
                       {cmd.description}
                     </p>
                   </div>
@@ -550,8 +554,8 @@ export const SmartNotesEditor: React.FC<SmartNotesEditorProps> = ({
         )}
       </div>
 
-      <p className="text-[10px] text-[#8E8E93] flex items-center gap-1.5 px-1">
-        <span className="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] font-mono font-bold text-[#1C1C1E] dark:text-[#34D399]">
+      <p className="text-[10px] text-[var(--sn-muted)] flex items-center gap-1.5 px-1">
+        <span className="sn-live-chip px-1.5 py-0.5 font-mono font-bold">
           /
         </span>
         <span>

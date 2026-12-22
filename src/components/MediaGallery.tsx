@@ -284,7 +284,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
   const activeLightboxSrc = activeLightboxImg ? resolveImageSrc(activeLightboxImg) : '';
 
   return (
-    <section className="surface-card bg-white dark:bg-[#111111] border border-black/[0.04] dark:border-white/[0.07] rounded-[26px] overflow-hidden transition-all duration-200">
+    <section className="sn-card-lg overflow-hidden transition-all duration-200">
       {/* Cabecera interactiva con acciones directas */}
       <div className="px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <button
@@ -292,16 +292,16 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
           onClick={() => setIsOpen(!isOpen)}
           className="flex items-center gap-3 text-left group min-w-0"
         >
-          <div className="w-9 h-9 rounded-2xl bg-[#F2F3F5] dark:bg-[#1A1A1A] text-[#1C1C1E] dark:text-white flex items-center justify-center flex-shrink-0">
+          <div className="sn-icon-tile w-9 h-9">
             <ImageIcon size={16} />
           </div>
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8E8E93]">
+            <p className="sn-eyebrow">
               Galería de apoyo
             </p>
-            <h3 className="text-sm sm:text-base font-black tracking-tight text-[#1C1C1E] dark:text-white flex items-center gap-2">
+            <h3 className="text-[15.5px] font-bold tracking-[-0.02em] text-[var(--sn-text-strong)] flex items-center gap-2">
               <span className="truncate">Imágenes y Videos</span>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F2F3F5] dark:bg-[#1C1C1C] text-[#8E8E93]">
+              <span className="sn-live-chip text-[11px] font-bold px-2.5 py-0.5 tabular-nums">
                 {totalCount}
               </span>
             </h3>
@@ -315,10 +315,10 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
               setIsOpen(true);
               setAddMode(addMode === 'image' ? 'none' : 'image');
             }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 border ${
               addMode === 'image'
-                ? 'bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black'
-                : 'bg-[#F2F3F5] hover:bg-[#E6E8EC] dark:bg-[#1A1A1A] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-neutral-200'
+                ? 'sn-pill-active border-transparent'
+                : 'bg-[var(--sn-surface-2)] border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] text-[var(--sn-text-strong)]'
             }`}
           >
             <Plus size={13} />
@@ -331,10 +331,10 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
               setIsOpen(true);
               setAddMode(addMode === 'video' ? 'none' : 'video');
             }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 border ${
               addMode === 'video'
-                ? 'bg-[#1C1C1E] text-white dark:bg-[#E5E5E5] dark:text-black'
-                : 'bg-[#F2F3F5] hover:bg-[#E6E8EC] dark:bg-[#1A1A1A] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-neutral-200'
+                ? 'sn-pill-active border-transparent'
+                : 'bg-[var(--sn-surface-2)] border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] text-[var(--sn-text-strong)]'
             }`}
           >
             <Film size={13} />
@@ -344,7 +344,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2 rounded-xl text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+            className="sn-circle-btn w-8 h-8"
             title={isOpen ? 'Contraer galería' : 'Expandir galería'}
           >
             {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
@@ -356,16 +356,16 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
         <div className="px-5 sm:px-6 pb-6 pt-1 space-y-5 animate-fadeIn">
           {/* FORMULARIO: AÑADIR IMAGEN */}
           {addMode === 'image' && (
-            <div className="p-4 rounded-2xl bg-[#F6F7F9] dark:bg-[#171717] border border-black/[0.04] dark:border-white/[0.06] space-y-3 animate-fadeIn">
+            <div className="sn-tile p-4 space-y-3 animate-fadeIn">
               <div className="flex items-center justify-between gap-2">
-                <div className="inline-flex bg-[#EAEAEE] dark:bg-[#111111] p-1 rounded-xl text-[11px] font-bold">
+                <div className="inline-flex bg-[var(--sn-surface)] border border-[var(--sn-border)] p-1 rounded-full text-[11px] font-semibold">
                   <button
                     type="button"
                     onClick={() => setImageSource('file')}
-                    className={`px-3 py-1 rounded-lg flex items-center gap-1.5 transition-all ${
+                    className={`px-3 py-1 rounded-full flex items-center gap-1.5 transition-all ${
                       imageSource === 'file'
-                        ? 'bg-white dark:bg-[#242424] text-[#1C1C1E] dark:text-white shadow-2xs'
-                        : 'text-[#8E8E93]'
+                        ? 'sn-pill-active'
+                        : 'text-[var(--sn-muted)]'
                     }`}
                   >
                     <Upload size={12} />
@@ -374,10 +374,10 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                   <button
                     type="button"
                     onClick={() => setImageSource('url')}
-                    className={`px-3 py-1 rounded-lg flex items-center gap-1.5 transition-all ${
+                    className={`px-3 py-1 rounded-full flex items-center gap-1.5 transition-all ${
                       imageSource === 'url'
-                        ? 'bg-white dark:bg-[#242424] text-[#1C1C1E] dark:text-white shadow-2xs'
-                        : 'text-[#8E8E93]'
+                        ? 'sn-pill-active'
+                        : 'text-[var(--sn-muted)]'
                     }`}
                   >
                     <LinkIcon size={12} />
@@ -387,7 +387,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                 <button
                   type="button"
                   onClick={() => setAddMode('none')}
-                  className="p-1 text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white"
+                  className="p-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
                 >
                   <X size={14} />
                 </button>
@@ -400,7 +400,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                     placeholder="Título opcional (si se deja vacío usa el nombre del archivo)..."
                     value={newImgTitle}
                     onChange={(e) => setNewImgTitle(e.target.value)}
-                    className="w-full text-xs p-3 rounded-xl bg-white dark:bg-[#111111] text-[#1C1C1E] dark:text-white outline-none"
+                    className="w-full text-xs p-3 rounded-[12px] bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] outline-none transition-colors"
                   />
                   <input
                     ref={imageFileInputRef}
@@ -414,18 +414,18 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                     type="button"
                     disabled={isProcessing}
                     onClick={() => imageFileInputRef.current?.click()}
-                    className="w-full py-6 rounded-2xl border border-dashed border-black/15 dark:border-white/15 bg-white/70 dark:bg-[#111111] hover:bg-white dark:hover:bg-[#141414] transition-colors flex flex-col items-center justify-center gap-1.5 text-xs font-bold text-[#1C1C1E] dark:text-white"
+                    className="w-full py-6 rounded-[16px] border border-dashed border-[var(--sn-border-strong)] hover:border-[var(--sn-emerald)] bg-[var(--sn-surface)] transition-colors flex flex-col items-center justify-center gap-1.5 text-xs font-bold text-[var(--sn-text-strong)]"
                   >
                     {isProcessing ? (
                       <>
-                        <Loader2 size={18} className="animate-spin text-[#34D399]" />
+                        <Loader2 size={18} className="animate-spin text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                         <span>Guardando imagen en este dispositivo...</span>
                       </>
                     ) : (
                       <>
-                        <Upload size={18} className="text-[#34D399]" />
+                        <Upload size={18} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                         <span>Seleccionar imágenes desde tu computadora o celular</span>
-                        <span className="text-[11px] font-normal text-[#8E8E93]">
+                        <span className="text-[11px] font-normal text-[var(--sn-muted)]">
                           Se guardan localmente sin subir a la nube
                         </span>
                       </>
@@ -440,20 +440,20 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                     placeholder="URL de la imagen (https://...)"
                     value={newImgUrl}
                     onChange={(e) => setNewImgUrl(e.target.value)}
-                    className="w-full text-xs p-3 rounded-xl bg-white dark:bg-[#111111] text-[#1C1C1E] dark:text-white outline-none"
+                    className="w-full text-xs p-3 rounded-[12px] bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] outline-none transition-colors"
                   />
                   <input
                     type="text"
                     placeholder="Título o referencia visual..."
                     value={newImgTitle}
                     onChange={(e) => setNewImgTitle(e.target.value)}
-                    className="w-full text-xs p-3 rounded-xl bg-white dark:bg-[#111111] text-[#1C1C1E] dark:text-white outline-none"
+                    className="w-full text-xs p-3 rounded-[12px] bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] outline-none transition-colors"
                   />
                   <div className="flex justify-end gap-2">
-                    <button type="button" onClick={() => setAddMode('none')} className="text-xs text-[#8E8E93] px-3">
+                    <button type="button" onClick={() => setAddMode('none')} className="sn-btn-sec text-xs px-3.5 py-1.5">
                       Cancelar
                     </button>
-                    <button type="submit" className="text-xs font-bold px-4 py-2 bg-[#1C1C1E] dark:bg-[#E5E5E5] text-white dark:text-black rounded-xl">
+                    <button type="submit" className="sn-btn-primary text-xs px-4 py-1.5">
                       Guardar Imagen
                     </button>
                   </div>
@@ -464,16 +464,16 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
 
           {/* FORMULARIO: AÑADIR VIDEO */}
           {addMode === 'video' && (
-            <div className="p-4 rounded-2xl bg-[#F6F7F9] dark:bg-[#171717] border border-black/[0.04] dark:border-white/[0.06] space-y-3 animate-fadeIn">
+            <div className="sn-tile p-4 space-y-3 animate-fadeIn">
               <div className="flex items-center justify-between gap-2">
-                <div className="inline-flex bg-[#EAEAEE] dark:bg-[#111111] p-1 rounded-xl text-[11px] font-bold">
+                <div className="inline-flex bg-[var(--sn-surface)] border border-[var(--sn-border)] p-1 rounded-full text-[11px] font-semibold">
                   <button
                     type="button"
                     onClick={() => setVideoSource('file')}
-                    className={`px-3 py-1 rounded-lg flex items-center gap-1.5 transition-all ${
+                    className={`px-3 py-1 rounded-full flex items-center gap-1.5 transition-all ${
                       videoSource === 'file'
-                        ? 'bg-white dark:bg-[#242424] text-[#1C1C1E] dark:text-white shadow-2xs'
-                        : 'text-[#8E8E93]'
+                        ? 'sn-pill-active'
+                        : 'text-[var(--sn-muted)]'
                     }`}
                   >
                     <HardDrive size={12} />
@@ -482,10 +482,10 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                   <button
                     type="button"
                     onClick={() => setVideoSource('url')}
-                    className={`px-3 py-1 rounded-lg flex items-center gap-1.5 transition-all ${
+                    className={`px-3 py-1 rounded-full flex items-center gap-1.5 transition-all ${
                       videoSource === 'url'
-                        ? 'bg-white dark:bg-[#242424] text-[#1C1C1E] dark:text-white shadow-2xs'
-                        : 'text-[#8E8E93]'
+                        ? 'sn-pill-active'
+                        : 'text-[var(--sn-muted)]'
                     }`}
                   >
                     <LinkIcon size={12} />
@@ -495,7 +495,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                 <button
                   type="button"
                   onClick={() => setAddMode('none')}
-                  className="p-1 text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white"
+                  className="p-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
                 >
                   <X size={14} />
                 </button>
@@ -508,7 +508,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                     placeholder="Título del video (opcional, usa el nombre del archivo)..."
                     value={newVidTitle}
                     onChange={(e) => setNewVidTitle(e.target.value)}
-                    className="w-full text-xs p-3 rounded-xl bg-white dark:bg-[#111111] text-[#1C1C1E] dark:text-white outline-none"
+                    className="w-full text-xs p-3 rounded-[12px] bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] outline-none transition-colors"
                   />
                   <input
                     ref={videoFileInputRef}
@@ -521,18 +521,18 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                     type="button"
                     disabled={isProcessing}
                     onClick={() => videoFileInputRef.current?.click()}
-                    className="w-full py-6 rounded-2xl border border-dashed border-black/15 dark:border-white/15 bg-white/70 dark:bg-[#111111] hover:bg-white dark:hover:bg-[#141414] transition-colors flex flex-col items-center justify-center gap-1.5 text-xs font-bold text-[#1C1C1E] dark:text-white"
+                    className="w-full py-6 rounded-[16px] border border-dashed border-[var(--sn-border-strong)] hover:border-[var(--sn-emerald)] bg-[var(--sn-surface)] transition-colors flex flex-col items-center justify-center gap-1.5 text-xs font-bold text-[var(--sn-text-strong)]"
                   >
                     {isProcessing ? (
                       <>
-                        <Loader2 size={18} className="animate-spin text-[#34D399]" />
+                        <Loader2 size={18} className="animate-spin text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                         <span>Generando carátula y vinculando video local...</span>
                       </>
                     ) : (
                       <>
-                        <Film size={18} className="text-[#34D399]" />
+                        <Film size={18} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
                         <span>Elegir video desde tu computadora o dispositivo (MP4, MOV, WebM)</span>
-                        <span className="text-[11px] font-normal text-[#8E8E93]">
+                        <span className="text-[11px] font-normal text-[var(--sn-muted)]">
                           Reproducción directa y local sin subir a la nube · Carátula automática
                         </span>
                       </>
@@ -547,20 +547,20 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                     placeholder="URL de YouTube (https://youtu.be/...) o enlace directo MP4"
                     value={newVidUrl}
                     onChange={(e) => setNewVidUrl(e.target.value)}
-                    className="w-full text-xs p-3 rounded-xl bg-white dark:bg-[#111111] text-[#1C1C1E] dark:text-white outline-none"
+                    className="w-full text-xs p-3 rounded-[12px] bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] outline-none transition-colors"
                   />
                   <input
                     type="text"
                     placeholder="Título del video o ilustración..."
                     value={newVidTitle}
                     onChange={(e) => setNewVidTitle(e.target.value)}
-                    className="w-full text-xs p-3 rounded-xl bg-white dark:bg-[#111111] text-[#1C1C1E] dark:text-white outline-none"
+                    className="w-full text-xs p-3 rounded-[12px] bg-[var(--sn-surface)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] outline-none transition-colors"
                   />
                   <div className="flex justify-end gap-2">
-                    <button type="button" onClick={() => setAddMode('none')} className="text-xs text-[#8E8E93] px-3">
+                    <button type="button" onClick={() => setAddMode('none')} className="sn-btn-sec text-xs px-3.5 py-1.5">
                       Cancelar
                     </button>
-                    <button type="submit" className="text-xs font-bold px-4 py-2 bg-[#1C1C1E] dark:bg-[#E5E5E5] text-white dark:text-black rounded-xl">
+                    <button type="submit" className="sn-btn-primary text-xs px-4 py-1.5">
                       Guardar Video
                     </button>
                   </div>
@@ -575,20 +575,24 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
               <button
                 type="button"
                 onClick={() => setAddMode('image')}
-                className="py-6 px-4 rounded-2xl bg-[#F6F7F9] dark:bg-[#161616] border border-dashed border-black/[0.08] dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 transition-colors flex flex-col items-center gap-1.5 text-xs text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white"
+                className="py-6 px-4 rounded-[16px] bg-[var(--sn-surface-2)] border border-dashed border-[var(--sn-border-strong)] hover:border-[var(--sn-emerald)] transition-colors flex flex-col items-center gap-1.5 text-xs text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
               >
-                <ImageIcon size={18} />
-                <span className="font-bold">Añadir imágenes para proyectar</span>
-                <span className="text-[11px] opacity-75">Desde tu equipo o por enlace</span>
+                <div className="sn-icon-tile w-9 h-9 mb-0.5">
+                  <ImageIcon size={17} />
+                </div>
+                <span className="font-bold text-[var(--sn-text-strong)]">Añadir imágenes para proyectar</span>
+                <span className="text-[11px] opacity-80">Desde tu equipo o por enlace</span>
               </button>
               <button
                 type="button"
                 onClick={() => setAddMode('video')}
-                className="py-6 px-4 rounded-2xl bg-[#F6F7F9] dark:bg-[#161616] border border-dashed border-black/[0.08] dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 transition-colors flex flex-col items-center gap-1.5 text-xs text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white"
+                className="py-6 px-4 rounded-[16px] bg-[var(--sn-surface-2)] border border-dashed border-[var(--sn-border-strong)] hover:border-[var(--sn-emerald)] transition-colors flex flex-col items-center gap-1.5 text-xs text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
               >
-                <Film size={18} />
-                <span className="font-bold">Añadir videos (solo carátula)</span>
-                <span className="text-[11px] opacity-75">Directo desde tu computadora o YouTube</span>
+                <div className="sn-icon-tile w-9 h-9 mb-0.5">
+                  <Film size={17} />
+                </div>
+                <span className="font-bold text-[var(--sn-text-strong)]">Añadir videos (solo carátula)</span>
+                <span className="text-[11px] opacity-80">Directo desde tu computadora o YouTube</span>
               </button>
             </div>
           )}
@@ -596,7 +600,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
           {/* GRILLA DE IMÁGENES */}
           {images.length > 0 && (
             <div className="space-y-2.5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8E8E93]">
+              <p className="sn-eyebrow">
                 Imágenes ({images.length}) · Toca para abrir en grande
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -609,7 +613,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                         setLightboxImageIndex(idx);
                         setLightboxZoom(100);
                       }}
-                      className="group relative rounded-2xl overflow-hidden aspect-video bg-[#161616] border border-black/[0.06] dark:border-white/[0.08] cursor-pointer"
+                      className="group relative rounded-[16px] overflow-hidden aspect-video bg-[#111113] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] cursor-pointer transition-all"
                     >
                       {src ? (
                         <img
@@ -627,14 +631,14 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
 
                       <div className="absolute top-2 left-2">
                         {img.isLocal && (
-                          <span className="text-[9px] font-bold px-2 py-0.5 rounded-md bg-black/70 text-[#34D399] backdrop-blur-sm">
+                          <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-black/70 text-[#a5ec6d] backdrop-blur-sm">
                             Local
                           </span>
                         )}
                       </div>
 
                       <div className="absolute top-2 right-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <span className="p-1.5 rounded-lg bg-black/70 text-white" title="Ver en grande">
+                        <span className="p-1.5 rounded-full bg-black/70 text-white" title="Ver en grande">
                           <Maximize2 size={12} />
                         </span>
                         <button
@@ -643,7 +647,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                             e.stopPropagation();
                             handleDeleteImage(img);
                           }}
-                          className="p-1.5 rounded-lg bg-black/70 text-white hover:bg-red-600 transition-colors"
+                          className="p-1.5 rounded-full bg-black/70 text-white hover:bg-[#dc4c54] transition-colors"
                           title="Eliminar imagen"
                         >
                           <Trash2 size={12} />
@@ -663,7 +667,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
           {/* GRILLA DE VIDEOS (SOLO CARÁTULAS LIMPIAS) */}
           {videos.length > 0 && (
             <div className="space-y-2.5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8E8E93]">
+              <p className="sn-eyebrow">
                 Videos ({videos.length}) · Toca la carátula para reproducir en grande
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -673,9 +677,9 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                     <div
                       key={vid.id}
                       onClick={() => handleOpenVideo(vid)}
-                      className="group relative rounded-2xl overflow-hidden bg-[#141414] border border-black/[0.06] dark:border-white/[0.08] cursor-pointer transition-all hover:border-white/20"
+                      className="group relative rounded-[18px] overflow-hidden bg-[var(--sn-surface)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] cursor-pointer transition-all hover:-translate-y-[1px]"
                     >
-                      <div className="relative aspect-video bg-[#0B0B0B] overflow-hidden">
+                      <div className="relative aspect-video bg-[#080809] overflow-hidden">
                         {cover ? (
                           <img
                             src={cover}
@@ -683,22 +687,22 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                         ) : (
-                          <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-white/35 bg-gradient-to-br from-[#1A1A1A] to-[#0A0A0A]">
+                          <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-white/35 bg-gradient-to-br from-[#171719] to-[#080809]">
                             <Film size={28} />
                             <span className="text-[10px] font-semibold uppercase tracking-wider">Video</span>
                           </div>
                         )}
 
                         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/45 transition-colors flex items-center justify-center">
-                          <div className="w-12 h-12 rounded-full bg-white/95 text-black flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                            <Play size={18} className="ml-0.5 fill-black" />
+                          <div className="w-12 h-12 rounded-full bg-[#a5ec6d] text-[#123117] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                            <Play size={18} className="ml-0.5 fill-[#123117]" />
                           </div>
                         </div>
 
                         <div className="absolute top-2.5 left-2.5">
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-md ${
+                          <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md ${
                             vid.isLocal
-                              ? 'bg-black/75 text-[#34D399]'
+                              ? 'bg-black/75 text-[#a5ec6d]'
                               : 'bg-black/75 text-white/90'
                           }`}>
                             {vid.isLocal ? 'Local · Equipo' : 'YouTube / Web'}
@@ -711,18 +715,18 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                             e.stopPropagation();
                             handleDeleteVideo(vid);
                           }}
-                          className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-black/75 text-white opacity-0 group-hover:opacity-100 hover:bg-red-600 transition-all"
+                          className="absolute top-2.5 right-2.5 p-1.5 rounded-full bg-black/75 text-white opacity-0 group-hover:opacity-100 hover:bg-[#dc4c54] transition-all"
                           title="Eliminar video"
                         >
                           <Trash2 size={12} />
                         </button>
                       </div>
 
-                      <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-white dark:bg-[#141414]">
-                        <span className="text-xs font-bold text-[#1C1C1E] dark:text-white truncate">
+                      <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[var(--sn-surface)]">
+                        <span className="text-xs font-bold text-[var(--sn-text-strong)] truncate">
                           {vid.title}
                         </span>
-                        <Maximize2 size={12} className="text-[#8E8E93] flex-shrink-0" />
+                        <Maximize2 size={12} className="text-[var(--sn-muted)] flex-shrink-0" />
                       </div>
                     </div>
                   );
@@ -733,40 +737,40 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
         </div>
       )}
 
-      {/* VISOR DE IMAGEN EN PANTALLA COMPLETA (OLED) */}
+      {/* VISOR DE IMAGEN EN PANTALLA COMPLETA */}
       {activeLightboxImg && createPortal(
         <div
-          className="fixed inset-0 z-[100] w-screen h-screen bg-black flex flex-col font-sans select-none animate-fadeIn"
+          className="fixed inset-0 z-[100] w-screen h-screen bg-[#080809] flex flex-col font-sans select-none animate-fadeIn"
           onClick={() => setLightboxImageIndex(null)}
         >
           <div
-            className="flex items-center justify-between gap-3 px-5 sm:px-8 py-3.5 bg-[#0A0A0A] border-b border-white/[0.08] text-white flex-shrink-0"
+            className="flex items-center justify-between gap-3 px-5 sm:px-8 py-3.5 bg-[#111113] border-b border-[#202023] text-[#f4f4f5] flex-shrink-0"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="text-xs sm:text-sm font-bold truncate">{activeLightboxImg.title}</span>
               {images.length > 1 && (
-                <span className="text-[11px] font-mono text-white/50 flex-shrink-0">
+                <span className="text-[11px] font-mono text-[#8c8c94] flex-shrink-0 tabular-nums">
                   {(lightboxImageIndex ?? 0) + 1} / {images.length}
                 </span>
               )}
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="flex items-center bg-[#1A1A1A] rounded-xl p-1 gap-1">
+              <div className="flex items-center bg-[#171719] border border-[#202023] rounded-full p-1 gap-1">
                 <button
                   type="button"
                   onClick={() => setLightboxZoom(z => Math.max(50, z - 25))}
-                  className="p-1.5 rounded-lg text-white/75 hover:text-white"
+                  className="p-1.5 rounded-full text-white/75 hover:text-white"
                   title="Alejar"
                 >
                   <ZoomOut size={15} />
                 </button>
-                <span className="px-2 text-xs font-mono font-bold min-w-[44px] text-center">{lightboxZoom}%</span>
+                <span className="px-2 text-xs font-mono font-bold min-w-[44px] text-center tabular-nums">{lightboxZoom}%</span>
                 <button
                   type="button"
                   onClick={() => setLightboxZoom(z => Math.min(250, z + 25))}
-                  className="p-1.5 rounded-lg text-white/75 hover:text-white"
+                  className="p-1.5 rounded-full text-white/75 hover:text-white"
                   title="Acercar"
                 >
                   <ZoomIn size={15} />
@@ -779,7 +783,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                   download={activeLightboxImg.title || 'imagen'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-[#1A1A1A] hover:bg-[#242424] text-white/80 hover:text-white"
+                  className="w-9 h-9 rounded-full bg-[#171719] border border-[#2c2c31] hover:border-[#a5ec6d] text-white/80 hover:text-white flex items-center justify-center transition-colors"
                   title="Descargar imagen"
                 >
                   <Download size={15} />
@@ -789,7 +793,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
               <button
                 type="button"
                 onClick={() => setLightboxImageIndex(null)}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#E5E5E5] text-black hover:bg-white active:scale-95 transition-all"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#a5ec6d] text-[#0d2210] hover:bg-[#93e454] active:scale-95 transition-all"
               >
                 <X size={14} />
                 <span>Cerrar</span>
@@ -821,7 +825,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                   setLightboxImageIndex(i => (i !== null ? Math.max(0, i - 1) : 0));
                   setLightboxZoom(100);
                 }}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#161616] text-white hover:bg-[#242424] disabled:opacity-30"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#111113] border border-[#2c2c31] text-white hover:border-[#a5ec6d] disabled:opacity-30 transition-colors"
               >
                 <ChevronLeft size={15} /> Anterior
               </button>
@@ -832,7 +836,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                   setLightboxImageIndex(i => (i !== null ? Math.min(images.length - 1, i + 1) : 0));
                   setLightboxZoom(100);
                 }}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#161616] text-white hover:bg-[#242424] disabled:opacity-30"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#111113] border border-[#2c2c31] text-white hover:border-[#a5ec6d] disabled:opacity-30 transition-colors"
               >
                 Siguiente <ChevronRight size={15} />
               </button>
@@ -845,17 +849,17 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
       {/* REPRODUCTOR DE VIDEO EN PANTALLA COMPLETA (LOCAL O YOUTUBE) */}
       {activeVideo && createPortal(
         <div
-          className="fixed inset-0 z-[100] w-screen h-screen bg-black flex flex-col font-sans select-none animate-fadeIn"
+          className="fixed inset-0 z-[100] w-screen h-screen bg-[#080809] flex flex-col font-sans select-none animate-fadeIn"
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="flex items-center justify-between gap-3 px-5 sm:px-8 py-3.5 bg-[#0A0A0A] border-b border-white/[0.08] text-white flex-shrink-0"
+            className="flex items-center justify-between gap-3 px-5 sm:px-8 py-3.5 bg-[#111113] border-b border-[#202023] text-[#f4f4f5] flex-shrink-0"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <Film size={15} className="text-[#34D399] flex-shrink-0" />
+              <Film size={15} className="text-[#a5ec6d] flex-shrink-0" />
               <span className="text-xs sm:text-sm font-bold truncate">{activeVideo.video.title}</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/10 text-white/70 flex-shrink-0">
+              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#a5ec6d]/15 text-[#a5ec6d] border border-[#a5ec6d]/30 flex-shrink-0">
                 {activeVideo.video.isLocal ? 'Reproducción local' : 'Video web'}
               </span>
             </div>
@@ -863,7 +867,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
             <button
               type="button"
               onClick={() => setActiveVideo(null)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#E5E5E5] text-black hover:bg-white active:scale-95 transition-all"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#a5ec6d] text-[#0d2210] hover:bg-[#93e454] active:scale-95 transition-all"
             >
               <X size={14} />
               <span>Cerrar</span>
@@ -872,7 +876,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
 
           <div className="flex-1 flex items-center justify-center p-4 sm:p-10">
             <div
-              className="w-full max-w-6xl aspect-video rounded-2xl overflow-hidden bg-[#080808] shadow-2xl border border-white/[0.08]"
+              className="w-full max-w-6xl aspect-video rounded-[20px] overflow-hidden bg-[#111113] shadow-2xl border border-[#202023]"
               onClick={(e) => e.stopPropagation()}
             >
               {activeVideo.video.isLocal || !activeVideo.playUrl.includes('youtube') ? (

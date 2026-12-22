@@ -49,10 +49,10 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
                 onVerseLinkClick(target, label);
               }
             }}
-            className={`inline-flex items-center gap-1 px-2 py-0.5 mx-0.5 rounded-lg text-[0.88em] font-bold align-baseline transition-all ${
+            className={`inline-flex items-center gap-1 px-2.5 py-0.5 mx-0.5 rounded-full text-[0.88em] font-bold align-baseline transition-all ${
               isMain
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-[#34D399] border border-emerald-500/30 hover:bg-emerald-500/25'
-                : 'bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-500/30 hover:bg-sky-500/25'
+                ? 'bg-[#163a1c]/10 text-[#163a1c] dark:bg-[#a5ec6d]/15 dark:text-[#a5ec6d] border border-[#163a1c]/20 dark:border-[#a5ec6d]/35 hover:opacity-85'
+                : 'bg-[#1ea952]/12 text-[#168a41] dark:text-[#a5ec6d] border border-[#1ea952]/30 hover:bg-[#1ea952]/20'
             } ${onVerseLinkClick ? 'cursor-pointer active:scale-95' : 'cursor-default'}`}
             title={onVerseLinkClick ? 'Toca para abrir este versículo en grande' : label}
           >
