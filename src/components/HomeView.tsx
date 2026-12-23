@@ -113,13 +113,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onClick={() => setIsAddingFolder(v => !v)}
               className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border border-black/[0.06] dark:border-white/[0.08] hover:bg-[#F2F4F7] dark:hover:bg-[#1D1D22] transition-all active:scale-95"
             >
-              <FolderOpen size={14} className="text-[#1ea952] dark:text-[#a5ec6d]" />
+              <FolderOpen size={14} className="text-[#9c743d] dark:text-[#e2c799]" />
               <span>Nueva Carpeta</span>
             </button>
             <button
               type="button"
               onClick={onCreateStudy}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-bold bg-[#163a1c] hover:bg-[#1f4d26] text-white dark:bg-[#a5ec6d] dark:hover:bg-[#93e454] dark:text-[#0d2210] transition-all active:scale-95 shadow-sm"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-bold bg-[#1f1d1a] hover:bg-[#332f2a] text-white dark:bg-[#e2c799] dark:hover:bg-[#d4b37a] dark:text-[#181512] transition-all active:scale-95 shadow-sm"
             >
               <Plus size={15} />
               <span>Nueva Prédica</span>
@@ -135,7 +135,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Buscar prédica, pasaje bíblico o carpeta..."
-            className="w-full pl-11 pr-9 py-3 rounded-2xl bg-white dark:bg-[#141417] border border-black/[0.05] dark:border-white/[0.07] text-sm text-[#0F172A] dark:text-white placeholder:text-[#8E8E93] outline-none focus:border-[#1ea952]/60 dark:focus:border-[#a5ec6d]/60 transition-colors"
+            className="w-full pl-11 pr-9 py-3 rounded-2xl bg-white dark:bg-[#141417] border border-black/[0.05] dark:border-white/[0.07] text-sm text-[#0F172A] dark:text-white placeholder:text-[#8E8E93] outline-none focus:border-[#9c743d]/60 dark:focus:border-[#e2c799]/60 transition-colors"
           />
           {query && (
             <button
@@ -173,7 +173,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210] active:scale-95"
+                className="px-4 py-2 rounded-xl text-xs font-bold bg-[#1f1d1a] text-white dark:bg-[#e2c799] dark:text-[#181512] active:scale-95"
               >
                 Crear carpeta
               </button>
@@ -191,7 +191,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedFolder('all')}
-                className="text-xs font-bold text-[#1ea952] dark:text-[#a5ec6d] hover:underline"
+                className="text-xs font-bold text-[#9c743d] dark:text-[#e2c799] hover:underline"
               >
                 Ver todas
               </button>
@@ -205,15 +205,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onClick={() => setSelectedFolder('all')}
               className={`p-4 rounded-2xl border text-left transition-all active:scale-[0.98] flex flex-col justify-between gap-3 ${
                 selectedFolder === 'all'
-                  ? 'bg-[#163a1c] text-white border-[#163a1c] dark:bg-[#a5ec6d] dark:text-[#0d2210] dark:border-[#a5ec6d]'
-                  : 'bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border-black/[0.05] dark:border-white/[0.07] hover:border-[#1ea952]/40'
+                  ? 'bg-[#1f1d1a] text-white border-[#1f1d1a] dark:bg-[#e2c799] dark:text-[#181512] dark:border-[#e2c799]'
+                  : 'bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border-black/[0.05] dark:border-white/[0.07] hover:border-[#9c743d]/40'
               }`}
             >
               <span
                 className={`w-9 h-9 rounded-xl flex items-center justify-center ${
                   selectedFolder === 'all'
                     ? 'bg-white/18 dark:bg-black/12'
-                    : 'bg-[#F2F4F7] dark:bg-[#1E1E22] text-[#1ea952] dark:text-[#a5ec6d]'
+                    : 'bg-[#F2F4F7] dark:bg-[#1E1E22] text-[#9c743d] dark:text-[#e2c799]'
                 }`}
               >
                 <BookOpen size={17} />
@@ -238,8 +238,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   }}
                   className={`group relative p-4 rounded-2xl border text-left cursor-pointer transition-all active:scale-[0.98] flex flex-col justify-between gap-3 ${
                     isSelected
-                      ? 'bg-[#163a1c] text-white border-[#163a1c] dark:bg-[#a5ec6d] dark:text-[#0d2210] dark:border-[#a5ec6d]'
-                      : 'bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border-black/[0.05] dark:border-white/[0.07] hover:border-[#1ea952]/40'
+                      ? 'bg-[#1f1d1a] text-white border-[#1f1d1a] dark:bg-[#e2c799] dark:text-[#181512] dark:border-[#e2c799]'
+                      : 'bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border-black/[0.05] dark:border-white/[0.07] hover:border-[#9c743d]/40'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -247,7 +247,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
                         isSelected
                           ? 'bg-white/18 dark:bg-black/12'
-                          : 'bg-[#F2F4F7] dark:bg-[#1E1E22] text-[#1ea952] dark:text-[#a5ec6d]'
+                          : 'bg-[#F2F4F7] dark:bg-[#1E1E22] text-[#9c743d] dark:text-[#e2c799]'
                       }`}
                     >
                       <FolderOpen size={17} />
@@ -317,7 +317,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
           {filteredEntries.length === 0 ? (
             <div className="p-10 rounded-3xl bg-white dark:bg-[#111113] border border-black/[0.05] dark:border-white/[0.07] text-center space-y-4">
-              <div className="w-12 h-12 mx-auto rounded-2xl bg-[#F2F4F7] dark:bg-[#1C1C20] flex items-center justify-center text-[#1ea952] dark:text-[#a5ec6d]">
+              <div className="w-12 h-12 mx-auto rounded-2xl bg-[#F2F4F7] dark:bg-[#1C1C20] flex items-center justify-center text-[#9c743d] dark:text-[#e2c799]">
                 <Sparkles size={20} />
               </div>
               <div className="space-y-1">
@@ -334,7 +334,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   type="button"
                   onClick={onCreateStudy}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-bold bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210] active:scale-95"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-bold bg-[#1f1d1a] text-white dark:bg-[#e2c799] dark:text-[#181512] active:scale-95"
                 >
                   <Plus size={14} />
                   <span>Nueva Prédica</span>
@@ -360,9 +360,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <div
                     key={study.id}
                     onClick={() => onOpenStudy(topicId, study.id)}
-                    className={`group p-5 rounded-3xl bg-white dark:bg-[#111113] border transition-all cursor-pointer flex flex-col justify-between gap-4 hover:border-[#1ea952]/50 dark:hover:border-[#a5ec6d]/40 ${
+                    className={`group p-5 rounded-3xl bg-white dark:bg-[#111113] border transition-all cursor-pointer flex flex-col justify-between gap-4 hover:border-[#9c743d]/50 dark:hover:border-[#e2c799]/40 ${
                       isCurrent
-                        ? 'border-[#1ea952]/55 dark:border-[#a5ec6d]/45 shadow-sm'
+                        ? 'border-[#9c743d]/55 dark:border-[#e2c799]/45 shadow-sm'
                         : 'border-black/[0.05] dark:border-white/[0.07]'
                     }`}
                   >
@@ -401,7 +401,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         </div>
                       </div>
 
-                      <h3 className="text-base font-bold text-[#0F172A] dark:text-white leading-snug line-clamp-2 group-hover:text-[#1ea952] dark:group-hover:text-[#a5ec6d] transition-colors">
+                      <h3 className="text-base font-bold text-[#0F172A] dark:text-white leading-snug line-clamp-2 group-hover:text-[#9c743d] dark:group-hover:text-[#e2c799] transition-colors">
                         {study.title}
                       </h3>
 
@@ -426,7 +426,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       <span
                         className={`inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-full ${
                           soon
-                            ? 'bg-[#a5ec6d] text-[#0d2210]'
+                            ? 'bg-[#e2c799] text-[#181512]'
                             : 'bg-[#F2F4F7] dark:bg-[#1B1B1F] text-[#64748B] dark:text-[#A1A1AA]'
                         }`}
                       >
@@ -441,12 +441,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                             e.stopPropagation();
                             onEnterPulpit(topicId, study.id);
                           }}
-                          className="p-2 rounded-xl bg-[#F2F4F7] hover:bg-[#163a1c] hover:text-white dark:bg-[#1B1B1F] dark:hover:bg-[#a5ec6d] dark:hover:text-[#0d2210] text-[#0F172A] dark:text-neutral-300 transition-colors"
+                          className="p-2 rounded-xl bg-[#F2F4F7] hover:bg-[#1f1d1a] hover:text-white dark:bg-[#1B1B1F] dark:hover:bg-[#e2c799] dark:hover:text-[#181512] text-[#0F172A] dark:text-neutral-300 transition-colors"
                           title="Modo Púlpito"
                         >
                           <Maximize2 size={13} />
                         </button>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210]">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#1f1d1a] text-white dark:bg-[#e2c799] dark:text-[#181512]">
                           Abrir
                           <ArrowRight size={12} />
                         </span>

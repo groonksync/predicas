@@ -379,7 +379,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const renderMainHero = () => {
     const v = study.mainVerse;
     return (
-      <section className="relative overflow-hidden rounded-[26px] bg-[#14161A] dark:bg-[#13161B] border border-emerald-500/20 dark:border-[#a5ec6d]/20 text-white p-6 sm:p-8 shadow-xl">
+      <section className="relative overflow-hidden rounded-[26px] bg-[#14161A] dark:bg-[#13161B] border border-amber-600/20 dark:border-[#e2c799]/20 text-white p-6 sm:p-8 shadow-xl">
         <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/[0.03] blur-3xl" />
 
         <div className="relative space-y-5">
@@ -387,7 +387,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-[#163a1c] text-white dark:bg-[#a5ec6d]/15 dark:text-[#a5ec6d] dark:border dark:border-[#a5ec6d]/30">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-[#1f1d1a] text-white dark:bg-[#e2c799]/15 dark:text-[#e2c799] dark:border dark:border-[#e2c799]/30">
                   <BookOpen size={11} />
                   Pasaje principal
                 </span>
@@ -406,7 +406,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 onClick={() => setShowChapterContext(!showChapterContext)}
                 className={`p-2 rounded-full transition-colors ${
                   showChapterContext
-                    ? 'bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210]'
+                    ? 'bg-[#1f1d1a] text-white dark:bg-[#e2c799] dark:text-[#181512]'
                     : 'opacity-80 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10'
                 }`}
                 title="Leer el capítulo completo"
@@ -452,7 +452,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
           {/* Texto bíblico escalable */}
           <div className="flex gap-4">
-            <span className="w-1 rounded-full bg-[#a5ec6d]/80 flex-shrink-0" />
+            <span className="w-1 rounded-full bg-[#e2c799]/80 flex-shrink-0" />
             <p
               className="font-serif leading-[1.6] select-text"
               style={{ fontSize: `calc(1.3rem * ${fontScale / 100})` }}
@@ -496,7 +496,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                           className={`px-2.5 py-1 rounded-full text-[10px] font-bold flex-shrink-0 transition-all ${
                             added
                               ? 'bg-black/10 dark:bg-white/10 opacity-60'
-                              : 'opacity-0 group-hover:opacity-100 bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210]'
+                              : 'opacity-0 group-hover:opacity-100 bg-[#1f1d1a] text-white dark:bg-[#e2c799] dark:text-[#181512]'
                           }`}
                         >
                           {added ? 'En citas' : '+ Cita'}
@@ -538,7 +538,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           </div>
           <button
             onClick={onOpenVerseModal}
-            className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210] hover:opacity-90 active:scale-90 transition-all shadow-xs flex-shrink-0"
+            className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#1f1d1a] text-white dark:bg-[#e2c799] dark:text-[#181512] hover:opacity-90 active:scale-90 transition-all shadow-xs flex-shrink-0"
             title="Añadir versículo complementario"
           >
             <Plus size={17} />
@@ -562,7 +562,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             <span className="absolute left-[18px] top-5 bottom-5 w-px bg-[var(--sn-border-strong)]" />
             {visibleVerses.map((verse, idx) => (
               <li key={verse.id} className="group relative flex gap-3.5 p-2 -mx-2 rounded-2xl hover:bg-[#F6F7F9] dark:hover:bg-[#191919] transition-colors">
-                <span className="relative z-10 w-[28px] h-[28px] rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0 bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210] ring-4 ring-white dark:ring-[#111111]">
+                <span className="relative z-10 w-[28px] h-[28px] rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0 bg-[#1f1d1a] text-white dark:bg-[#e2c799] dark:text-[#181512] ring-4 ring-white dark:ring-[#111111]">
                   {idx + 1}
                 </span>
                 <div className="min-w-0 flex-1 pb-0.5">
@@ -696,7 +696,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             <span>{study.mainVerse.reference}</span>
             <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
               isMainActive
-                ? 'bg-[#0d2210]/15 text-[#0d2210]'
+                ? 'bg-[#181512]/15 text-[#181512]'
                 : 'bg-[var(--sn-surface)] text-[var(--sn-muted)] border border-[var(--sn-border)]'
             }`}>Base</span>
           </button>
@@ -959,7 +959,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               />
             ) : (
               <div className="py-6 text-center text-xs text-[#8E8E93]">
-                Toca aquí para escribir exégesis, tablas, listas o usar comandos con <code className="font-mono text-[#a5ec6d]">/</code>.
+                Toca aquí para escribir exégesis, tablas, listas o usar comandos con <code className="font-mono text-[#e2c799]">/</code>.
               </div>
             )}
           </div>
@@ -1193,13 +1193,13 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 <span
                   className={`text-[11px] font-bold px-2.5 sm:px-3 py-1 rounded-full inline-flex items-center gap-1.5 sm:gap-2 ${
                     dateInfo.tone === 'hoy' || dateInfo.tone === 'proxima'
-                      ? 'bg-lime-50 text-[#1ea952] border border-lime-200 dark:bg-[#a5ec6d]/12 dark:text-[#a5ec6d] dark:border-[#a5ec6d]/25'
+                      ? 'bg-lime-50 text-[#9c743d] border border-lime-200 dark:bg-[#e2c799]/12 dark:text-[#e2c799] dark:border-[#e2c799]/25'
                       : 'bg-[#F2F3F5] dark:bg-[#191919] text-[#636366] dark:text-neutral-300'
                   }`}
                   title={dateInfo.message}
                 >
                   {(dateInfo.tone === 'hoy' || dateInfo.tone === 'proxima') && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#a5ec6d] flex-shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#e2c799] flex-shrink-0" />
                   )}
                   <Calendar size={12} className="opacity-75 flex-shrink-0" />
                   <span className="truncate max-w-[205px] sm:max-w-none">{dateInfo.weekday ? `${dateInfo.weekday}, ${dateInfo.long}` : study.date}</span>
@@ -1398,7 +1398,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 onClick={() => toggleModule(m.key)}
                 className={`px-2.5 sm:px-3 py-1.5 rounded-full transition-all flex items-center justify-center sm:justify-start gap-1.5 sm:gap-1 whitespace-nowrap border tabular-nums flex-shrink-0 ${
                   modules[m.key]
-                    ? 'bg-[#163a1c] text-white border-transparent dark:bg-[#a5ec6d]/15 dark:text-[#a5ec6d] dark:border-[#a5ec6d]/30'
+                    ? 'bg-[#1f1d1a] text-white border-transparent dark:bg-[#e2c799]/15 dark:text-[#e2c799] dark:border-[#e2c799]/30'
                     : 'bg-transparent border-transparent text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.05]'
                 }`}
               >

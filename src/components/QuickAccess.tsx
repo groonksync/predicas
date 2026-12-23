@@ -597,17 +597,17 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
                 onClick={() => onDock(b.key)}
                 className={`relative flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-1.5 py-1.5 md:px-3.5 md:py-2 rounded-[20px] md:rounded-full text-[10px] md:text-xs font-bold transition-all active:scale-95 whitespace-nowrap min-h-[46px] md:min-h-0 ${
                   active
-                    ? 'bg-[#a5ec6d] text-[#0d2210] shadow-[0_4px_14px_rgba(165,236,109,0.38)]'
+                    ? 'bg-[#e2c799] text-[#181512] shadow-[0_4px_14px_rgba(226,199,153,0.38)]'
                     : variant === 'pulpit'
                     ? 'text-neutral-300 hover:bg-white/[0.09] hover:text-white'
-                    : 'text-[#52525B] dark:text-[#A1A1AA] hover:bg-emerald-500/[0.08] dark:hover:bg-white/[0.08] hover:text-[#1ea952] dark:hover:text-[#93e454]'
+                    : 'text-[#52525B] dark:text-[#A1A1AA] hover:bg-amber-600/[0.08] dark:hover:bg-white/[0.08] hover:text-[#9c743d] dark:hover:text-[#d4b37a]'
                 }`}
                 title={b.key === 'buscar' ? 'Buscar (⌘K)' : b.label}
               >
                 <b.icon size={17} className="md:w-[15px] md:h-[15px]" />
                 <span className="truncate max-w-full leading-tight">{b.label}</span>
                 {!!b.count && (
-                  <span className={`hidden md:inline text-[10px] font-bold ${active ? 'opacity-80' : 'text-[#1ea952] dark:text-[#93e454]'}`}>
+                  <span className={`hidden md:inline text-[10px] font-bold ${active ? 'opacity-80' : 'text-[#9c743d] dark:text-[#d4b37a]'}`}>
                     {b.count}
                   </span>
                 )}
