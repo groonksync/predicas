@@ -53,6 +53,28 @@ export async function deleteLocalMedia(key: string): Promise<void> {
   }
 }
 
+export type VideoPlatform = 'youtube' | 'tiktok' | 'instagram' | 'facebook' | 'local' | 'web';
+
+export function detectVideoPlatform(url: string, isLocal?: boolean): VideoPlatform {
+  if (isLocal) return 'local';
+  const u = (url || '').toLowerCase();
+  if (u.includes('youtube.com') || u.includes('youtu.be')) return 'youtube';
+  if (u.includes('tiktok.com')) return 'tiktok';
+  if (u.includes('instagram.com')) return 'instagram';
+  if (u.includes('facebook.com') || u.includes('fb.watch')) return 'facebook';
+  return 'web';
+}
+
+export function isVerticalVideoUrl(url: string): boolean {
+  const u = (url || '').toLowerCase();
+  return (
+    u.includes('youtube.com/shorts/') ||
+    u.includes('tiktok.com') ||
+    u.includes('instagram.com/reel/') ||
+    u.includes('instagram.com/reels/')
+  );
+}
+
 export function getYouTubeId(url: string): string | null {
   try {
     if (!url) return null;
@@ -76,12 +98,58 @@ export function getYouTubeId(url: string): string | null {
 
 export function getYouTubeThumbnail(url: string): string | null {
   const id = getYouTubeId(url);
-  return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
+  return id ? `https://img.youtube.com/vi/${id}/maxresdefault.jpg` : null;
 }
 
 export function getYouTubeEmbedUrl(url: string): string | null {
   const id = getYouTubeId(url);
-  return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : null;
+  return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1` : null;
+}
+
+export function getTikTokId(url: string): string | null {
+  const match = url.match(/\/video\/(\d+)/);
+  return match ? match[1] : null;
+}
+
+export function getInstagramCode(url: string): string | null {
+  const match = url.match(/instagram\.com\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);
+  return match ? match[1] : null;
+}
+
+export function getVideoEmbedInfo(url: string): {
+  platform: VideoPlatform;
+  embedUrl: string | null;
+  vertical: boolean;
+} {
+  const platform = detectVideoPlatform(url);
+  const vertical = isVerticalVideoUrl(url);
+  if (platform === 'youtube') {
+    return { platform, embedUrl: getYouTubeEmbedUrl(url), vertical };
+  }
+  if (platform === 'tiktok') {
+    const id = getTikTokId(url);
+    return {
+      platform,
+      embedUrl: id ? `https://www.tiktok.com/embed/v2/${id}` : null,
+      vertical: true,
+    };
+  }
+  if (platform === 'instagram') {
+    const code = getInstagramCode(url);
+    return {
+      platform,
+      embedUrl: code ? `https://www.instagram.com/p/${code}/embed` : null,
+      vertical: true,
+    };
+  }
+  if (platform === 'facebook') {
+    return {
+      platform,
+      embedUrl: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&width=720`,
+      vertical,
+    };
+  }
+  return { platform, embedUrl: null, vertical };
 }
 
 // Captura un fotograma del video local como carátula (JPEG comprimido)

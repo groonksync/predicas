@@ -113,6 +113,7 @@ export const BigPreview: React.FC<{
 }> = ({ items, index, onIndexChange, onClose, initialTheme = 'dark' }) => {
   const [scale, setScale] = useState(100);
   const [previewTheme, setPreviewTheme] = useState<'light' | 'dark'>('dark');
+  const [showSlides, setShowSlides] = useState(true);
   const item = items[index];
 
   useEffect(() => {
@@ -234,25 +235,86 @@ export const BigPreview: React.FC<{
       </div>
 
       {items.length > 1 && (
-        <div className="flex items-center justify-center gap-3 pb-6 flex-shrink-0">
+        <div
+          className={`flex-shrink-0 px-4 sm:px-8 pb-[max(1rem,env(safe-area-inset-bottom,0px))] pt-2 flex flex-col items-center gap-2 border-t transition-colors ${
+            isLight ? 'bg-white/95 border-black/[0.06]' : 'bg-[#0A0A0A]/95 border-white/[0.06]'
+          }`}
+          onClick={e => e.stopPropagation()}
+        >
+          {/* Botón mostrar / ocultar cuadros de diapositivas */}
           <button
-            disabled={index === 0}
-            onClick={() => onIndexChange(index - 1)}
-            className={`flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold disabled:opacity-30 active:scale-95 whitespace-nowrap ${
-              isLight ? 'bg-white text-[#1C1C1E] shadow-sm' : 'bg-[#161616] text-white hover:bg-[#282830]'
+            type="button"
+            onClick={() => setShowSlides(s => !s)}
+            className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all ${
+              isLight
+                ? 'bg-[#F2F3F6] text-[#1C1C1E] hover:bg-[#E5E7EB]'
+                : 'bg-[#1A1A1F] text-neutral-300 hover:bg-[#25252C]'
             }`}
           >
-            <ChevronLeft size={16} /> Anterior
+            {showSlides ? 'Ocultar diapositivas' : `Mostrar diapositivas (${items.length})`}
           </button>
-          <button
-            disabled={index === items.length - 1}
-            onClick={() => onIndexChange(index + 1)}
-            className={`flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold disabled:opacity-30 active:scale-95 whitespace-nowrap ${
-              isLight ? 'bg-white text-[#1C1C1E] shadow-sm' : 'bg-[#161616] text-white hover:bg-[#282830]'
-            }`}
-          >
-            Siguiente <ChevronRight size={16} />
-          </button>
+
+          {/* Barra con Flecha Izquierda + Cuadros de Diapositivas + Flecha Derecha */}
+          <div className="w-full max-w-4xl flex items-center justify-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              disabled={index === 0}
+              onClick={() => onIndexChange(index - 1)}
+              className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 disabled:opacity-25 active:scale-90 transition-all ${
+                isLight ? 'bg-[#F2F3F6] text-[#1C1C1E] hover:bg-[#E5E7EB]' : 'bg-[#18181D] text-white hover:bg-[#27272E]'
+              }`}
+              title="Pasaje anterior"
+              aria-label="Anterior"
+            >
+              <ChevronLeft size={18} />
+            </button>
+
+            {showSlides ? (
+              <div className="flex-1 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto scrollbar-none py-1 px-1">
+                {items.map((it, i) => {
+                  const isAct = i === index;
+                  return (
+                    <button
+                      key={it.id}
+                      type="button"
+                      onClick={() => onIndexChange(i)}
+                      className={`px-3 py-2 rounded-xl border text-left transition-all active:scale-95 flex-shrink-0 min-w-[78px] max-w-[140px] ${
+                        isAct
+                          ? 'bg-[#99f6e4] border-[#5eead4] text-[#042f2e] shadow-md scale-[1.03]'
+                          : isLight
+                          ? 'bg-[#F6F7F9] border-black/[0.06] text-[#1C1C1E] hover:border-[#0d9488]/40'
+                          : 'bg-[#16161B] border-white/[0.08] text-neutral-300 hover:border-white/25'
+                      }`}
+                    >
+                      <div className="text-[9.5px] font-black uppercase tracking-wider opacity-75">
+                        #{i + 1}
+                      </div>
+                      <div className="text-[11px] font-bold truncate leading-tight mt-0.5">
+                        {it.title}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <span className="text-xs font-mono font-bold opacity-60 px-4">
+                {index + 1} / {items.length}
+              </span>
+            )}
+
+            <button
+              type="button"
+              disabled={index === items.length - 1}
+              onClick={() => onIndexChange(index + 1)}
+              className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 disabled:opacity-25 active:scale-90 transition-all ${
+                isLight ? 'bg-[#F2F3F6] text-[#1C1C1E] hover:bg-[#E5E7EB]' : 'bg-[#18181D] text-white hover:bg-[#27272E]'
+              }`}
+              title="Siguiente pasaje"
+              aria-label="Siguiente"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </div>
       )}
     </div>,
@@ -350,7 +412,7 @@ const UniversalSearch: React.FC<{
   ].filter(g => g.items.length > 0);
 
   return (
-    <div className="fixed inset-0 z-[75] bg-black/60 backdrop-blur-sm flex items-start justify-center pt-[10vh] px-4 font-sans" onClick={onClose}>
+    <div className="fixed inset-0 z-[75] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 font-sans" onClick={onClose}>
       <div
         className="w-full max-w-2xl bg-[#161616] rounded-3xl shadow-2xl overflow-hidden text-white animate-scaleIn"
         onClick={e => e.stopPropagation()}
@@ -530,16 +592,21 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
   return createPortal(
     <>
       {sheet && (
-        <>
-          <div className="fixed inset-0 z-[64] bg-black/30" onClick={() => setSheet(null)} />
-          <div className="fixed z-[65] left-1/2 -translate-x-1/2 bottom-[74px] md:bottom-24 w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-3xl bg-[#111111]/95 backdrop-blur-2xl rounded-3xl shadow-2xl text-white font-sans animate-scaleIn">
-            <div className="flex items-center justify-between px-5 py-4">
+        <div
+          className="fixed inset-0 z-[65] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setSheet(null)}
+        >
+          <div
+            className="w-full max-w-3xl bg-[#111111]/95 backdrop-blur-2xl border border-white/[0.08] rounded-3xl shadow-2xl text-white font-sans animate-scaleIn overflow-hidden"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.06]">
               <h3 className="text-sm font-bold">{sheetTitle[sheet]}</h3>
               <button onClick={() => setSheet(null)} className="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-white/[0.08]">
                 <X size={16} />
               </button>
             </div>
-            <div className="max-h-[55vh] overflow-y-auto px-4 pb-4">
+            <div className="max-h-[65vh] overflow-y-auto p-4">
               {sheet === 'citas' && renderList(verses, 'Aún no hay versículos en este sermón.')}
               {sheet === 'bosquejo' && renderList(points, 'El bosquejo está vacío.')}
               {sheet === 'notas' && renderList(notes, 'No hay notas todavía.')}
@@ -577,7 +644,7 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
               )}
             </div>
           </div>
-        </>
+        </div>
       )}
 
       {/* BARRA TIPO DOCK DEL IPHONE: solo en smartphone (en escritorio va arriba en la barra superior) */}

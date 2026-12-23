@@ -32,7 +32,8 @@ import {
   X,
   Calendar
 } from 'lucide-react';
-import { Study, BibleVerse, OutlinePoint } from '../types';
+import { Study, BibleVerse, OutlinePoint, OutlinePointVerse } from '../types';
+import { MultiNotesCard } from './MultiNotesCard';
 import { BigPreview, PreviewItem } from './QuickAccess';
 import { MarkdownRenderer } from './MarkdownRenderer';
 import { MediaGallery } from './MediaGallery';
@@ -156,6 +157,44 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
   // Punto del bosquejo en edición rápida
   const [editingPointId, setEditingPointId] = useState<string | null>(null);
+  const [pointVersePickerId, setPointVersePickerId] = useState<string | null>(null);
+  const [newPvRef, setNewPvRef] = useState('');
+  const [newPvText, setNewPvText] = useState('');
+
+  const handleAddVerseToPoint = (pointId: string, verse: BibleVerse) => {
+    const newEntry: OutlinePointVerse = {
+      ...verse,
+      id: `pv-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      used: false,
+    };
+    const nextPoints = study.outlinePoints.map(p =>
+      p.id === pointId ? { ...p, verses: [...(p.verses || []), newEntry] } : p
+    );
+    onUpdateStudy({ ...study, outlinePoints: nextPoints });
+  };
+
+  // Marca un versículo como leído/tachado y reordena: pendientes arriba, tachados abajo
+  const handleTogglePointVerseUsed = (pointId: string, verseId: string) => {
+    const nextPoints = study.outlinePoints.map(p => {
+      if (p.id !== pointId) return p;
+      const updated = (p.verses || []).map(v =>
+        v.id === verseId ? { ...v, used: !v.used } : v
+      );
+      const pending = updated.filter(v => !v.used);
+      const done = updated.filter(v => v.used);
+      return { ...p, verses: [...pending, ...done] };
+    });
+    onUpdateStudy({ ...study, outlinePoints: nextPoints });
+  };
+
+  const handleRemoveVerseFromPoint = (pointId: string, verseId: string) => {
+    const nextPoints = study.outlinePoints.map(p =>
+      p.id === pointId
+        ? { ...p, verses: (p.verses || []).filter(v => v.id !== verseId) }
+        : p
+    );
+    onUpdateStudy({ ...study, outlinePoints: nextPoints });
+  };
 
   // Item proyectado a pantalla completa gigante
   const [projectedItem, setProjectedItem] = useState<PreviewItem | null>(null);
@@ -510,119 +549,6 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             </div>
           )}
         </div>
-      </section>
-    );
-  };
-
-  // Panel de versículos complementarios en formato línea de tiempo numerada
-  const renderComplementPanel = () => {
-    const q = canvasQuery.trim().toLowerCase();
-    const visibleVerses = q
-      ? study.relatedVerses.filter(v =>
-          v.reference.toLowerCase().includes(q) ||
-          v.text.toLowerCase().includes(q) ||
-          (v.notes || '').toLowerCase().includes(q)
-        )
-      : study.relatedVerses;
-
-    return (
-      <section className="sn-card-lg p-5 sm:p-6 space-y-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="sn-eyebrow">Refuerzan el mensaje</p>
-            <h3 className="text-[16.5px] font-bold tracking-[-0.025em] text-[var(--sn-text-strong)] mt-0.5 flex flex-wrap items-center gap-2">
-              <span>Versículos complementarios</span>
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--sn-chip-bg)] text-[var(--sn-chip-ink)] border border-[var(--sn-chip-border)] tabular-nums">
-                {visibleVerses.length}
-              </span>
-            </h3>
-          </div>
-          <button
-            onClick={onOpenVerseModal}
-            className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e] hover:opacity-90 active:scale-90 transition-all shadow-xs flex-shrink-0"
-            title="Añadir versículo complementario"
-          >
-            <Plus size={17} />
-          </button>
-        </div>
-
-        {study.relatedVerses.length === 0 ? (
-          <button
-            onClick={onOpenVerseModal}
-            className="w-full py-7 rounded-[16px] bg-[var(--sn-surface-2)] border border-dashed border-[var(--sn-border-strong)] text-xs text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:border-[var(--sn-emerald)] transition-colors flex flex-col items-center gap-1.5"
-          >
-            <Plus size={16} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)]" />
-            <span>Añade versículos que complementen el pasaje principal</span>
-          </button>
-        ) : visibleVerses.length === 0 ? (
-          <div className="sn-tile py-6 text-center text-xs text-[var(--sn-muted)]">
-            Sin coincidencias para “{canvasQuery}”
-          </div>
-        ) : (
-          <ol className="relative space-y-2">
-            <span className="absolute left-[18px] top-5 bottom-5 w-px bg-[var(--sn-border-strong)]" />
-            {visibleVerses.map((verse, idx) => (
-              <li key={verse.id} className="group relative flex gap-3.5 p-2 -mx-2 rounded-2xl hover:bg-[#F6F7F9] dark:hover:bg-[#191919] transition-colors">
-                <span className="relative z-10 w-[28px] h-[28px] rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0 bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e] ring-4 ring-white dark:ring-[#111111]">
-                  {idx + 1}
-                </span>
-                <div className="min-w-0 flex-1 pb-0.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2 min-w-0">
-                      <span className="text-sm font-bold text-[var(--sn-text-strong)]">{verse.reference}</span>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-muted)]">{verse.version}</span>
-                    </div>
-                    <div className="flex items-center opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => handleCopyText(verse.text, verse.id)}
-                        className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
-                        title="Copiar texto"
-                      >
-                        {copiedVerseId === verse.id ? <Check size={13} className="text-[var(--sn-emerald)]" /> : <Copy size={13} />}
-                      </button>
-                      {verse.text && (
-                        <button
-                          type="button"
-                          onClick={() => setProjectedItem({
-                            id: verse.id,
-                            kind: 'verse',
-                            label: `Cita de Apoyo · ${verse.version}`,
-                            title: verse.reference,
-                            body: verse.text
-                          })}
-                          className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
-                          title="Proyectar a pantalla completa"
-                        >
-                          <Maximize2 size={13} />
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteRelatedVerse(verse.id)}
-                        className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-coral)]"
-                        title="Eliminar versículo"
-                      >
-                        <Trash2 size={13} />
-                      </button>
-                    </div>
-                  </div>
-                  <p
-                    className="mt-1 font-serif leading-relaxed text-[var(--sn-text)] select-text"
-                    style={{ fontSize: `calc(0.92rem * ${fontScale / 100})` }}
-                  >
-                    {verse.text}
-                  </p>
-                  {verse.notes && (
-                    <p className="mt-1.5 text-[11px] text-[var(--sn-muted)] leading-relaxed">
-                      <span className="font-bold text-[var(--sn-text-strong)]">Nota:</span> {verse.notes}
-                    </p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-        )}
       </section>
     );
   };
@@ -1141,6 +1067,167 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                       {point.content}
                     </p>
                   )}
+
+                  {/* Versículos complementarios asignados a este punto (tachado animado + auto-orden) */}
+                  <div className="pl-0 sm:pl-10 pt-2 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--sn-muted)]">
+                        Versículos de este punto {(point.verses || []).length > 0 ? `(${(point.verses || []).filter(v => !v.used).length} pendientes)` : ''}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPointVersePickerId(prev => (prev === point.id ? null : point.id));
+                          setNewPvRef('');
+                          setNewPvText('');
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-[#99f6e4]/35 text-[#042f2e] dark:bg-[#99f6e4]/15 dark:text-[#99f6e4] hover:bg-[#99f6e4]/55 transition-all active:scale-95"
+                      >
+                        <Plus size={11} />
+                        <span>Versículo</span>
+                      </button>
+                    </div>
+
+                    {/* Lista de versículos del punto con check y reordenamiento automático */}
+                    {(point.verses || []).length > 0 && (
+                      <div className="space-y-1.5">
+                        {(point.verses || []).map((pv) => (
+                          <div
+                            key={pv.id}
+                            className={`flex items-start gap-2.5 px-3 py-2 rounded-xl border transition-all duration-300 ${
+                              pv.used
+                                ? 'bg-black/[0.02] dark:bg-white/[0.02] border-transparent opacity-50 scale-[0.99]'
+                                : 'bg-[var(--sn-surface)] border-[var(--sn-border)] hover:border-[#0d9488]/45'
+                            }`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => handleTogglePointVerseUsed(point.id, pv.id)}
+                              className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 border transition-all duration-300 active:scale-90 ${
+                                pv.used
+                                  ? 'bg-[#0d9488] border-[#0d9488] text-white dark:bg-[#99f6e4] dark:border-[#99f6e4] dark:text-[#042f2e]'
+                                  : 'border-[var(--sn-border-strong)] hover:border-[#0d9488]'
+                              }`}
+                              title={pv.used ? 'Desmarcar' : 'Marcar como leído y pasar abajo'}
+                            >
+                              {pv.used && <Check size={11} />}
+                            </button>
+
+                            <div
+                              onClick={() => handleTogglePointVerseUsed(point.id, pv.id)}
+                              className="flex-1 min-w-0 cursor-pointer"
+                            >
+                              <div className={`flex items-center gap-1.5 flex-wrap transition-all duration-300 ${pv.used ? 'line-through' : ''}`}>
+                                <span className="text-xs font-bold text-[#c2410c] dark:text-[#fed7aa]">
+                                  {pv.reference}
+                                </span>
+                                <span className="text-[9.5px] font-semibold text-[var(--sn-dim)]">
+                                  {pv.version}
+                                </span>
+                              </div>
+                              {pv.text && (
+                                <p className={`text-xs font-serif text-[var(--sn-text)] leading-relaxed mt-0.5 transition-all duration-300 ${pv.used ? 'line-through' : ''}`}>
+                                  “{pv.text}”
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="flex items-center gap-0.5 flex-shrink-0">
+                              {pv.text && (
+                                <button
+                                  type="button"
+                                  onClick={() => setProjectedItem({
+                                    id: pv.id,
+                                    kind: 'verse',
+                                    label: `Punto ${point.number} · ${pv.version}`,
+                                    title: pv.reference,
+                                    body: pv.text,
+                                  })}
+                                  className="p-1 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]"
+                                  title="Proyectar"
+                                >
+                                  <Maximize2 size={12} />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveVerseFromPoint(point.id, pv.id)}
+                                className="p-1 rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-coral)]"
+                                title="Quitar del punto"
+                              >
+                                <Trash2 size={12} />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Selector rápido para asignar versículos a este punto */}
+                    {pointVersePickerId === point.id && (
+                      <div className="p-3 rounded-xl bg-[var(--sn-surface)] border border-[#0d9488]/30 space-y-2.5 animate-fadeIn">
+                        {study.relatedVerses.length > 0 && (
+                          <div className="space-y-1">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--sn-muted)] block">
+                              Desde citas del estudio
+                            </span>
+                            <div className="flex flex-wrap gap-1.5">
+                              {study.relatedVerses.map(rv => (
+                                <button
+                                  key={rv.id}
+                                  type="button"
+                                  onClick={() => handleAddVerseToPoint(point.id, rv)}
+                                  className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--sn-surface-2)] hover:bg-[#99f6e4]/40 text-[var(--sn-text-strong)] border border-[var(--sn-border)] transition-colors"
+                                >
+                                  + {rv.reference}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            if (!newPvRef.trim()) return;
+                            handleAddVerseToPoint(point.id, {
+                              id: `rv-${Date.now()}`,
+                              reference: newPvRef.trim(),
+                              text: newPvText.trim(),
+                              version: 'RVR1960',
+                            });
+                            setNewPvRef('');
+                            setNewPvText('');
+                          }}
+                          className="space-y-1.5"
+                        >
+                          <div className="flex gap-1.5">
+                            <input
+                              type="text"
+                              value={newPvRef}
+                              onChange={e => setNewPvRef(e.target.value)}
+                              placeholder="Cita (ej. Tito 3:5)"
+                              className="sn-input flex-1 px-2.5 py-1.5 text-xs"
+                              autoFocus
+                            />
+                            <button
+                              type="submit"
+                              className="sn-btn-primary px-3 py-1.5 text-[11px] whitespace-nowrap"
+                            >
+                              Añadir
+                            </button>
+                          </div>
+                          <input
+                            type="text"
+                            value={newPvText}
+                            onChange={e => setNewPvText(e.target.value)}
+                            placeholder="Texto del versículo (opcional)"
+                            className="sn-input w-full px-2.5 py-1.5 text-xs"
+                          />
+                        </form>
+                      </div>
+                    )}
+                  </div>
                 </>
               )}
             </div>
@@ -1425,9 +1512,15 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               {modules.pasaje && renderMainHero()}
               {modules.bosquejo && renderBosquejoSection()}
             </div>
-            {/* Columna de apoyo (Versículos complementarios + Notas exegéticas) */}
+            {/* Columna de apoyo (Módulo de Notas Múltiples + Notas exegéticas) */}
             <div className={`${isOutlineOpen ? '2xl:col-span-5' : 'xl:col-span-5'} space-y-5 min-w-0`}>
-              {modules.citas && renderComplementPanel()}
+              {modules.citas && (
+                <MultiNotesCard
+                  notes={study.customNotes || []}
+                  onChangeNotes={(customNotes) => onUpdateStudy({ ...study, customNotes })}
+                  fontScale={fontScale}
+                />
+              )}
               {modules.notas && renderNotasExegeticas()}
             </div>
           </div>

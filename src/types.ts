@@ -6,12 +6,24 @@ export interface BibleVerse {
   notes?: string;
 }
 
+export interface OutlinePointVerse extends BibleVerse {
+  used?: boolean;
+}
+
 export interface OutlinePoint {
   id: string;
   number: number;
   title: string;
   scriptureRef?: string;
   content: string;
+  verses?: OutlinePointVerse[];
+}
+
+export interface NoteItem {
+  id: string;
+  title: string;
+  content: string;
+  updatedAt: string;
 }
 
 export interface ResourceImage {
@@ -57,6 +69,7 @@ export interface Study {
   images: ResourceImage[];
   videos: ResourceVideo[];
   quickNotes: QuickNote[];
+  customNotes?: NoteItem[];
   isArchived?: boolean;
 }
 

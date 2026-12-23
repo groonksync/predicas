@@ -19,6 +19,7 @@ import {
   ZoomIn,
   ZoomOut,
   Download,
+  ExternalLink,
 } from 'lucide-react';
 import { ResourceImage, ResourceVideo } from '../types';
 import {
@@ -27,8 +28,43 @@ import {
   deleteLocalMedia,
   captureVideoThumbnail,
   getYouTubeThumbnail,
-  getYouTubeEmbedUrl,
+  getVideoEmbedInfo,
+  detectVideoPlatform,
+  VideoPlatform,
 } from '../utils/localMediaStore';
+
+const PLATFORM_META: Record<VideoPlatform, { label: string; bg: string; badge: string }> = {
+  youtube: {
+    label: 'YouTube',
+    bg: 'from-[#1f0a0a] via-[#121214] to-[#080809]',
+    badge: 'bg-red-600/85 text-white',
+  },
+  tiktok: {
+    label: 'TikTok',
+    bg: 'from-[#0b1f22] via-[#111114] to-[#230b14]',
+    badge: 'bg-black/80 text-[#5eead4] border border-[#5eead4]/30',
+  },
+  instagram: {
+    label: 'Instagram',
+    bg: 'from-[#281124] via-[#1b1121] to-[#2c1a0e]',
+    badge: 'bg-gradient-to-r from-[#d946ef]/85 to-[#f97316]/85 text-white',
+  },
+  facebook: {
+    label: 'Facebook',
+    bg: 'from-[#0c1d3d] via-[#101622] to-[#090c12]',
+    badge: 'bg-blue-600/85 text-white',
+  },
+  local: {
+    label: 'Local · Equipo',
+    bg: 'from-[#0e2d2b] via-[#131d21] to-[#09090b]',
+    badge: 'bg-black/75 text-[#99f6e4]',
+  },
+  web: {
+    label: 'Video web',
+    bg: 'from-[#171719] to-[#080809]',
+    badge: 'bg-black/75 text-white/90',
+  },
+};
 
 interface MediaGalleryProps {
   images: ResourceImage[];
@@ -62,7 +98,13 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
   // Visor en pantalla completa (imagen o video)
   const [lightboxImageIndex, setLightboxImageIndex] = useState<number | null>(null);
   const [lightboxZoom, setLightboxZoom] = useState(100);
-  const [activeVideo, setActiveVideo] = useState<{ video: ResourceVideo; playUrl: string } | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{
+    video: ResourceVideo;
+    playUrl: string;
+    platform: VideoPlatform;
+    vertical: boolean;
+    isEmbed: boolean;
+  } | null>(null);
 
   const imageFileInputRef = useRef<HTMLInputElement>(null);
   const videoFileInputRef = useRef<HTMLInputElement>(null);
@@ -272,12 +314,18 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
         createdUrlsRef.current.push(url);
         setLocalUrls(prev => ({ ...prev, [vid.localKey!]: url }));
       }
-      setActiveVideo({ video: vid, playUrl: url });
+      setActiveVideo({ video: vid, playUrl: url, platform: 'local', vertical: false, isEmbed: false });
       return;
     }
 
-    const embed = getYouTubeEmbedUrl(vid.url);
-    setActiveVideo({ video: vid, playUrl: embed || vid.url });
+    const info = getVideoEmbedInfo(vid.url);
+    setActiveVideo({
+      video: vid,
+      playUrl: info.embedUrl || vid.url,
+      platform: info.platform,
+      vertical: info.vertical,
+      isEmbed: Boolean(info.embedUrl),
+    });
   };
 
   const activeLightboxImg = lightboxImageIndex !== null ? images[lightboxImageIndex] : null;
@@ -286,7 +334,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
   return (
     <section className="sn-card-lg overflow-hidden transition-all duration-200">
       {/* Cabecera interactiva con acciones directas */}
-      <div className="px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-5 sm:px-7 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
@@ -670,42 +718,48 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
               <p className="sn-eyebrow">
                 Videos ({videos.length}) · Toca la carátula para reproducir en grande
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
                 {videos.map((vid) => {
-                  const cover = vid.thumbnail || getYouTubeThumbnail(vid.url);
+                  const platform = detectVideoPlatform(vid.url, vid.isLocal);
+                  const meta = PLATFORM_META[platform];
+                  const cover = vid.thumbnail || (platform === 'youtube' ? getYouTubeThumbnail(vid.url) : null);
                   return (
                     <div
                       key={vid.id}
                       onClick={() => handleOpenVideo(vid)}
-                      className="group relative rounded-[18px] overflow-hidden bg-[var(--sn-surface)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] cursor-pointer transition-all hover:-translate-y-[1px]"
+                      className="group relative rounded-[18px] overflow-hidden bg-[var(--sn-surface)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] cursor-pointer transition-all hover:-translate-y-[1px] flex flex-col"
                     >
-                      <div className="relative aspect-video bg-[#080809] overflow-hidden">
+                      <div className={`relative aspect-video bg-gradient-to-br ${meta.bg} overflow-hidden flex-shrink-0`}>
                         {cover ? (
                           <img
                             src={cover}
                             alt={vid.title}
+                            onError={(e) => {
+                              // Fallback from maxresdefault to hqdefault for older YouTube videos
+                              const img = e.currentTarget;
+                              if (img.src.includes('maxresdefault.jpg')) {
+                                img.src = img.src.replace('maxresdefault.jpg', 'hqdefault.jpg');
+                              }
+                            }}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                         ) : (
-                          <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-white/35 bg-gradient-to-br from-[#171719] to-[#080809]">
-                            <Film size={28} />
-                            <span className="text-[10px] font-semibold uppercase tracking-wider">Video</span>
+                          <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-white/75 p-4 text-center">
+                            <Film size={26} className="opacity-70" />
+                            <span className="text-[11px] font-bold tracking-wider uppercase opacity-90">{meta.label}</span>
+                            <span className="text-[11px] font-medium text-white/55 line-clamp-1 max-w-[85%]">{vid.title}</span>
                           </div>
                         )}
 
-                        <div className="absolute inset-0 bg-black/30 group-hover:bg-black/45 transition-colors flex items-center justify-center">
+                        <div className="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors flex items-center justify-center">
                           <div className="w-12 h-12 rounded-full bg-[#99f6e4] text-[#042f2e] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
                             <Play size={18} className="ml-0.5 fill-[#042f2e]" />
                           </div>
                         </div>
 
                         <div className="absolute top-2.5 left-2.5">
-                          <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md ${
-                            vid.isLocal
-                              ? 'bg-black/75 text-[#99f6e4]'
-                              : 'bg-black/75 text-white/90'
-                          }`}>
-                            {vid.isLocal ? 'Local · Equipo' : 'YouTube / Web'}
+                          <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md ${meta.badge}`}>
+                            {meta.label}
                           </span>
                         </div>
 
@@ -722,7 +776,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                         </button>
                       </div>
 
-                      <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[var(--sn-surface)]">
+                      <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[var(--sn-surface)] mt-auto">
                         <span className="text-xs font-bold text-[var(--sn-text-strong)] truncate">
                           {vid.title}
                         </span>
@@ -859,27 +913,45 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
             <div className="flex items-center gap-2.5 min-w-0">
               <Film size={15} className="text-[#99f6e4] flex-shrink-0" />
               <span className="text-xs sm:text-sm font-bold truncate">{activeVideo.video.title}</span>
-              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#99f6e4]/15 text-[#99f6e4] border border-[#99f6e4]/30 flex-shrink-0">
-                {activeVideo.video.isLocal ? 'Reproducción local' : 'Video web'}
+              <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full flex-shrink-0 ${PLATFORM_META[activeVideo.platform].badge}`}>
+                {PLATFORM_META[activeVideo.platform].label}
               </span>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setActiveVideo(null)}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#99f6e4] text-[#042f2e] hover:bg-[#5eead4] active:scale-95 transition-all"
-            >
-              <X size={14} />
-              <span>Cerrar</span>
-            </button>
+            <div className="flex items-center gap-2">
+              {!activeVideo.video.isLocal && activeVideo.video.url && (
+                <a
+                  href={activeVideo.video.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-[#171719] border border-[#2c2c31] hover:border-[#99f6e4] text-white/85 hover:text-white transition-colors"
+                  title="Abrir enlace original"
+                >
+                  <ExternalLink size={13} />
+                  <span>Abrir original</span>
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => setActiveVideo(null)}
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#99f6e4] text-[#042f2e] hover:bg-[#5eead4] active:scale-95 transition-all"
+              >
+                <X size={14} />
+                <span>Cerrar</span>
+              </button>
+            </div>
           </div>
 
-          <div className="flex-1 flex items-center justify-center p-4 sm:p-10">
+          <div className="flex-1 flex items-center justify-center p-4 sm:p-8 overflow-auto">
             <div
-              className="w-full max-w-6xl aspect-video rounded-[20px] overflow-hidden bg-[#111113] shadow-2xl border border-[#202023]"
+              className={`w-full rounded-[22px] overflow-hidden bg-[#111113] shadow-2xl border border-[#26262b] ${
+                activeVideo.vertical
+                  ? 'max-w-[400px] h-[78vh]'
+                  : 'max-w-6xl aspect-video'
+              }`}
               onClick={(e) => e.stopPropagation()}
             >
-              {activeVideo.video.isLocal || !activeVideo.playUrl.includes('youtube') ? (
+              {activeVideo.video.isLocal || !activeVideo.isEmbed ? (
                 <video
                   src={activeVideo.playUrl}
                   controls
@@ -891,8 +963,8 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                 <iframe
                   src={activeVideo.playUrl}
                   title={activeVideo.video.title}
-                  className="w-full h-full"
-                  allow="autoplay; fullscreen; picture-in-picture"
+                  className="w-full h-full bg-black"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
                   allowFullScreen
                 />
               )}
