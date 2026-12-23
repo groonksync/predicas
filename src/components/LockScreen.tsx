@@ -103,7 +103,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({
               : 'bg-[#111113] border-[#202023] text-[#E4E4E7]'
           }`}
         >
-          <ShieldCheck size={14} className="text-[#9c743d] dark:text-[#e2c799]" />
+          <ShieldCheck size={14} className="text-[#4f46e5] dark:text-[#c7d2fe]" />
           <span>Acceso privado · Prédicas</span>
         </div>
 
@@ -153,8 +153,8 @@ export const LockScreen: React.FC<LockScreenProps> = ({
               <div
                 className={`w-12 h-12 rounded-[14px] flex items-center justify-center border ${
                   isLight
-                    ? 'bg-lime-50 border-lime-200 text-[#9c743d]'
-                    : 'bg-[#121922] border-[#e2c799]/30 text-[#F8FAFC]'
+                    ? 'bg-lime-50 border-lime-200 text-[#4f46e5]'
+                    : 'bg-[#121922] border-[#c7d2fe]/30 text-[#F8FAFC]'
                 }`}
               >
                 <BibleBrandIcon size={24} />
@@ -162,8 +162,8 @@ export const LockScreen: React.FC<LockScreenProps> = ({
               <span
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase ${
                   isLight
-                    ? 'bg-lime-50 text-[#9c743d] border border-lime-200'
-                    : 'bg-[#e2c799]/12 text-[#e2c799] border border-[#e2c799]/25'
+                    ? 'bg-lime-50 text-[#4f46e5] border border-lime-200'
+                    : 'bg-[#c7d2fe]/12 text-[#c7d2fe] border border-[#c7d2fe]/25'
                 }`}
               >
                 <Lock size={11} />
@@ -199,7 +199,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({
                     key={i}
                     className={`w-3.5 h-3.5 rounded-full transition-all duration-150 ${
                       filled
-                        ? 'bg-[#9c743d] dark:bg-[#e2c799] scale-110 shadow-[0_0_12px_rgba(226,199,153,0.5)]'
+                        ? 'bg-[#4f46e5] dark:bg-[#c7d2fe] scale-110 shadow-[0_0_12px_rgba(199,210,254,0.5)]'
                         : isLight
                           ? 'bg-[#E2E8F0]'
                           : 'bg-[#242429]'
@@ -244,7 +244,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({
                   className={`h-13 rounded-2xl text-lg font-bold border transition-all active:scale-95 ${
                     isLight
                       ? 'bg-[#F8FAFC] hover:bg-lime-50 border-[#E2E8F0] hover:border-lime-300 text-[#0F172A]'
-                      : 'bg-[#17171B] hover:bg-[#1E2530] border-[#232329] hover:border-[#e2c799]/40 text-white'
+                      : 'bg-[#17171B] hover:bg-[#1E2530] border-[#232329] hover:border-[#c7d2fe]/40 text-white'
                   }`}
                 >
                   {k}
@@ -276,8 +276,8 @@ export const LockScreen: React.FC<LockScreenProps> = ({
             <span
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${
                 isLight
-                  ? 'bg-lime-50 text-[#9c743d] border border-lime-200'
-                  : 'bg-[#e2c799]/12 text-[#e2c799] border border-[#e2c799]/25'
+                  ? 'bg-lime-50 text-[#4f46e5] border border-lime-200'
+                  : 'bg-[#c7d2fe]/12 text-[#c7d2fe] border border-[#c7d2fe]/25'
               }`}
             >
               <Sparkles size={11} />
@@ -296,7 +296,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({
                 : 'bg-gradient-to-br from-[#111923] via-[#111317] to-[#121922] border-[#1E293B]'
             }`}
           >
-            <div className="w-16 h-16 rounded-2xl bg-[#9c743d]/12 dark:bg-[#e2c799]/15 border border-[#9c743d]/25 dark:border-[#e2c799]/30 flex items-center justify-center text-[#9c743d] dark:text-[#F8FAFC] mb-3 shadow-lg">
+            <div className="w-16 h-16 rounded-2xl bg-[#4f46e5]/12 dark:bg-[#c7d2fe]/15 border border-[#4f46e5]/25 dark:border-[#c7d2fe]/30 flex items-center justify-center text-[#4f46e5] dark:text-[#F8FAFC] mb-3 shadow-lg">
               <BibleBrandIcon size={34} />
             </div>
             <h2 className="text-lg font-extrabold tracking-tight">
@@ -313,7 +313,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({
                 isLight ? 'bg-[#F8FAFC] border-[#E5E9F0]' : 'bg-[#151820] border-[#222733]'
               }`}
             >
-              <div className="w-8 h-8 rounded-[10px] bg-[#9c743d]/12 dark:bg-[#e2c799]/15 text-[#9c743d] dark:text-[#e2c799] flex items-center justify-center flex-shrink-0">
+              <div className="w-8 h-8 rounded-[10px] bg-[#4f46e5]/12 dark:bg-[#c7d2fe]/15 text-[#4f46e5] dark:text-[#c7d2fe] flex items-center justify-center flex-shrink-0">
                 <BookOpen size={15} />
               </div>
               <div className="min-w-0">
@@ -329,7 +329,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({
                 isLight ? 'bg-[#F8FAFC] border-[#E5E9F0]' : 'bg-[#151820] border-[#222733]'
               }`}
             >
-              <div className="w-8 h-8 rounded-[10px] bg-[#9c743d]/12 dark:bg-[#e2c799]/15 text-[#9c743d] dark:text-[#e2c799] flex items-center justify-center flex-shrink-0">
+              <div className="w-8 h-8 rounded-[10px] bg-[#4f46e5]/12 dark:bg-[#c7d2fe]/15 text-[#4f46e5] dark:text-[#c7d2fe] flex items-center justify-center flex-shrink-0">
                 <Clock size={15} />
               </div>
               <div className="min-w-0">
