@@ -379,20 +379,20 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const renderMainHero = () => {
     const v = study.mainVerse;
     return (
-      <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#f0fdfa] via-[#ffffff] to-[#fff7ed] dark:from-[#0f2221] dark:via-[#121618] dark:to-[#221712] border border-[#0d9488]/22 dark:border-[#99f6e4]/22 text-[#0f172a] dark:text-white p-6 sm:p-8 shadow-sm dark:shadow-xl">
-        <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#fed7aa]/30 dark:bg-[#ea580c]/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#99f6e4]/30 dark:bg-[#0d9488]/10 blur-3xl" />
+      <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#0e2d2b] via-[#131d21] to-[#2c1c16] border border-[#5eead4]/22 text-white p-6 sm:p-8 shadow-xl">
+        <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#fb923c]/12 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#5eead4]/12 blur-3xl" />
 
         <div className="relative space-y-5">
           {/* Cabecera: etiqueta, referencia y acciones */}
           <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-[#fed7aa] text-[#431407] dark:bg-[#fed7aa]/18 dark:text-[#fed7aa] dark:border dark:border-[#fed7aa]/35">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-[#fed7aa] text-[#431407] shadow-xs">
                   <BookOpen size={11} />
                   Pasaje principal
                 </span>
-                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#99f6e4]/45 text-[#042f2e] dark:bg-[#99f6e4]/15 dark:text-[#99f6e4]">
+                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#99f6e4]/18 text-[#99f6e4] border border-[#99f6e4]/25">
                   {v.version}
                 </span>
               </div>
@@ -401,7 +401,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               </h2>
             </div>
 
-            <div className="flex items-center gap-0.5 sm:gap-1 flex-shrink-0 p-1 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08]">
+            <div className="flex items-center gap-0.5 sm:gap-1 flex-shrink-0 p-1 rounded-full bg-white/[0.08] border border-white/[0.12] text-white">
               <button
                 type="button"
                 onClick={() => setShowChapterContext(!showChapterContext)}
@@ -453,7 +453,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
           {/* Texto bíblico escalable */}
           <div className="flex gap-4">
-            <span className="w-1 rounded-full bg-[#ea580c] dark:bg-[#fed7aa]/90 flex-shrink-0" />
+            <span className="w-1 rounded-full bg-[#fed7aa] flex-shrink-0" />
             <p
               className="font-serif leading-[1.6] select-text"
               style={{ fontSize: `calc(1.3rem * ${fontScale / 100})` }}
