@@ -379,9 +379,9 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const renderMainHero = () => {
     const v = study.mainVerse;
     return (
-      <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#0e2d2b] via-[#131d21] to-[#2c1c16] border border-[#5eead4]/22 text-white p-6 sm:p-8 shadow-xl">
-        <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#fb923c]/12 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#5eead4]/12 blur-3xl" />
+      <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#0f514b] via-[#162d36] to-[#6a3418] border border-[#5eead4]/30 text-white p-6 sm:p-8 shadow-xl">
+        <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#fb923c]/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#5eead4]/22 blur-3xl" />
 
         <div className="relative space-y-5">
           {/* Cabecera: etiqueta, referencia y acciones */}

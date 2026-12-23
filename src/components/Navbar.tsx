@@ -14,7 +14,6 @@ import {
   Search,
   Sparkles,
   Calendar,
-  ChevronRight,
   Lock,
   ShieldCheck,
   Home,
@@ -111,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="bg-white/95 dark:bg-[#0B0B0D]/95 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.07] pt-[max(0.5rem,env(safe-area-inset-top,0px))] pb-2 sm:py-3 px-3 sm:px-6 lg:px-8 min-h-[3.5rem] sm:min-h-[4rem] flex items-center justify-between gap-2 z-30 select-none font-sans flex-shrink-0 transition-colors duration-200">
+      <header className="relative bg-white/95 dark:bg-[#0B0B0D]/95 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.07] pt-[max(0.5rem,env(safe-area-inset-top,0px))] pb-2 sm:py-3 px-3 sm:px-6 lg:px-8 min-h-[3.5rem] sm:min-h-[4rem] flex items-center justify-between gap-2 z-30 select-none font-sans flex-shrink-0 transition-colors duration-200">
         
         {/* Izquierda: Inicio, Icono limpio de Biblia, Biblioteca y Creación Directa */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
@@ -153,21 +152,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Plus size={15} className="text-[#0d9488] dark:text-[#99f6e4]" />
             <span className="hidden sm:inline">Nueva Prédica</span>
           </button>
-
-          {/* Indicador del estudio activo */}
-          {activeStudyTitle && (
-            <div className="hidden lg:flex items-center gap-2 pl-1 text-xs text-[#8E8E93] font-medium truncate max-w-[280px] xl:max-w-[380px]">
-              <ChevronRight size={13} className="opacity-50 flex-shrink-0" />
-              <span className="truncate text-[#0F172A]/80 dark:text-neutral-300 font-semibold">
-                {activeStudyTitle}
-              </span>
-            </div>
-          )}
         </div>
 
-        {/* Centro (Solo Escritorio): Menú de herramientas subido arriba */}
+        {/* Centro (Solo Escritorio): Menú de herramientas siempre centrado */}
         {activeView === 'studio' && activeStudyTitle && onQuickAction && (
-          <nav className="hidden md:flex items-center p-1 rounded-full bg-[#F2F4F7] dark:bg-[#141417] border border-black/[0.05] dark:border-white/[0.07] gap-0.5 flex-shrink-0">
+          <nav className="hidden md:flex md:absolute md:left-1/2 md:-translate-x-1/2 items-center p-1 rounded-full bg-[#F2F4F7] dark:bg-[#141417] border border-black/[0.05] dark:border-white/[0.07] gap-0.5 flex-shrink-0">
             {([
               { key: 'buscar', label: 'Buscar', icon: Search },
               { key: 'pasaje', label: 'Pasaje', icon: BookOpen },
