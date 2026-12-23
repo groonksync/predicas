@@ -8,7 +8,7 @@ import { VerseModal } from './components/VerseModal';
 import { ImageModal } from './components/ImageModal';
 import { CreateStudyModal } from './components/CreateStudyModal';
 import { PrintPreviewModal } from './components/PrintPreviewModal';
-import { QuickAccess } from './components/QuickAccess';
+import { QuickAccess, QuickActionKey } from './components/QuickAccess';
 import { LockScreen } from './components/LockScreen';
 import { HomeView } from './components/HomeView';
 import { INITIAL_TOPICS, INITIAL_STUDIES } from './data/initialData';
@@ -21,11 +21,9 @@ export const App: React.FC = () => {
     return saved === 'light' ? 'light' : 'dark';
   });
 
-  const CLEAN_VERSION = 'v3_empty_clean';
-  if (typeof window !== 'undefined' && localStorage.getItem('study_platform_version') !== CLEAN_VERSION) {
-    localStorage.setItem('study_platform_version', CLEAN_VERSION);
-    localStorage.removeItem('study_data_map');
-    localStorage.removeItem('study_active_study');
+  // Conserva siempre las prédicas guardadas localmente en este navegador
+  if (typeof window !== 'undefined' && !localStorage.getItem('study_platform_version')) {
+    localStorage.setItem('study_platform_version', 'v3_empty_clean');
   }
 
   const [topics, setTopics] = useState<Topic[]>(() => {
@@ -58,6 +56,7 @@ export const App: React.FC = () => {
     const saved = localStorage.getItem('predicas_view_simple');
     return saved === 'studio' ? 'studio' : 'home';
   });
+  const [quickAction, setQuickAction] = useState<{ key: QuickActionKey; seq: number } | null>(null);
 
   useEffect(() => {
     localStorage.setItem('predicas_view_simple', activeView);
@@ -447,6 +446,7 @@ export const App: React.FC = () => {
         onConfigureLock={() => setIsSettingUpLock(true)}
         activeView={activeView}
         onChangeView={setActiveView}
+        onQuickAction={(key) => setQuickAction({ key, seq: Date.now() })}
       />
 
       <div className="flex-1 flex overflow-hidden">
@@ -566,6 +566,7 @@ export const App: React.FC = () => {
           onAddVerse={handleAddVerseToCurrentStudy}
           variant="normal"
           onOpenNotesPanel={() => setIsOutlineOpen(true)}
+          triggerAction={quickAction}
         />
       )}
 

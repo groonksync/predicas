@@ -17,11 +17,16 @@ import {
   ChevronRight,
   Lock,
   ShieldCheck,
-  Home
+  Home,
+  Bookmark,
+  ListOrdered,
+  StickyNote,
+  BookMarked
 } from 'lucide-react';
 import { Topic, Study } from '../types';
 import { getDateInfo } from '../utils/dateInfo';
 import { BibleBrandIcon } from './BibleBrandIcon';
+import { QuickActionKey } from './QuickAccess';
 
 interface NavbarProps {
   topics: Topic[];
@@ -47,6 +52,7 @@ interface NavbarProps {
   onConfigureLock?: () => void;
   activeView?: 'home' | 'studio';
   onChangeView?: (view: 'home' | 'studio') => void;
+  onQuickAction?: (key: QuickActionKey) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -73,6 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onConfigureLock,
   activeView = 'studio',
   onChangeView,
+  onQuickAction,
 }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isAddingTopic, setIsAddingTopic] = useState(false);
@@ -112,15 +119,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onChangeView(activeView === 'home' ? 'studio' : 'home')}
-              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-2xl text-xs font-bold border transition-all duration-200 active:scale-95 whitespace-nowrap flex-shrink-0 ${
+              className={`w-9 h-9 rounded-2xl flex items-center justify-center border transition-all duration-200 active:scale-95 flex-shrink-0 ${
                 activeView === 'home'
                   ? 'bg-[#163a1c] text-white border-[#163a1c] dark:bg-[#a5ec6d] dark:text-[#0d2210] dark:border-[#a5ec6d]'
                   : 'bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border-black/[0.04] dark:border-white/[0.06]'
               }`}
               title={activeView === 'home' ? 'Volver al estudio actual' : 'Ir al panel de Inicio'}
+              aria-label="Inicio"
             >
-              <Home size={14} />
-              <span className="hidden sm:inline">Inicio</span>
+              <Home size={15} />
             </button>
           )}
           <button
@@ -158,45 +165,43 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
         </div>
 
-        {/* Derecha: Tema, Bloqueo, Imprimir y Modo Prédica Celestial */}
+        {/* Centro (Solo Escritorio): Menú de herramientas subido arriba */}
+        {activeView === 'studio' && activeStudyTitle && onQuickAction && (
+          <nav className="hidden md:flex items-center p-1 rounded-full bg-[#F2F4F7] dark:bg-[#141417] border border-black/[0.05] dark:border-white/[0.07] gap-0.5 flex-shrink-0">
+            {([
+              { key: 'buscar', label: 'Buscar', icon: Search },
+              { key: 'pasaje', label: 'Pasaje', icon: BookOpen },
+              { key: 'citas', label: 'Citas', icon: Bookmark },
+              { key: 'bosquejo', label: 'Bosquejo', icon: ListOrdered },
+              { key: 'notas', label: 'Notas', icon: StickyNote },
+              { key: 'biblia', label: 'Biblia', icon: BookMarked },
+            ] as const).map(item => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => onQuickAction(item.key)}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#52525B] dark:text-[#A1A1AA] hover:text-[#163a1c] dark:hover:text-[#0d2210] hover:bg-[#a5ec6d]/85 transition-all active:scale-95 whitespace-nowrap"
+                title={item.key === 'buscar' ? 'Buscar (⌘K)' : item.label}
+              >
+                <item.icon size={13} />
+                <span className="hidden lg:inline">{item.label}</span>
+              </button>
+            ))}
+          </nav>
+        )}
+
+        {/* Derecha: Tema (solo icono), Bloqueo, Imprimir y Modo Prédica */}
         <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-          {/* Toggle rápido de tema en móvil */}
+          {/* Toggle rápido de tema (solo icono en móvil y escritorio) */}
           <button
             type="button"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="sm:hidden w-9 h-9 rounded-2xl bg-[#F2F4F7] dark:bg-[#141417] border border-black/[0.04] dark:border-white/[0.06] text-[#0F172A] dark:text-white flex items-center justify-center active:scale-95"
+            className="w-9 h-9 rounded-2xl bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] border border-black/[0.04] dark:border-white/[0.06] text-[#0F172A] dark:text-white flex items-center justify-center transition-all active:scale-95"
             title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+            aria-label={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
           >
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
           </button>
-
-          {/* Selector de Modo Claro / Oscuro en escritorio/tablet */}
-          <div className="hidden sm:flex items-center bg-[#F2F4F7] dark:bg-[#141417] border border-black/[0.04] dark:border-white/[0.06] p-1 rounded-2xl text-xs font-medium">
-            <button
-              onClick={() => setTheme('light')}
-              className={`px-3 py-1.5 rounded-xl transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
-                theme === 'light'
-                  ? 'bg-white text-[#0F172A] shadow-xs font-bold'
-                  : 'text-[#8E8E93] hover:text-[#0F172A] dark:hover:text-white'
-              }`}
-              title="Modo Claro"
-            >
-              <Sun size={13} />
-              <span>Claro</span>
-            </button>
-            <button
-              onClick={() => setTheme('dark')}
-              className={`px-3 py-1.5 rounded-xl transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
-                theme === 'dark'
-                  ? 'bg-[#222227] text-white shadow-xs font-bold'
-                  : 'text-[#8E8E93] hover:text-[#0F172A] dark:hover:text-white'
-              }`}
-              title="Modo Oscuro"
-            >
-              <Moon size={13} />
-              <span>Oscuro</span>
-            </button>
-          </div>
 
           {/* Botón de Bloqueo Privado (PIN) */}
           {onLockApp && (

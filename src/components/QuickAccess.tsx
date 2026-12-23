@@ -35,11 +35,14 @@ export interface PreviewItem {
 
 type SheetKind = 'citas' | 'bosquejo' | 'notas' | 'biblia' | null;
 
+export type QuickActionKey = 'buscar' | 'pasaje' | 'citas' | 'bosquejo' | 'notas' | 'biblia';
+
 interface QuickAccessProps {
   study: Study;
   onAddVerse?: (verse: BibleVerse) => void;
   variant?: 'normal' | 'pulpit';
   onOpenNotesPanel?: () => void;
+  triggerAction?: { key: QuickActionKey; seq: number } | null;
 }
 
 const norm = (s: string) =>
@@ -416,7 +419,7 @@ const UniversalSearch: React.FC<{
   );
 };
 
-export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, variant = 'normal', onOpenNotesPanel }) => {
+export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, variant = 'normal', onOpenNotesPanel, triggerAction }) => {
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [preview, setPreview] = useState<{ items: PreviewItem[]; index: number } | null>(null);
@@ -488,6 +491,12 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
       setSheet(prev => (prev === key ? null : (key as SheetKind)));
     }
   };
+
+  useEffect(() => {
+    if (!triggerAction) return;
+    onDock(triggerAction.key);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [triggerAction?.seq]);
 
   const sheetTitle: Record<Exclude<SheetKind, null>, string> = {
     citas: 'Versículos del sermón',
@@ -571,10 +580,10 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
         </>
       )}
 
-      {/* BARRA TIPO DOCK DEL IPHONE: Cápsula flotante translúcida con safe-area en móvil y escritorio */}
+      {/* BARRA TIPO DOCK DEL IPHONE: solo en smartphone (en escritorio va arriba en la barra superior) */}
       {!preview && (
         <nav
-          className={`no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-[max(0.75rem,env(safe-area-inset-bottom))] w-[calc(100%-1.25rem)] max-w-[430px] md:w-auto md:max-w-none grid grid-cols-6 md:flex md:items-center gap-1 p-1.5 rounded-[28px] md:rounded-full backdrop-blur-2xl border shadow-[0_12px_36px_rgba(0,0,0,0.18)] dark:shadow-[0_14px_42px_rgba(0,0,0,0.68)] font-sans transition-all ${
+          className={`md:hidden no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-[max(0.75rem,env(safe-area-inset-bottom))] w-[calc(100%-1.25rem)] max-w-[430px] grid grid-cols-6 gap-1 p-1.5 rounded-[28px] backdrop-blur-2xl border shadow-[0_12px_36px_rgba(0,0,0,0.18)] dark:shadow-[0_14px_42px_rgba(0,0,0,0.68)] font-sans transition-all ${
             variant === 'pulpit'
               ? 'bg-[#121418]/85 border-white/[0.12]'
               : 'bg-white/82 border-black/[0.08] dark:bg-[#121418]/85 dark:border-white/[0.12]'

@@ -17,11 +17,23 @@ import {
   Copy,
   BookOpen,
   Lightbulb,
-  Target
+  Target,
+  Calendar as CalendarIcon,
+  Bell,
+  BellRing
 } from 'lucide-react';
 import { Study, OutlinePoint, QuickNote, BibleVerse } from '../types';
+import { getDateInfo } from '../utils/dateInfo';
 import { MarkdownRenderer } from './MarkdownRenderer';
 import { SmartNotesEditor } from './SmartNotesEditor';
+
+interface PanelReminder {
+  id: string;
+  date: string; // YYYY-MM-DD
+  daysBefore: number;
+  note: string;
+  dismissed?: boolean;
+}
 
 interface RightNotesPanelProps {
   study: Study;
@@ -31,7 +43,19 @@ interface RightNotesPanelProps {
   onOpenVerseModal?: () => void;
 }
 
+type PanelMode = 'taller' | 'calendario';
 type PanelTab = 'notas' | 'bosquejo' | 'avisos';
+
+const WEEKDAYS_SHORT = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+const LEAD_OPTS = [
+  { value: 0, label: 'El mismo día' },
+  { value: 1, label: '1 día antes' },
+  { value: 3, label: '3 días antes' },
+  { value: 7, label: '1 semana antes' },
+  { value: 14, label: '2 semanas antes' },
+];
+const toIso = (y: number, m: number, d: number) =>
+  `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 
 export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
   study,
@@ -40,10 +64,61 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
   onToggle,
   onOpenVerseModal,
 }) => {
+  const [panelMode, setPanelMode] = useState<PanelMode>('taller');
   const [activeTab, setActiveTab] = useState<PanelTab>('notas');
   const [isEditingNotes, setIsEditingNotes] = useState(false);
   const [selectedRefVerse, setSelectedRefVerse] = useState<BibleVerse | null>(null);
   const [copiedVerseId, setCopiedVerseId] = useState<string | null>(null);
+
+  // Estado del Calendario y Recordatorios
+  const now = new Date();
+  const todayIso = toIso(now.getFullYear(), now.getMonth(), now.getDate());
+  const [calYear, setCalYear] = useState(() => {
+    if (study.date && /^\d{4}-\d{2}-\d{2}$/.test(study.date)) return Number(study.date.slice(0, 4));
+    return now.getFullYear();
+  });
+  const [calMonth, setCalMonth] = useState(() => {
+    if (study.date && /^\d{4}-\d{2}-\d{2}$/.test(study.date)) return Number(study.date.slice(5, 7)) - 1;
+    return now.getMonth();
+  });
+  const [selectedIso, setSelectedIso] = useState<string>(study.date || todayIso);
+  const [reminders, setReminders] = useState<PanelReminder[]>(() => {
+    try {
+      const saved = localStorage.getItem('predicas_reminders');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [remNote, setRemNote] = useState('');
+  const [remDaysBefore, setRemDaysBefore] = useState(1);
+  const [notifPerm, setNotifPerm] = useState<string>(
+    typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'unsupported'
+  );
+
+  const saveReminders = (next: PanelReminder[]) => {
+    setReminders(next);
+    try {
+      localStorage.setItem('predicas_reminders', JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  };
+
+  const requestNotifs = async () => {
+    if (!('Notification' in window)) return;
+    try {
+      const p = await Notification.requestPermission();
+      setNotifPerm(p);
+      if (p === 'granted') {
+        new Notification('Recordatorios activados', {
+          body: 'Recibirás alertas para tus fechas de predicación.',
+        });
+      }
+    } catch {
+      // ignore
+    }
+  };
 
 
   const [newNoteText, setNewNoteText] = useState('');
@@ -384,8 +459,259 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
         </button>
       </div>
 
+      {/* 1.5. DOS PESTAÑAS PRINCIPALES: Taller de Estudio y Notas | Calendario */}
+      <div className="px-4 pt-3 pb-1">
+        <div className="grid grid-cols-2 bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-2xl gap-1">
+          <button
+            type="button"
+            onClick={() => setPanelMode('taller')}
+            className={`py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              panelMode === 'taller'
+                ? 'bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210] shadow-xs'
+                : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
+            }`}
+          >
+            <FileText size={13} />
+            <span>Taller y Notas</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setPanelMode('calendario')}
+            className={`py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              panelMode === 'calendario'
+                ? 'bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210] shadow-xs'
+                : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
+            }`}
+          >
+            <CalendarIcon size={13} />
+            <span>Calendario</span>
+            {reminders.filter(r => !r.dismissed && r.date >= todayIso).length > 0 && (
+              <span className={`text-[9px] font-black px-1.5 py-0.5 rounded-full ${
+                panelMode === 'calendario'
+                  ? 'bg-white/25 text-white dark:bg-black/15 dark:text-[#0d2210]'
+                  : 'bg-[#1ea952]/18 text-[#1ea952] dark:bg-[#a5ec6d]/20 dark:text-[#a5ec6d]'
+              }`}>
+                {reminders.filter(r => !r.dismissed && r.date >= todayIso).length}
+              </span>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* MODO CALENDARIO Y RECORDATORIOS */}
+      {panelMode === 'calendario' && (() => {
+        const firstDay = new Date(calYear, calMonth, 1);
+        const startWeekday = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const prevDays = new Date(calYear, calMonth, 0).getDate();
+        const cells: { iso: string; day: number; inMonth: boolean }[] = [];
+        for (let i = startWeekday - 1; i >= 0; i--) {
+          const d = prevDays - i;
+          const pm = calMonth === 0 ? 11 : calMonth - 1;
+          const py = calMonth === 0 ? calYear - 1 : calYear;
+          cells.push({ iso: toIso(py, pm, d), day: d, inMonth: false });
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          cells.push({ iso: toIso(calYear, calMonth, d), day: d, inMonth: true });
+        }
+        const rem = cells.length % 7;
+        if (rem !== 0) {
+          const nm = calMonth === 11 ? 0 : calMonth + 1;
+          const ny = calMonth === 11 ? calYear + 1 : calYear;
+          for (let d = 1; d <= 7 - rem; d++) {
+            cells.push({ iso: toIso(ny, nm, d), day: d, inMonth: false });
+          }
+        }
+        const monthLabel = new Date(calYear, calMonth, 1).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+        const selectedInfo = getDateInfo(selectedIso);
+        const dayRems = reminders.filter(r => r.date === selectedIso);
+
+        return (
+          <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4 scrollbar-none pb-28 min-h-0">
+            {/* Tarjeta del calendario compacto */}
+            <div className="sn-tile p-3.5 space-y-3">
+              <div className="flex items-center justify-between">
+                <h4 className="text-xs font-extrabold text-[var(--sn-text-strong)] capitalize">
+                  {monthLabel}
+                </h4>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (calMonth === 0) { setCalMonth(11); setCalYear(y => y - 1); }
+                      else setCalMonth(m => m - 1);
+                    }}
+                    className="sn-circle-btn w-7 h-7"
+                  >
+                    <ChevronLeft size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (calMonth === 11) { setCalMonth(0); setCalYear(y => y + 1); }
+                      else setCalMonth(m => m + 1);
+                    }}
+                    className="sn-circle-btn w-7 h-7"
+                  >
+                    <ChevronRight size={14} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-7 gap-1 text-center">
+                {WEEKDAYS_SHORT.map(w => (
+                  <div key={w} className="text-[10px] font-bold text-[var(--sn-muted)] py-0.5">{w}</div>
+                ))}
+                {cells.map(c => {
+                  const isSel = c.iso === selectedIso;
+                  const isStudyDay = c.iso === study.date;
+                  const isToday = c.iso === todayIso;
+                  const hasRem = reminders.some(r => r.date === c.iso && !r.dismissed);
+                  return (
+                    <button
+                      key={c.iso}
+                      type="button"
+                      onClick={() => setSelectedIso(c.iso)}
+                      className={`relative h-8 rounded-lg text-[11px] font-bold transition-all ${
+                        isSel
+                          ? 'bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210]'
+                          : isStudyDay
+                          ? 'bg-[#a5ec6d]/30 text-[#123117] dark:text-[#a5ec6d]'
+                          : isToday
+                          ? 'bg-[var(--sn-surface)] border border-[var(--sn-forest)]/40 text-[var(--sn-text-strong)]'
+                          : 'hover:bg-[var(--sn-surface)] text-[var(--sn-text)]'
+                      } ${!c.inMonth ? 'opacity-35' : ''}`}
+                    >
+                      {c.day}
+                      {hasRem && (
+                        <span className={`absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${
+                          isSel ? 'bg-white dark:bg-[#0d2210]' : 'bg-[#1ea952] dark:bg-[#a5ec6d]'
+                        }`} />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pt-1 border-t border-[var(--sn-border)]">
+                <span className="text-[11px] text-[var(--sn-muted)] truncate">
+                  {selectedInfo.long}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onUpdateStudy({ ...study, date: selectedIso })}
+                  className="sn-btn-primary px-2.5 py-1 text-[10px] whitespace-nowrap"
+                >
+                  {study.date === selectedIso ? 'Fecha asignada' : 'Asignar a prédica'}
+                </button>
+              </div>
+            </div>
+
+            {/* Notificaciones del navegador */}
+            {notifPerm !== 'granted' && notifPerm !== 'unsupported' && (
+              <button
+                type="button"
+                onClick={requestNotifs}
+                className="w-full sn-tile p-3 flex items-center justify-between gap-2 hover:border-[#1ea952]/50 transition-colors"
+              >
+                <div className="flex items-center gap-2 text-xs font-bold text-[var(--sn-text-strong)]">
+                  <BellRing size={14} className="text-[#1ea952] dark:text-[#a5ec6d]" />
+                  <span>Activar notificaciones del navegador</span>
+                </div>
+                <ChevronRight size={14} className="text-[var(--sn-muted)]" />
+              </button>
+            )}
+
+            {/* Crear recordatorio */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const next: PanelReminder = {
+                  id: `rem-${Date.now()}`,
+                  date: selectedIso,
+                  daysBefore: remDaysBefore,
+                  note: remNote.trim() || study.title,
+                };
+                saveReminders([next, ...reminders]);
+                setRemNote('');
+              }}
+              className="sn-tile p-3.5 space-y-2.5"
+            >
+              <span className="sn-eyebrow block">Nuevo recordatorio · {selectedIso}</span>
+              <input
+                type="text"
+                value={remNote}
+                onChange={e => setRemNote(e.target.value)}
+                placeholder={`Ej. Repasar «${study.title}»`}
+                className="sn-input w-full px-3 py-2 text-xs"
+              />
+              <div className="flex items-center gap-2">
+                <select
+                  value={remDaysBefore}
+                  onChange={e => setRemDaysBefore(Number(e.target.value))}
+                  className="sn-input flex-1 px-2.5 py-2 text-xs"
+                >
+                  {LEAD_OPTS.map(o => (
+                    <option key={o.value} value={o.value}>{o.label}</option>
+                  ))}
+                </select>
+                <button type="submit" className="sn-btn-primary px-3.5 py-2 text-xs whitespace-nowrap">
+                  <Plus size={12} className="inline mr-1" />
+                  Guardar
+                </button>
+              </div>
+            </form>
+
+            {/* Recordatorios del día y próximos */}
+            <div className="space-y-2">
+              <span className="sn-eyebrow block">
+                Recordatorios ({dayRems.length > 0 ? `${dayRems.length} este día` : `${reminders.length} total`})
+              </span>
+              {(dayRems.length > 0 ? dayRems : reminders.slice(0, 8)).length === 0 ? (
+                <div className="sn-tile p-4 text-center text-xs text-[var(--sn-muted)]">
+                  Aún no hay recordatorios guardados.
+                </div>
+              ) : (
+                (dayRems.length > 0 ? dayRems : reminders.slice(0, 8)).map(rem => (
+                  <div key={rem.id} className="sn-tile p-3 flex items-start justify-between gap-2">
+                    <div className={`min-w-0 ${rem.dismissed ? 'opacity-50 line-through' : ''}`}>
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--sn-text-strong)] truncate">
+                        <Bell size={11} className="text-[#1ea952] dark:text-[#a5ec6d] flex-shrink-0" />
+                        <span className="truncate">{rem.note}</span>
+                      </div>
+                      <p className="text-[10px] text-[var(--sn-muted)] mt-0.5">
+                        {rem.date} · {LEAD_OPTS.find(o => o.value === rem.daysBefore)?.label || `${rem.daysBefore} días antes`}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1 flex-shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => saveReminders(reminders.map(r => r.id === rem.id ? { ...r, dismissed: !r.dismissed } : r))}
+                        className="p-1.5 rounded-lg text-[#1ea952] hover:bg-black/5 dark:hover:bg-white/10"
+                        title="Marcar listo"
+                      >
+                        <Check size={13} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => saveReminders(reminders.filter(r => r.id !== rem.id))}
+                        className="p-1.5 rounded-lg text-[var(--sn-muted)] hover:text-red-500 hover:bg-red-500/10"
+                        title="Eliminar"
+                      >
+                        <Trash2 size={12} />
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        );
+      })()}
+
       {/* 2. PESTAÑAS SUPERIORES COMPACTAS (Segmented Control iOS) */}
-      <div className="px-4 pt-3 pb-2">
+      {panelMode === 'taller' && (
+      <div className="px-4 pt-2 pb-2">
         <div className="grid grid-cols-3 bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-full gap-1">
           <button
             onClick={() => setActiveTab('notas')}
@@ -424,8 +750,10 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
           </button>
         </div>
       </div>
+      )}
 
       {/* 3. CONTENIDO SEGÚN PESTAÑA */}
+      {panelMode === 'taller' && (
       <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4 scrollbar-none pb-28 min-h-0">
         
         {/* PESTAÑA 1: NOTAS EXEGÉTICAS */}
@@ -683,6 +1011,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
         )}
 
       </div>
+      )}
     </aside>
   );
 };

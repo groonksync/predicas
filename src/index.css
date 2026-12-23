@@ -315,23 +315,33 @@
   }
 }
 
-/* Scrollbar minimalista */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+/* Scrollbars invisibles: solo aparecen al pasar el cursor o desplazarse */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
 }
-
+*:hover,
+*.is-scrolling {
+  scrollbar-color: rgba(107, 114, 128, 0.34) transparent;
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
 ::-webkit-scrollbar-track {
   background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(107, 114, 128, 0.26);
+  background: transparent;
   border-radius: 9999px;
+  transition: background-color 0.25s ease;
 }
-
+*:hover::-webkit-scrollbar-thumb,
+.is-scrolling::-webkit-scrollbar-thumb {
+  background: rgba(107, 114, 128, 0.34);
+}
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(107, 114, 128, 0.45);
+  background: rgba(107, 114, 128, 0.56);
 }
 
 /* Ocultar barra de scroll completamente */
