@@ -121,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onChangeView(activeView === 'home' ? 'studio' : 'home')}
               className={`w-9 h-9 rounded-2xl flex items-center justify-center border transition-all duration-200 active:scale-95 flex-shrink-0 ${
                 activeView === 'home'
-                  ? 'bg-[#3730a3] text-white border-[#3730a3] dark:bg-[#c7d2fe] dark:text-[#1e1b4b] dark:border-[#c7d2fe]'
+                  ? 'bg-[#075985] text-white border-[#075985] dark:bg-[#bae6fd] dark:text-[#082f49] dark:border-[#bae6fd]'
                   : 'bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border-black/[0.04] dark:border-white/[0.06]'
               }`}
               title={activeView === 'home' ? 'Volver al estudio actual' : 'Ir al panel de Inicio'}
@@ -135,11 +135,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-2 px-2.5 sm:px-3.5 py-2 rounded-2xl bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border border-black/[0.04] dark:border-white/[0.06] transition-all duration-200 active:scale-95 min-w-0"
             title="Abrir biblioteca de temas y prédicas"
           >
-            <BibleBrandIcon size={17} className="text-[#4f46e5] dark:text-white flex-shrink-0" />
+            <BibleBrandIcon size={17} className="text-[#0284c7] dark:text-white flex-shrink-0" />
             <span className="font-bold text-xs sm:text-sm truncate max-w-[105px] sm:max-w-[190px]">
               {activeTopicName || "Biblioteca"}
             </span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/12 text-[#4f46e5] dark:bg-[#c7d2fe]/15 dark:text-[#c7d2fe] flex-shrink-0">
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/12 text-[#0284c7] dark:bg-[#bae6fd]/15 dark:text-[#bae6fd] flex-shrink-0">
               {studies.filter(s => !s.isArchived).length}
             </span>
           </button>
@@ -150,7 +150,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-2xl bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border border-black/[0.04] dark:border-white/[0.06] text-xs font-bold transition-all duration-200 active:scale-95 whitespace-nowrap flex-shrink-0"
             title="Crear nueva prédica o estudio bíblico"
           >
-            <Plus size={15} className="text-[#4f46e5] dark:text-[#c7d2fe]" />
+            <Plus size={15} className="text-[#0284c7] dark:text-[#bae6fd]" />
             <span className="hidden sm:inline">Nueva Prédica</span>
           </button>
 
@@ -180,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={item.key}
                 type="button"
                 onClick={() => onQuickAction(item.key)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#52525B] dark:text-[#A1A1AA] hover:text-[#3730a3] dark:hover:text-[#1e1b4b] hover:bg-[#c7d2fe]/85 transition-all active:scale-95 whitespace-nowrap"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#52525B] dark:text-[#A1A1AA] hover:text-[#075985] dark:hover:text-[#082f49] hover:bg-[#bae6fd]/85 transition-all active:scale-95 whitespace-nowrap"
                 title={item.key === 'buscar' ? 'Buscar (⌘K)' : item.label}
               >
                 <item.icon size={13} />
@@ -216,7 +216,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
               className={`w-9 h-9 rounded-2xl flex items-center justify-center border transition-all active:scale-95 ${
                 hasLockPin
-                  ? 'bg-indigo-500/10 border-indigo-500/25 text-[#4f46e5] dark:bg-[#c7d2fe]/12 dark:border-[#c7d2fe]/25 dark:text-[#c7d2fe]'
+                  ? 'bg-sky-500/10 border-sky-500/25 text-[#0284c7] dark:bg-[#bae6fd]/12 dark:border-[#bae6fd]/25 dark:text-[#bae6fd]'
                   : 'bg-[#F2F4F7] dark:bg-[#141417] border-black/[0.04] dark:border-white/[0.06] text-[#64748B] dark:text-[#8E8E93] hover:text-[#0F172A] dark:hover:text-white'
               }`}
               title={hasLockPin ? 'Bloquear pantalla ahora (clic derecho para cambiar PIN)' : 'Activar bloqueo con PIN'}
@@ -241,7 +241,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {activeStudyTitle && (
             <button
               onClick={onEnterPulpitMode}
-              className="flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs font-bold bg-[#3730a3] hover:bg-[#4338ca] text-white dark:bg-[#c7d2fe] dark:hover:bg-[#a5b4fc] dark:text-[#1e1b4b] rounded-2xl shadow-sm transition-all duration-200 active:scale-95 whitespace-nowrap"
+              className="flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs font-bold bg-[#075985] hover:bg-[#0369a1] text-white dark:bg-[#bae6fd] dark:hover:bg-[#7dd3fc] dark:text-[#082f49] rounded-2xl shadow-sm transition-all duration-200 active:scale-95 whitespace-nowrap"
               title="Abrir Modo Atril / Púlpito a pantalla completa"
             >
               <Maximize2 size={13} />
@@ -357,7 +357,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           }`}>
                             {t.name}
                           </span>
-                          {isActive && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#c7d2fe] flex-shrink-0" />}
+                          {isActive && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#bae6fd] flex-shrink-0" />}
                         </button>
                         {onDeleteTopic && (
                           <button
@@ -517,7 +517,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setIsSidebarOpen(false);
                   onAddStudy();
                 }}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-bold bg-[#3730a3] text-white dark:bg-[#c7d2fe] dark:text-[#1e1b4b] hover:opacity-90 active:scale-[0.98] transition-all shadow-sm"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-bold bg-[#075985] text-white dark:bg-[#bae6fd] dark:text-[#082f49] hover:opacity-90 active:scale-[0.98] transition-all shadow-sm"
               >
                 <Plus size={16} />
                 <span>Nueva Prédica</span>

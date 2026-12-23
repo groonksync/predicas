@@ -70,7 +70,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             download={title || 'imagen'}
-            className="w-9 h-9 text-white/75 hover:text-white rounded-full bg-[#171719] border border-[#2c2c31] hover:border-[#c7d2fe] flex items-center justify-center transition-colors"
+            className="w-9 h-9 text-white/75 hover:text-white rounded-full bg-[#171719] border border-[#2c2c31] hover:border-[#bae6fd] flex items-center justify-center transition-colors"
             title="Descargar imagen"
           >
             <Download size={15} />
@@ -79,7 +79,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#c7d2fe] text-[#1e1b4b] hover:bg-[#a5b4fc] active:scale-95 transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#bae6fd] text-[#082f49] hover:bg-[#7dd3fc] active:scale-95 transition-all"
             title="Cerrar visor"
           >
             <X size={14} />

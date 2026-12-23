@@ -338,7 +338,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
               <span>{study.mainVerse.reference}</span>
               <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase ${
                 currentSelectedVerse?.id === study.mainVerse.id
-                  ? 'bg-[#1e1b4b]/15 text-[#1e1b4b]'
+                  ? 'bg-[#082f49]/15 text-[#082f49]'
                   : 'bg-[var(--sn-surface-2)] text-[var(--sn-muted)]'
               }`}>
                 Base
@@ -467,7 +467,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
             onClick={() => setPanelMode('taller')}
             className={`py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
               panelMode === 'taller'
-                ? 'bg-[#3730a3] text-white dark:bg-[#c7d2fe] dark:text-[#1e1b4b] shadow-xs'
+                ? 'bg-[#075985] text-white dark:bg-[#bae6fd] dark:text-[#082f49] shadow-xs'
                 : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
             }`}
           >
@@ -479,7 +479,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
             onClick={() => setPanelMode('calendario')}
             className={`py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
               panelMode === 'calendario'
-                ? 'bg-[#3730a3] text-white dark:bg-[#c7d2fe] dark:text-[#1e1b4b] shadow-xs'
+                ? 'bg-[#075985] text-white dark:bg-[#bae6fd] dark:text-[#082f49] shadow-xs'
                 : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
             }`}
           >
@@ -488,8 +488,8 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
             {reminders.filter(r => !r.dismissed && r.date >= todayIso).length > 0 && (
               <span className={`text-[9px] font-black px-1.5 py-0.5 rounded-full ${
                 panelMode === 'calendario'
-                  ? 'bg-white/25 text-white dark:bg-black/15 dark:text-[#1e1b4b]'
-                  : 'bg-[#4f46e5]/18 text-[#4f46e5] dark:bg-[#c7d2fe]/20 dark:text-[#c7d2fe]'
+                  ? 'bg-white/25 text-white dark:bg-black/15 dark:text-[#082f49]'
+                  : 'bg-[#0284c7]/18 text-[#0284c7] dark:bg-[#bae6fd]/20 dark:text-[#bae6fd]'
               }`}>
                 {reminders.filter(r => !r.dismissed && r.date >= todayIso).length}
               </span>
@@ -574,9 +574,9 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                       onClick={() => setSelectedIso(c.iso)}
                       className={`relative h-8 rounded-lg text-[11px] font-bold transition-all ${
                         isSel
-                          ? 'bg-[#3730a3] text-white dark:bg-[#c7d2fe] dark:text-[#1e1b4b]'
+                          ? 'bg-[#075985] text-white dark:bg-[#bae6fd] dark:text-[#082f49]'
                           : isStudyDay
-                          ? 'bg-[#c7d2fe]/30 text-[#1e1b4b] dark:text-[#c7d2fe]'
+                          ? 'bg-[#bae6fd]/30 text-[#082f49] dark:text-[#bae6fd]'
                           : isToday
                           ? 'bg-[var(--sn-surface)] border border-[var(--sn-forest)]/40 text-[var(--sn-text-strong)]'
                           : 'hover:bg-[var(--sn-surface)] text-[var(--sn-text)]'
@@ -585,7 +585,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                       {c.day}
                       {hasRem && (
                         <span className={`absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${
-                          isSel ? 'bg-white dark:bg-[#1e1b4b]' : 'bg-[#4f46e5] dark:bg-[#c7d2fe]'
+                          isSel ? 'bg-white dark:bg-[#082f49]' : 'bg-[#0284c7] dark:bg-[#bae6fd]'
                         }`} />
                       )}
                     </button>
@@ -612,10 +612,10 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
               <button
                 type="button"
                 onClick={requestNotifs}
-                className="w-full sn-tile p-3 flex items-center justify-between gap-2 hover:border-[#4f46e5]/50 transition-colors"
+                className="w-full sn-tile p-3 flex items-center justify-between gap-2 hover:border-[#0284c7]/50 transition-colors"
               >
                 <div className="flex items-center gap-2 text-xs font-bold text-[var(--sn-text-strong)]">
-                  <BellRing size={14} className="text-[#4f46e5] dark:text-[#c7d2fe]" />
+                  <BellRing size={14} className="text-[#0284c7] dark:text-[#bae6fd]" />
                   <span>Activar notificaciones del navegador</span>
                 </div>
                 <ChevronRight size={14} className="text-[var(--sn-muted)]" />
@@ -676,7 +676,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                   <div key={rem.id} className="sn-tile p-3 flex items-start justify-between gap-2">
                     <div className={`min-w-0 ${rem.dismissed ? 'opacity-50 line-through' : ''}`}>
                       <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--sn-text-strong)] truncate">
-                        <Bell size={11} className="text-[#4f46e5] dark:text-[#c7d2fe] flex-shrink-0" />
+                        <Bell size={11} className="text-[#0284c7] dark:text-[#bae6fd] flex-shrink-0" />
                         <span className="truncate">{rem.note}</span>
                       </div>
                       <p className="text-[10px] text-[var(--sn-muted)] mt-0.5">
@@ -687,7 +687,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                       <button
                         type="button"
                         onClick={() => saveReminders(reminders.map(r => r.id === rem.id ? { ...r, dismissed: !r.dismissed } : r))}
-                        className="p-1.5 rounded-lg text-[#4f46e5] hover:bg-black/5 dark:hover:bg-white/10"
+                        className="p-1.5 rounded-lg text-[#0284c7] hover:bg-black/5 dark:hover:bg-white/10"
                         title="Marcar listo"
                       >
                         <Check size={13} />
