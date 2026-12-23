@@ -330,30 +330,38 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               )}
 
               {/* Encabezado Editorial Impreso */}
-              <div className="border-b-2 border-neutral-900 pb-3 mb-5 font-sans">
-                <div className="flex justify-between items-center text-[0.72em] uppercase tracking-widest text-neutral-500 font-bold mb-1">
-                  <span>{topicName || 'Estudio Bíblico'}</span>
-                  <span>
+              <div className="pb-4 mb-6 font-sans border-b border-neutral-200 relative">
+                <div className="flex items-center justify-between gap-4 mb-2.5">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-neutral-100 border border-neutral-200 text-[0.68em] uppercase tracking-[0.14em] text-neutral-700 font-bold">
+                    {topicName || 'Estudio Bíblico'}
+                  </span>
+                  <span className="text-[0.72em] text-neutral-500 font-semibold">
                     {dateInfo.weekday ? `${dateInfo.weekday}, ${dateInfo.long}` : study.date}
                   </span>
                 </div>
-                <h1 className="text-[1.85em] font-black text-black leading-tight tracking-tight">
+                <h1 className="text-[1.95em] font-black text-neutral-950 leading-[1.12] tracking-[-0.02em]">
                   {study.title}
                 </h1>
                 {study.subtitle && (
-                  <p className="text-[0.92em] text-neutral-600 font-medium mt-0.5">
+                  <p className="text-[0.94em] text-neutral-600 font-normal leading-snug mt-1.5 max-w-[92%]">
                     {study.subtitle}
                   </p>
                 )}
+                <div className="absolute left-0 -bottom-[1px] w-24 h-[2.5px] bg-[#9c743d]" />
               </div>
 
               {/* 1. Pasaje Central */}
               {sections.mainVerse && study.mainVerse?.reference && (
-                <section className="mb-5 pl-3.5 py-2 border-l-4 border-neutral-900 bg-neutral-50 rounded-r break-inside-avoid font-sans">
-                  <div className="text-[0.72em] uppercase tracking-wider font-extrabold text-neutral-900 mb-0.5">
-                    Pasaje Principal · {study.mainVerse.reference} ({study.mainVerse.version})
+                <section className="mb-6 px-5 py-4 bg-neutral-50 border border-neutral-200 border-l-[3.5px] border-l-[#9c743d] rounded-r-xl break-inside-avoid font-sans">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="text-[0.68em] uppercase tracking-[0.14em] font-extrabold text-[#9c743d]">
+                      Pasaje Principal
+                    </span>
+                    <span className="text-[0.76em] font-bold text-neutral-700">
+                      {study.mainVerse.reference} · {study.mainVerse.version}
+                    </span>
                   </div>
-                  <p className="text-[1.08em] font-serif italic text-neutral-900 leading-snug">
+                  <p className="text-[1.1em] font-serif italic text-neutral-900 leading-[1.5]">
                     “{study.mainVerse.text}”
                   </p>
                 </section>
@@ -361,28 +369,41 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
 
               {/* 2. Puntos del Bosquejo */}
               {sections.outline && study.outlinePoints.length > 0 && (
-                <section className="mb-5 font-sans">
-                  <h2 className="text-[0.72em] uppercase tracking-widest font-black text-neutral-500 border-b border-black/15 pb-1 mb-2.5">
-                    Bosquejo de la Prédica ({study.outlinePoints.length} Puntos)
-                  </h2>
+                <section className="mb-6 font-sans">
+                  <div className="flex items-center justify-between border-b border-neutral-200 pb-1.5 mb-3.5">
+                    <h2 className="text-[0.72em] uppercase tracking-[0.14em] font-extrabold text-neutral-800">
+                      Bosquejo de la Prédica
+                    </h2>
+                    <span className="text-[0.68em] font-bold text-neutral-500">
+                      {study.outlinePoints.length} {study.outlinePoints.length === 1 ? 'punto' : 'puntos'}
+                    </span>
+                  </div>
                   <div className="space-y-3">
-                    {study.outlinePoints.map(point => (
-                      <div key={point.id} className="break-inside-avoid">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <h3 className="font-extrabold text-[1.02em] text-black">
-                            {point.title}
-                          </h3>
-                          {point.scriptureRef && (
-                            <span className="text-[0.82em] font-bold text-neutral-600 font-mono">
-                              {point.scriptureRef}
-                            </span>
+                    {study.outlinePoints.map((point, idx) => (
+                      <div
+                        key={point.id}
+                        className="break-inside-avoid flex items-start gap-3 p-3 rounded-lg border border-neutral-200/80 bg-white"
+                      >
+                        <span className="w-6 h-6 rounded-md bg-neutral-900 text-white text-[0.72em] font-extrabold flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums">
+                          {String(point.number || idx + 1).padStart(2, '0')}
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <h3 className="font-bold text-[1.0em] text-neutral-950 leading-snug">
+                              {point.title}
+                            </h3>
+                            {point.scriptureRef && (
+                              <span className="text-[0.72em] font-semibold text-[#9c743d] bg-neutral-50 border border-neutral-200 px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
+                                {point.scriptureRef}
+                              </span>
+                            )}
+                          </div>
+                          {point.content && (
+                            <p className="text-[0.9em] text-neutral-700 leading-[1.52] font-serif mt-1 whitespace-pre-line">
+                              {point.content}
+                            </p>
                           )}
                         </div>
-                        {point.content && (
-                          <p className="text-[0.92em] text-neutral-800 leading-relaxed font-serif mt-0.5 whitespace-pre-line">
-                            {point.content}
-                          </p>
-                        )}
                       </div>
                     ))}
                   </div>
@@ -391,18 +412,33 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
 
               {/* 3. Versículos Complementarios */}
               {sections.relatedVerses && study.relatedVerses.length > 0 && (
-                <section className="mb-5 font-sans">
-                  <h2 className="text-[0.72em] uppercase tracking-widest font-black text-neutral-500 border-b border-black/15 pb-1 mb-2.5">
-                    Versículos Complementarios ({study.relatedVerses.length})
-                  </h2>
-                  <div className="space-y-2">
+                <section className="mb-6 font-sans">
+                  <div className="flex items-center justify-between border-b border-neutral-200 pb-1.5 mb-3">
+                    <h2 className="text-[0.72em] uppercase tracking-[0.14em] font-extrabold text-neutral-800">
+                      Versículos Complementarios
+                    </h2>
+                    <span className="text-[0.68em] font-bold text-neutral-500">
+                      {study.relatedVerses.length}
+                    </span>
+                  </div>
+                  <div className="space-y-2.5">
                     {study.relatedVerses.map((verse, idx) => (
-                      <div key={verse.id} className="break-inside-avoid pl-3 border-l-2 border-neutral-400">
-                        <div className="font-bold text-[0.9em] text-black">
-                          {idx + 1}. {verse.reference}{' '}
-                          <span className="text-neutral-500 font-normal">({verse.version})</span>
+                      <div
+                        key={verse.id}
+                        className="break-inside-avoid pl-3.5 py-1 border-l-2 border-neutral-300"
+                      >
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-[0.72em] font-extrabold text-[#9c743d] tabular-nums">
+                            {idx + 1}.
+                          </span>
+                          <span className="font-bold text-[0.9em] text-neutral-950">
+                            {verse.reference}
+                          </span>
+                          <span className="text-[0.72em] text-neutral-500">
+                            ({verse.version})
+                          </span>
                         </div>
-                        <p className="text-[0.88em] font-serif italic text-neutral-800 mt-0.5">
+                        <p className="text-[0.87em] font-serif italic text-neutral-700 leading-[1.48] mt-0.5">
                           “{verse.text}”
                         </p>
                       </div>
@@ -413,11 +449,13 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
 
               {/* 4. Notas Exegéticas, Listas y Tablas */}
               {sections.notes && study.detailedNotes?.trim() && (
-                <section className="mb-5 print-notes font-sans">
-                  <h2 className="text-[0.72em] uppercase tracking-widest font-black text-neutral-500 border-b border-black/15 pb-1 mb-2.5">
-                    Notas Exegéticas y Apuntes
-                  </h2>
-                  <div className="text-[0.9em] text-neutral-800 leading-relaxed font-serif">
+                <section className="mb-6 print-notes font-sans">
+                  <div className="border-b border-neutral-200 pb-1.5 mb-3">
+                    <h2 className="text-[0.72em] uppercase tracking-[0.14em] font-extrabold text-neutral-800">
+                      Notas Exegéticas y Apuntes
+                    </h2>
+                  </div>
+                  <div className="text-[0.89em] text-neutral-800 leading-[1.55] font-serif p-4 rounded-xl bg-neutral-50/70 border border-neutral-200/80">
                     <MarkdownRenderer content={study.detailedNotes} />
                   </div>
                 </section>
@@ -425,15 +463,20 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
 
               {/* 5. Avisos de Púlpito */}
               {sections.quickNotes && activeQuickNotes.length > 0 && (
-                <section className="mb-4 font-sans">
-                  <h2 className="text-[0.72em] uppercase tracking-widest font-black text-neutral-500 border-b border-black/15 pb-1 mb-2">
-                    Avisos de Púlpito
-                  </h2>
-                  <div className="grid grid-cols-2 gap-2 text-[0.85em]">
+                <section className="mb-5 font-sans">
+                  <div className="border-b border-neutral-200 pb-1.5 mb-2.5">
+                    <h2 className="text-[0.72em] uppercase tracking-[0.14em] font-extrabold text-neutral-800">
+                      Avisos de Púlpito
+                    </h2>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5 text-[0.83em]">
                     {activeQuickNotes.map(n => (
-                      <div key={n.id} className="p-2 bg-neutral-100 rounded-lg break-inside-avoid">
+                      <div
+                        key={n.id}
+                        className="p-2.5 bg-neutral-50 border border-neutral-200 rounded-lg break-inside-avoid"
+                      >
                         {n.tag && (
-                          <span className="font-bold text-[0.75em] uppercase px-1.5 py-0.5 bg-black/10 rounded mr-1.5">
+                          <span className="inline-block font-extrabold text-[0.68em] uppercase tracking-wider px-1.5 py-0.5 bg-neutral-900 text-white rounded mr-1.5">
                             {n.tag}
                           </span>
                         )}
@@ -444,8 +487,8 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                 </section>
               )}
 
-              <footer className="mt-6 pt-2 border-t border-black/15 text-[0.68em] text-neutral-500 flex justify-between font-sans">
-                <span>Prédicas · Hoja de Estudio y Púlpito</span>
+              <footer className="mt-8 pt-2.5 border-t border-neutral-200 text-[0.66em] text-neutral-500 flex items-center justify-between font-sans tracking-wide">
+                <span className="font-semibold uppercase">Prédicas · Hoja de Estudio y Púlpito</span>
                 <span>{PAPER[paper].label} · {estimatedPages === 1 ? '1 página' : `${estimatedPages} páginas`}</span>
               </footer>
             </article>
