@@ -51,8 +51,8 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
             }}
             className={`inline-flex items-center gap-1 px-2.5 py-0.5 mx-0.5 rounded-full text-[0.88em] font-bold align-baseline transition-all ${
               isMain
-                ? 'bg-sky-500/15 text-emerald-700 dark:text-[#bae6fd] border border-sky-500/30 hover:bg-sky-500/25'
-                : 'bg-sky-500/15 text-emerald-700 dark:text-lime-300 border border-sky-500/30 hover:bg-sky-500/25'
+                ? 'bg-teal-500/15 text-emerald-700 dark:text-[#99f6e4] border border-teal-500/30 hover:bg-teal-500/25'
+                : 'bg-teal-500/15 text-emerald-700 dark:text-lime-300 border border-teal-500/30 hover:bg-teal-500/25'
             } ${onVerseLinkClick ? 'cursor-pointer active:scale-95' : 'cursor-default'}`}
             title={onVerseLinkClick ? 'Toca para abrir este versículo en grande' : label}
           >
@@ -79,7 +79,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
         return (
           <mark
             key={idx}
-            className="bg-[#bae6fd]/65 text-[#082f49] dark:bg-[#bae6fd]/25 dark:text-[#bae6fd] px-1.5 py-0.5 rounded-[5px] font-bold box-decoration-clone"
+            className="bg-[#99f6e4]/65 text-[#042f2e] dark:bg-[#99f6e4]/25 dark:text-[#99f6e4] px-1.5 py-0.5 rounded-[5px] font-bold box-decoration-clone"
           >
             {token.slice(2, -2)}
           </mark>
@@ -179,7 +179,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
     // Citas tipo Blockquote
     if (trimmed.startsWith('> ')) {
       nodes.push(
-        <blockquote key={i} className="border-l-2 border-[#0284c7] dark:border-[#bae6fd] pl-3.5 py-1.5 my-1.5 text-current italic bg-[#0284c7]/[0.05] dark:bg-[#bae6fd]/[0.06] rounded-r-lg">
+        <blockquote key={i} className="border-l-2 border-[#0d9488] dark:border-[#99f6e4] pl-3.5 py-1.5 my-1.5 text-current italic bg-[#0d9488]/[0.05] dark:bg-[#99f6e4]/[0.06] rounded-r-lg">
           {renderFormattedText(trimmed.slice(2))}
         </blockquote>
       );
@@ -196,7 +196,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
           <span
             className={`mt-1 w-4 h-4 rounded flex items-center justify-center flex-shrink-0 text-[10px] font-black border ${
               checked
-                ? 'bg-[#bae6fd] border-[#bae6fd] text-black'
+                ? 'bg-[#99f6e4] border-[#99f6e4] text-black'
                 : 'border-current/35 text-transparent'
             }`}
           >

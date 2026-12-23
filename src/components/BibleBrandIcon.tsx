@@ -24,7 +24,7 @@ export const BibleBrandIcon: React.FC<BibleBrandIconProps> = ({ size = 20, class
     />
     <path
       d="M15.4 5.6V11.8L16.9 10.7L18.4 11.8V5.8"
-      stroke="#d97706"
+      stroke="#ea580c"
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"

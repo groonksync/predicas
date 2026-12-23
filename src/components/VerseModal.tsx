@@ -343,16 +343,16 @@ export const VerseModal: React.FC<VerseModalProps> = ({
 
         {/* Bandeja de versículos encadenados de distintos libros */}
         {!isMainVerse && queuedVerses.length > 0 && (
-          <div className="mx-6 mt-2 p-3 rounded-2xl bg-[#F4F5F7] dark:bg-[#181818] border border-black/[0.05] dark:border-[#bae6fd]/25 space-y-2 animate-fadeIn">
+          <div className="mx-6 mt-2 p-3 rounded-2xl bg-[#F4F5F7] dark:bg-[#181818] border border-black/[0.05] dark:border-[#99f6e4]/25 space-y-2 animate-fadeIn">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-[#1C1C1E] dark:text-[#bae6fd] flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#bae6fd]" />
+              <span className="text-[11px] font-bold text-[#1C1C1E] dark:text-[#99f6e4] flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#99f6e4]" />
                 <span>{queuedVerses.length} {queuedVerses.length === 1 ? 'versículo listo' : 'versículos listos'} para agregar</span>
               </span>
               <button
                 type="button"
                 onClick={handleSaveQueuedVerses}
-                className="px-3 py-1 rounded-xl text-[11px] font-bold bg-[#1C1C1E] text-white dark:bg-[#bae6fd] dark:text-black active:scale-95 transition-all"
+                className="px-3 py-1 rounded-xl text-[11px] font-bold bg-[#1C1C1E] text-white dark:bg-[#99f6e4] dark:text-black active:scale-95 transition-all"
               >
                 Guardar ({queuedVerses.length})
               </button>
@@ -436,7 +436,7 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                                     notes: ''
                                   });
                                 }}
-                                className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-[#1C1C1E] text-white dark:bg-[#bae6fd]/15 dark:text-[#bae6fd] hover:opacity-85 transition-opacity"
+                                className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-[#1C1C1E] text-white dark:bg-[#99f6e4]/15 dark:text-[#99f6e4] hover:opacity-85 transition-opacity"
                                 title="Agregar a la lista para seguir eligiendo otros libros"
                               >
                                 {queuedVerses.some(q => q.reference === res.reference) ? '✓ En lista' : '+ Lista'}
@@ -570,7 +570,7 @@ export const VerseModal: React.FC<VerseModalProps> = ({
 
                       <div className="flex items-center gap-2">
                         {selectionMode === 'range' && rangeStep === 'end' && (
-                          <span className="text-[10px] font-semibold text-emerald-600 dark:text-[#bae6fd]">
+                          <span className="text-[10px] font-semibold text-emerald-600 dark:text-[#99f6e4]">
                             Toca el versículo final
                           </span>
                         )}
@@ -650,7 +650,7 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                         type="button"
                         onClick={handleQueueCurrentRVR1960}
                         disabled={!previewText || isCurrentAlreadyQueued}
-                        className="px-4 py-2.5 text-xs bg-[#F2F3F6] hover:bg-[#E5E6EB] dark:bg-[#1E1E1E] dark:hover:bg-[#282828] text-[#1C1C1E] dark:text-[#bae6fd] font-bold rounded-xl border border-black/[0.06] dark:border-[#bae6fd]/25 active:scale-95 transition-all disabled:opacity-40 whitespace-nowrap flex items-center gap-1.5"
+                        className="px-4 py-2.5 text-xs bg-[#F2F3F6] hover:bg-[#E5E6EB] dark:bg-[#1E1E1E] dark:hover:bg-[#282828] text-[#1C1C1E] dark:text-[#99f6e4] font-bold rounded-xl border border-black/[0.06] dark:border-[#99f6e4]/25 active:scale-95 transition-all disabled:opacity-40 whitespace-nowrap flex items-center gap-1.5"
                         title="Agrega este versículo y te permite seguir eligiendo de otros libros"
                       >
                         <Plus size={13} />
@@ -661,7 +661,7 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                       type="button"
                       onClick={handleApplyRVR1960}
                       disabled={!previewText && queuedVerses.length === 0}
-                      className="px-5 py-2.5 text-xs bg-[#075985] hover:bg-[#0369a1] text-white dark:bg-[#bae6fd] dark:hover:bg-[#7dd3fc] dark:text-[#082f49] font-bold rounded-xl shadow-xs active:scale-95 transition-all disabled:opacity-40 whitespace-nowrap"
+                      className="px-5 py-2.5 text-xs bg-[#115e59] hover:bg-[#0f766e] text-white dark:bg-[#99f6e4] dark:hover:bg-[#5eead4] dark:text-[#042f2e] font-bold rounded-xl shadow-xs active:scale-95 transition-all disabled:opacity-40 whitespace-nowrap"
                     >
                       {isMainVerse
                         ? 'Aplicar como Pasaje Central'
