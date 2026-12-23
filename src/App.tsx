@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { BookOpen, Plus, Sparkles, LayoutDashboard, Calendar } from 'lucide-react';
-import { Navbar, AppView } from './components/Navbar';
+import React, { useState, useEffect } from 'react';
+import { BookOpen, Plus, Sparkles } from 'lucide-react';
+import { Navbar } from './components/Navbar';
 import { StudyCanvas } from './components/StudyCanvas';
 import { RightNotesPanel } from './components/RightNotesPanel';
 import { PulpitMode } from './components/PulpitMode';
@@ -10,10 +10,7 @@ import { CreateStudyModal } from './components/CreateStudyModal';
 import { PrintPreviewModal } from './components/PrintPreviewModal';
 import { QuickAccess } from './components/QuickAccess';
 import { LockScreen } from './components/LockScreen';
-import { DashboardView, SermonReminder } from './components/DashboardView';
-import { CalendarView } from './components/CalendarView';
-import { AIAssistantView } from './components/AIAssistantView';
-import { GoogleProfileModal, GoogleUserProfile } from './components/GoogleProfileModal';
+import { HomeView } from './components/HomeView';
 import { INITIAL_TOPICS, INITIAL_STUDIES } from './data/initialData';
 import { Topic, Study, BibleVerse } from './types';
 
@@ -57,35 +54,14 @@ export const App: React.FC = () => {
 
   const [isOutlineOpen, setIsOutlineOpen] = useState(true);
   const [isPulpitMode, setIsPulpitMode] = useState(false);
-
-  // Vista principal (Panel / Estudio / Calendario / Asistente IA)
-  const [activeView, setActiveView] = useState<AppView>(() => {
-    const saved = localStorage.getItem('predicas_active_view');
-    if (saved === 'dashboard' || saved === 'studio' || saved === 'calendar' || saved === 'ai') return saved;
-    return 'dashboard';
+  const [activeView, setActiveView] = useState<'home' | 'studio'>(() => {
+    const saved = localStorage.getItem('predicas_view_simple');
+    return saved === 'studio' ? 'studio' : 'home';
   });
 
-  // Perfil Google / Gmail
-  const [googleProfile, setGoogleProfile] = useState<GoogleUserProfile | null>(() => {
-    try {
-      const saved = localStorage.getItem('predicas_google_profile');
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
-  const [isGoogleProfileOpen, setIsGoogleProfileOpen] = useState(false);
-
-  // Recordatorios del Calendario
-  const [reminders, setReminders] = useState<SermonReminder[]>(() => {
-    try {
-      const saved = localStorage.getItem('predicas_reminders');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [createStudyDefaultDate, setCreateStudyDefaultDate] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    localStorage.setItem('predicas_view_simple', activeView);
+  }, [activeView]);
 
   const [verseModalOpen, setVerseModalOpen] = useState(false);
   const [isVerseModalForMain, setIsVerseModalForMain] = useState(false);
@@ -104,32 +80,8 @@ export const App: React.FC = () => {
   useEffect(() => {
     localStorage.setItem('study_theme', theme);
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    document.body.style.backgroundColor = theme === 'dark' ? '#080809' : '#f3f4f6';
+    document.body.style.backgroundColor = theme === 'dark' ? '#000000' : '#FAFAFB';
   }, [theme]);
-
-  useEffect(() => {
-    localStorage.setItem('predicas_active_view', activeView);
-  }, [activeView]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('predicas_reminders', JSON.stringify(reminders));
-    } catch {
-      // ignore
-    }
-  }, [reminders]);
-
-  const activeAlertsCount = useMemo(() => {
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    return reminders.filter(r => {
-      if (r.dismissed || !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) return false;
-      const [y, m, d] = r.date.split('-').map(Number);
-      const target = new Date(y, m - 1, d).getTime();
-      const diffDays = Math.round((target - today) / 86400000);
-      return diffDays >= 0 && diffDays <= Math.max(r.daysBefore, 7);
-    }).length;
-  }, [reminders]);
 
   useEffect(() => {
     if (activeStudyId) {
@@ -299,29 +251,24 @@ export const App: React.FC = () => {
     }));
     setActiveTopicId(topicId);
     setActiveStudyId(newStudy.id);
-    setCreateStudyDefaultDate(undefined);
     setActiveView('studio');
   };
 
-  const handleOpenStudyById = (topicId: string, studyId: string) => {
-    setActiveTopicId(topicId);
-    setActiveStudyId(studyId);
-    setActiveView('studio');
+  const handleToggleArchiveStudyForTopic = (topicId: string, studyId: string) => {
+    setStudiesMap(prev => ({
+      ...prev,
+      [topicId]: (prev[topicId] || []).map(s => (s.id === studyId ? { ...s, isArchived: !s.isArchived } : s)),
+    }));
   };
 
-  const handleEnterPulpitById = (topicId: string, studyId: string) => {
-    setActiveTopicId(topicId);
-    setActiveStudyId(studyId);
-    setIsPulpitMode(true);
-  };
-
-  const handleAssignStudyDate = (topicId: string, studyId: string, isoDate: string) => {
+  const handleDeleteStudyForTopic = (topicId: string, studyId: string) => {
     setStudiesMap(prev => {
-      const list = prev[topicId] || [];
-      return {
-        ...prev,
-        [topicId]: list.map(s => (s.id === studyId ? { ...s, date: isoDate } : s)),
-      };
+      const filtered = (prev[topicId] || []).filter(s => s.id !== studyId);
+      if (topicId === activeTopicId && activeStudyId === studyId) {
+        const nextActive = filtered.find(s => !s.isArchived) || filtered[0] || null;
+        setActiveStudyId(nextActive ? nextActive.id : '');
+      }
+      return { ...prev, [topicId]: filtered };
     });
   };
 
@@ -435,8 +382,8 @@ export const App: React.FC = () => {
   };
 
   const getThemeClass = () => {
-    if (theme === 'dark') return 'dark bg-[#080809] text-[#f4f4f5]';
-    return 'bg-[#f3f4f6] text-[#18181b]';
+    if (theme === 'dark') return 'dark bg-[#080809] text-[#F5F5F7]';
+    return 'bg-[#F4F6F9] text-[#0F172A]';
   };
 
   return (
@@ -500,80 +447,34 @@ export const App: React.FC = () => {
         onConfigureLock={() => setIsSettingUpLock(true)}
         activeView={activeView}
         onChangeView={setActiveView}
-        googleProfile={googleProfile}
-        onOpenGoogleProfile={() => setIsGoogleProfileOpen(true)}
-        alertsCount={activeAlertsCount}
       />
 
       <div className="flex-1 flex overflow-hidden">
-        {activeView === 'dashboard' && (
-          <DashboardView
+        {activeView === 'home' ? (
+          <HomeView
             topics={topics}
             studiesMap={studiesMap}
-            profile={googleProfile}
-            reminders={reminders}
-            onOpenStudy={handleOpenStudyById}
-            onEnterPulpit={handleEnterPulpitById}
-            onCreateStudy={() => {
-              setCreateStudyDefaultDate(undefined);
-              setIsCreateStudyModalOpen(true);
+            activeTopicId={activeTopicId}
+            activeStudyId={activeStudyId}
+            onSelectTopic={handleSelectTopic}
+            onOpenStudy={(topicId, studyId) => {
+              setActiveTopicId(topicId);
+              setActiveStudyId(studyId);
+              setActiveView('studio');
             }}
-            onGoToCalendar={() => setActiveView('calendar')}
-            onGoToAI={() => setActiveView('ai')}
-            onOpenProfile={() => setIsGoogleProfileOpen(true)}
-            onOpenPrint={currentStudy ? () => setIsPrintPreviewOpen(true) : undefined}
+            onEnterPulpit={(topicId, studyId) => {
+              setActiveTopicId(topicId);
+              setActiveStudyId(studyId);
+              setIsPulpitMode(true);
+            }}
+            onCreateStudy={handleAddStudy}
+            onAddTopic={handleAddTopic}
+            onToggleArchiveStudy={handleToggleArchiveStudyForTopic}
+            onDeleteStudy={handleDeleteStudyForTopic}
+            onDeleteTopic={handleDeleteTopic}
             onLoadSample={handleLoadSampleStudy}
           />
-        )}
-
-        {activeView === 'calendar' && (
-          <CalendarView
-            topics={topics}
-            studiesMap={studiesMap}
-            reminders={reminders}
-            onAddReminder={(rem) => setReminders(prev => [rem, ...prev])}
-            onDeleteReminder={(id) => setReminders(prev => prev.filter(r => r.id !== id))}
-            onToggleDismissReminder={(id) =>
-              setReminders(prev => prev.map(r => (r.id === id ? { ...r, dismissed: !r.dismissed } : r)))
-            }
-            onOpenStudy={handleOpenStudyById}
-            onEnterPulpit={handleEnterPulpitById}
-            onCreateStudyForDate={(iso) => {
-              setCreateStudyDefaultDate(iso);
-              setIsCreateStudyModalOpen(true);
-            }}
-            onAssignStudyDate={handleAssignStudyDate}
-          />
-        )}
-
-        {activeView === 'ai' && (
-          <AIAssistantView
-            activeStudy={currentStudy}
-            onAppendNotes={
-              currentStudy
-                ? (md) => {
-                    const sep = currentStudy.detailedNotes?.trim() ? '\n\n---\n\n' : '';
-                    handleUpdateStudy({
-                      ...currentStudy,
-                      detailedNotes: `${currentStudy.detailedNotes || ''}${sep}${md}`,
-                    });
-                  }
-                : undefined
-            }
-            onApplyOutline={
-              currentStudy
-                ? (points) => {
-                    handleUpdateStudy({
-                      ...currentStudy,
-                      outlinePoints: points,
-                    });
-                  }
-                : undefined
-            }
-          />
-        )}
-
-        {activeView === 'studio' && (
+        ) : (
           <>
             {currentStudy ? (
               <StudyCanvas
@@ -594,30 +495,30 @@ export const App: React.FC = () => {
                 isOutlineOpen={isOutlineOpen}
               />
             ) : (
-              <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[var(--sn-bg)]">
-                <div className="max-w-lg w-full p-9 rounded-3xl sn-card space-y-5 animate-scaleIn">
-                  <div className="w-14 h-14 mx-auto rounded-2xl bg-[#a5ec6d]/20 text-[#163a1c] dark:text-[#a5ec6d] flex items-center justify-center font-bold">
+              <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[#F4F5F7] dark:bg-[#000000]">
+                <div className="max-w-lg w-full p-9 rounded-3xl surface-card bg-white dark:bg-[#111111] space-y-5 animate-scaleIn">
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-[#F2F3F6] dark:bg-[#1A1A1A] text-[#1C1C1E] dark:text-white flex items-center justify-center font-bold">
                     <BookOpen size={26} />
                   </div>
                   <div className="space-y-1.5">
-                    <h3 className="text-xl font-black text-[var(--sn-text-strong)] tracking-tight">
+                    <h3 className="text-xl font-black text-[#1C1C1E] dark:text-white tracking-tight">
                       Estudio y Púlpito Bíblico
                     </h3>
-                    <p className="text-xs sm:text-sm text-[var(--sn-muted)] leading-relaxed">
-                      Crea una nueva prédica con el explorador completo de los 66 libros de la Biblia, diccionario Strong Griego/Hebreo, bosquejo interactivo y modo Púlpito.
+                    <p className="text-xs sm:text-sm text-[#6E6E77] dark:text-[#9E9EA8] leading-relaxed">
+                      Crea una nueva prédica con el explorador completo de los 66 libros de la Biblia, diccionario Strong Grego/Hebreo, bosquejo interactivo y modo Púlpito.
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                     <button
                       onClick={() => setIsCreateStudyModalOpen(true)}
-                      className="sn-btn-primary flex items-center gap-2 px-5 py-3 text-xs sm:text-sm whitespace-nowrap"
+                      className="flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-[#1C1C1E] text-white dark:bg-white dark:text-[#121214] active:scale-95 transition-all shadow-xs whitespace-nowrap"
                     >
                       <Plus size={15} />
                       <span>Nueva Prédica</span>
                     </button>
                     <button
                       onClick={handleLoadSampleStudy}
-                      className="sn-btn-sec flex items-center gap-2 px-4 py-3 text-xs sm:text-sm whitespace-nowrap"
+                      className="flex items-center gap-2 px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-[#F2F3F6] hover:bg-[#E6E8EC] dark:bg-[#1A1A1A] dark:hover:bg-[#242424] text-[#1C1C1E] dark:text-white active:scale-95 transition-all whitespace-nowrap"
                     >
                       <Sparkles size={15} />
                       <span>Cargar Prédica de Ejemplo</span>
@@ -649,38 +550,6 @@ export const App: React.FC = () => {
         )}
       </div>
 
-      {/* Dock móvil estilo iPhone para navegar entre vistas principales */}
-      {!isPulpitMode && activeView !== 'studio' && (
-        <nav className="md:hidden no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-[max(0.75rem,env(safe-area-inset-bottom))] w-[calc(100%-1.5rem)] max-w-[380px] grid grid-cols-4 gap-1 p-1.5 rounded-[28px] ios-dock font-sans">
-          {([
-            { id: 'dashboard', label: 'Panel', icon: LayoutDashboard },
-            { id: 'studio', label: 'Estudio', icon: BookOpen },
-            { id: 'calendar', label: 'Agenda', icon: Calendar },
-            { id: 'ai', label: 'IA', icon: Sparkles },
-          ] as const).map(item => {
-            const active = activeView === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveView(item.id)}
-                className={`relative flex flex-col items-center justify-center gap-0.5 py-2 rounded-[20px] text-[10px] font-bold transition-all active:scale-95 min-h-[48px] ${
-                  active
-                    ? 'bg-[#a5ec6d] text-[#0d2210] shadow-[0_4px_14px_rgba(165,236,109,0.38)]'
-                    : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
-                }`}
-              >
-                <item.icon size={17} />
-                <span className="leading-tight">{item.label}</span>
-                {item.id === 'calendar' && activeAlertsCount > 0 && !active && (
-                  <span className="absolute top-1.5 right-3 w-2 h-2 rounded-full bg-[#1ea952] dark:bg-[#a5ec6d]" />
-                )}
-              </button>
-            );
-          })}
-        </nav>
-      )}
-
       {isPulpitMode && currentStudy && (
         <PulpitMode
           study={currentStudy}
@@ -700,20 +569,6 @@ export const App: React.FC = () => {
         />
       )}
 
-      <GoogleProfileModal
-        isOpen={isGoogleProfileOpen}
-        onClose={() => setIsGoogleProfileOpen(false)}
-        profile={googleProfile}
-        onSaveProfile={(p) => {
-          setGoogleProfile(p);
-          localStorage.setItem('predicas_google_profile', JSON.stringify(p));
-        }}
-        onDisconnect={() => {
-          setGoogleProfile(null);
-          localStorage.removeItem('predicas_google_profile');
-        }}
-      />
-
       <VerseModal
         isOpen={verseModalOpen}
         onClose={() => setVerseModalOpen(false)}
@@ -724,16 +579,12 @@ export const App: React.FC = () => {
 
       <CreateStudyModal
         isOpen={isCreateStudyModalOpen}
-        onClose={() => {
-          setIsCreateStudyModalOpen(false);
-          setCreateStudyDefaultDate(undefined);
-        }}
+        onClose={() => setIsCreateStudyModalOpen(false)}
         topics={topics}
         activeTopicId={activeTopicId}
         onCreateStudy={handleConfirmCreateStudy}
         onCreateTopicOnly={handleCreateTopicOnly}
         theme={theme}
-        defaultDate={createStudyDefaultDate}
       />
 
       <PrintPreviewModal

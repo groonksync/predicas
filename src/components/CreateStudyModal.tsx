@@ -36,7 +36,6 @@ interface CreateStudyModalProps {
   onCreateStudy: (newStudy: Study, topicId: string) => void;
   onCreateTopicOnly?: (name: string) => string;
   theme?: 'light' | 'dark';
-  defaultDate?: string;
 }
 
 export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
@@ -47,20 +46,13 @@ export const CreateStudyModal: React.FC<CreateStudyModalProps> = ({
   onCreateStudy,
   onCreateTopicOnly,
   theme = 'dark',
-  defaultDate,
 }) => {
   const isLight = theme === 'light';
 
   const [selectedTopicId, setSelectedTopicId] = useState(activeTopicId || (topics[0]?.id || ''));
   const [title, setTitle] = useState('');
   const [subtitle, setSubtitle] = useState('');
-  const [date, setDate] = useState(() => defaultDate || new Date().toISOString().split('T')[0]);
-
-  useEffect(() => {
-    if (isOpen && defaultDate) {
-      setDate(defaultDate);
-    }
-  }, [isOpen, defaultDate]);
+  const [date, setDate] = useState(() => new Date().toISOString().split('T')[0]);
   
   // Modo de selección de pasaje bíblico: 'explorer' (Biblia completa interactiva) o 'direct' (Escritura rápida)
   const [passageMode, setPassageMode] = useState<'explorer' | 'direct'>('explorer');

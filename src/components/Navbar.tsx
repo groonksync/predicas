@@ -14,17 +14,14 @@ import {
   Search,
   Sparkles,
   Calendar,
+  ChevronRight,
   Lock,
   ShieldCheck,
-  LayoutDashboard,
-  Bell
+  Home
 } from 'lucide-react';
 import { Topic, Study } from '../types';
 import { getDateInfo } from '../utils/dateInfo';
 import { BibleBrandIcon } from './BibleBrandIcon';
-import { GoogleAvatarBadge, GoogleUserProfile } from './GoogleProfileModal';
-
-export type AppView = 'dashboard' | 'studio' | 'calendar' | 'ai';
 
 interface NavbarProps {
   topics: Topic[];
@@ -48,11 +45,8 @@ interface NavbarProps {
   hasLockPin?: boolean;
   onLockApp?: () => void;
   onConfigureLock?: () => void;
-  activeView: AppView;
-  onChangeView: (view: AppView) => void;
-  googleProfile: GoogleUserProfile | null;
-  onOpenGoogleProfile: () => void;
-  alertsCount?: number;
+  activeView?: 'home' | 'studio';
+  onChangeView?: (view: 'home' | 'studio') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -77,11 +71,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   hasLockPin,
   onLockApp,
   onConfigureLock,
-  activeView,
+  activeView = 'studio',
   onChangeView,
-  googleProfile,
-  onOpenGoogleProfile,
-  alertsCount = 0,
 }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isAddingTopic, setIsAddingTopic] = useState(false);
@@ -113,37 +104,35 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="ios-topbar border-b border-[var(--sn-border)] pt-[max(0.5rem,env(safe-area-inset-top,0px))] pb-2 sm:py-2.5 px-3 sm:px-6 lg:px-8 min-h-[3.5rem] sm:min-h-[4rem] flex items-center justify-between gap-2 z-30 select-none font-sans flex-shrink-0 transition-colors duration-200">
+      <header className="bg-white/95 dark:bg-[#0B0B0D]/95 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.07] pt-[max(0.5rem,env(safe-area-inset-top,0px))] pb-2 sm:py-3 px-3 sm:px-6 lg:px-8 min-h-[3.5rem] sm:min-h-[4rem] flex items-center justify-between gap-2 z-30 select-none font-sans flex-shrink-0 transition-colors duration-200">
         
-        {/* Izquierda: Perfil Google/Gmail (con trazo de colores Google) + Biblioteca */}
+        {/* Izquierda: Inicio, Icono limpio de Biblia, Biblioteca y Creación Directa */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-          <button
-            type="button"
-            onClick={onOpenGoogleProfile}
-            className="flex items-center gap-2 pr-1 sm:pr-2.5 py-0.5 rounded-full hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-all active:scale-95 flex-shrink-0"
-            title={googleProfile ? `${googleProfile.name} (${googleProfile.email})` : 'Conectar cuenta Gmail / Google'}
-          >
-            <GoogleAvatarBadge profile={googleProfile} size="md" />
-            <span className="hidden xl:flex flex-col items-start leading-tight max-w-[125px]">
-              <span className="text-[11px] font-bold text-[var(--sn-text-strong)] truncate w-full">
-                {googleProfile ? googleProfile.name.split(' ')[0] : 'Conectar'}
-              </span>
-              <span className="text-[9.5px] font-semibold text-[var(--sn-muted)] truncate w-full">
-                {googleProfile ? 'Gmail activo' : 'Google'}
-              </span>
-            </span>
-          </button>
-
+          {onChangeView && (
+            <button
+              type="button"
+              onClick={() => onChangeView(activeView === 'home' ? 'studio' : 'home')}
+              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-2xl text-xs font-bold border transition-all duration-200 active:scale-95 whitespace-nowrap flex-shrink-0 ${
+                activeView === 'home'
+                  ? 'bg-[#163a1c] text-white border-[#163a1c] dark:bg-[#a5ec6d] dark:text-[#0d2210] dark:border-[#a5ec6d]'
+                  : 'bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border-black/[0.04] dark:border-white/[0.06]'
+              }`}
+              title={activeView === 'home' ? 'Volver al estudio actual' : 'Ir al panel de Inicio'}
+            >
+              <Home size={14} />
+              <span className="hidden sm:inline">Inicio</span>
+            </button>
+          )}
           <button
             onClick={() => setIsSidebarOpen(true)}
-            className="flex items-center gap-2 px-2.5 sm:px-3.5 py-2 rounded-full bg-[var(--sn-surface)] hover:bg-[var(--sn-surface-2)] text-[var(--sn-text-strong)] border border-[var(--sn-border)] transition-all duration-200 active:scale-95 min-w-0"
+            className="flex items-center gap-2 px-2.5 sm:px-3.5 py-2 rounded-2xl bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border border-black/[0.04] dark:border-white/[0.06] transition-all duration-200 active:scale-95 min-w-0"
             title="Abrir biblioteca de temas y prédicas"
           >
-            <BibleBrandIcon size={16} className="text-[#163a1c] dark:text-white flex-shrink-0" />
-            <span className="font-bold text-xs truncate max-w-[92px] sm:max-w-[140px]">
+            <BibleBrandIcon size={17} className="text-[#1ea952] dark:text-white flex-shrink-0" />
+            <span className="font-bold text-xs sm:text-sm truncate max-w-[105px] sm:max-w-[190px]">
               {activeTopicName || "Biblioteca"}
             </span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#a5ec6d]/28 text-[#163a1c] dark:bg-[#a5ec6d]/18 dark:text-[#a5ec6d] flex-shrink-0">
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/12 text-[#1ea952] dark:bg-[#a5ec6d]/15 dark:text-[#a5ec6d] flex-shrink-0">
               {studies.filter(s => !s.isArchived).length}
             </span>
           </button>
@@ -151,57 +140,26 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Botón Directo: Nueva Prédica en 1 clic */}
           <button
             onClick={onAddStudy}
-            className="hidden sm:flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-[var(--sn-surface)] hover:bg-[var(--sn-surface-2)] text-[var(--sn-text-strong)] border border-[var(--sn-border)] text-xs font-bold transition-all duration-200 active:scale-95 whitespace-nowrap flex-shrink-0"
+            className="flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-2xl bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border border-black/[0.04] dark:border-white/[0.06] text-xs font-bold transition-all duration-200 active:scale-95 whitespace-nowrap flex-shrink-0"
             title="Crear nueva prédica o estudio bíblico"
           >
-            <Plus size={14} className="text-[#1ea952] dark:text-[#a5ec6d]" />
-            <span className="hidden lg:inline">Nueva</span>
+            <Plus size={15} className="text-[#1ea952] dark:text-[#a5ec6d]" />
+            <span className="hidden sm:inline">Nueva Prédica</span>
           </button>
+
+          {/* Indicador del estudio activo */}
+          {activeStudyTitle && (
+            <div className="hidden lg:flex items-center gap-2 pl-1 text-xs text-[#8E8E93] font-medium truncate max-w-[280px] xl:max-w-[380px]">
+              <ChevronRight size={13} className="opacity-50 flex-shrink-0" />
+              <span className="truncate text-[#0F172A]/80 dark:text-neutral-300 font-semibold">
+                {activeStudyTitle}
+              </span>
+            </div>
+          )}
         </div>
 
-        {/* Centro: Navegación estilo Finanzas (Panel / Estudio / Calendario / IA) */}
-        <nav className="hidden md:flex items-center p-1 rounded-full bg-[var(--sn-surface)] border border-[var(--sn-border)] gap-0.5 flex-shrink-0">
-          {([
-            { id: 'dashboard', label: 'Panel', icon: LayoutDashboard },
-            { id: 'studio', label: 'Estudio', icon: BookOpen },
-            { id: 'calendar', label: 'Calendario', icon: Calendar },
-            { id: 'ai', label: 'Asistente IA', icon: Sparkles },
-          ] as const).map(item => {
-            const isActive = activeView === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onChangeView(item.id)}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all active:scale-95 whitespace-nowrap ${
-                  isActive
-                    ? 'sn-pill-active shadow-xs'
-                    : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface-2)]'
-                }`}
-              >
-                <item.icon size={13} />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Derecha: Alertas, Tema, Bloqueo, Imprimir y Modo Prédica */}
+        {/* Derecha: Tema, Bloqueo, Imprimir y Modo Prédica Celestial */}
         <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-          {/* Campana de Recordatorios */}
-          <button
-            type="button"
-            onClick={() => onChangeView('calendar')}
-            className="relative sn-circle-btn w-9 h-9"
-            title="Ver recordatorios y calendario"
-          >
-            <Bell size={15} />
-            {alertsCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#1ea952] dark:bg-[#a5ec6d] text-white dark:text-[#0d2210] text-[9px] font-black flex items-center justify-center shadow-xs">
-                {alertsCount > 9 ? '9+' : alertsCount}
-              </span>
-            )}
-          </button>
           {/* Toggle rápido de tema en móvil */}
           <button
             type="button"
@@ -479,7 +437,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           key={s.id}
                           onClick={() => {
                             onSelectStudy(s.id);
-                            onChangeView('studio');
+                            if (onChangeView) onChangeView('studio');
                             setIsSidebarOpen(false);
                           }}
                           className={`group relative p-4 rounded-2xl cursor-pointer transition-all duration-200 ${

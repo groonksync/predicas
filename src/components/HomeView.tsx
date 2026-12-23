@@ -1,0 +1,466 @@
+import React, { useMemo, useState } from 'react';
+import {
+  FolderOpen,
+  BookOpen,
+  Plus,
+  Search,
+  Calendar,
+  Maximize2,
+  ListOrdered,
+  Archive,
+  ArchiveRestore,
+  Trash2,
+  Sparkles,
+  ArrowRight,
+  X,
+} from 'lucide-react';
+import { Study, Topic } from '../types';
+import { getDateInfo } from '../utils/dateInfo';
+
+interface HomeViewProps {
+  topics: Topic[];
+  studiesMap: Record<string, Study[]>;
+  activeTopicId: string;
+  activeStudyId: string;
+  onSelectTopic: (topicId: string) => void;
+  onOpenStudy: (topicId: string, studyId: string) => void;
+  onEnterPulpit: (topicId: string, studyId: string) => void;
+  onCreateStudy: () => void;
+  onAddTopic: (name: string, description: string) => void;
+  onToggleArchiveStudy: (topicId: string, studyId: string) => void;
+  onDeleteStudy: (topicId: string, studyId: string) => void;
+  onDeleteTopic: (topicId: string) => void;
+  onLoadSample: () => void;
+}
+
+export const HomeView: React.FC<HomeViewProps> = ({
+  topics,
+  studiesMap,
+  activeTopicId,
+  activeStudyId,
+  onSelectTopic,
+  onOpenStudy,
+  onEnterPulpit,
+  onCreateStudy,
+  onAddTopic,
+  onToggleArchiveStudy,
+  onDeleteStudy,
+  onDeleteTopic,
+  onLoadSample,
+}) => {
+  const [selectedFolder, setSelectedFolder] = useState<string>('all');
+  const [filterTab, setFilterTab] = useState<'activos' | 'archivados' | 'todos'>('activos');
+  const [query, setQuery] = useState('');
+  const [isAddingFolder, setIsAddingFolder] = useState(false);
+  const [newFolderName, setNewFolderName] = useState('');
+
+  const allEntries = useMemo(() => {
+    const out: { study: Study; topicId: string; topicName: string }[] = [];
+    topics.forEach(t => {
+      (studiesMap[t.id] || []).forEach(s => {
+        out.push({ study: s, topicId: t.id, topicName: t.name });
+      });
+    });
+    return out;
+  }, [topics, studiesMap]);
+
+  const filteredEntries = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return allEntries.filter(({ study, topicId, topicName }) => {
+      if (selectedFolder !== 'all' && topicId !== selectedFolder) return false;
+      if (filterTab === 'activos' && study.isArchived) return false;
+      if (filterTab === 'archivados' && !study.isArchived) return false;
+      if (q) {
+        const hay = `${study.title} ${study.subtitle || ''} ${study.mainVerse?.reference || ''} ${topicName}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [allEntries, selectedFolder, filterTab, query]);
+
+  const handleCreateFolder = (e: React.FormEvent) => {
+    e.preventDefault();
+    const clean = newFolderName.trim();
+    if (!clean) return;
+    onAddTopic(clean, '');
+    setNewFolderName('');
+    setIsAddingFolder(false);
+  };
+
+  const activeTotal = allEntries.filter(e => !e.study.isArchived).length;
+  const archivedTotal = allEntries.length - activeTotal;
+
+  return (
+    <div className="flex-1 overflow-y-auto bg-[#F4F6F9] dark:bg-[#080809] pb-24 sm:pb-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7 animate-fadeIn">
+        {/* Cabecera */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8E8E93]">
+              Inicio
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0F172A] dark:text-white mt-0.5">
+              Mis Carpetas y Prédicas
+            </h1>
+            <p className="text-xs sm:text-sm text-[#64748B] dark:text-[#8E8E93] mt-0.5">
+              {topics.length} {topics.length === 1 ? 'carpeta' : 'carpetas'} · {activeTotal} {activeTotal === 1 ? 'prédica activa' : 'prédicas activas'}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setIsAddingFolder(v => !v)}
+              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border border-black/[0.06] dark:border-white/[0.08] hover:bg-[#F2F4F7] dark:hover:bg-[#1D1D22] transition-all active:scale-95"
+            >
+              <FolderOpen size={14} className="text-[#1ea952] dark:text-[#a5ec6d]" />
+              <span>Nueva Carpeta</span>
+            </button>
+            <button
+              type="button"
+              onClick={onCreateStudy}
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-bold bg-[#163a1c] hover:bg-[#1f4d26] text-white dark:bg-[#a5ec6d] dark:hover:bg-[#93e454] dark:text-[#0d2210] transition-all active:scale-95 shadow-sm"
+            >
+              <Plus size={15} />
+              <span>Nueva Prédica</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Buscador */}
+        <div className="relative max-w-xl">
+          <Search size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8E8E93]" />
+          <input
+            type="text"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            placeholder="Buscar prédica, pasaje bíblico o carpeta..."
+            className="w-full pl-11 pr-9 py-3 rounded-2xl bg-white dark:bg-[#141417] border border-black/[0.05] dark:border-white/[0.07] text-sm text-[#0F172A] dark:text-white placeholder:text-[#8E8E93] outline-none focus:border-[#1ea952]/60 dark:focus:border-[#a5ec6d]/60 transition-colors"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#8E8E93] hover:text-[#0F172A] dark:hover:text-white"
+              aria-label="Limpiar búsqueda"
+            >
+              <X size={14} />
+            </button>
+          )}
+        </div>
+
+        {/* Formulario inline para nueva carpeta */}
+        {isAddingFolder && (
+          <form
+            onSubmit={handleCreateFolder}
+            className="p-4 rounded-2xl bg-white dark:bg-[#141417] border border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-xl animate-fadeIn"
+          >
+            <input
+              type="text"
+              value={newFolderName}
+              onChange={e => setNewFolderName(e.target.value)}
+              placeholder="Nombre de la nueva carpeta o categoría..."
+              className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#F2F4F7] dark:bg-[#0D0D10] text-sm text-[#0F172A] dark:text-white placeholder:text-[#8E8E93] outline-none"
+              autoFocus
+            />
+            <div className="flex items-center gap-2 justify-end">
+              <button
+                type="button"
+                onClick={() => setIsAddingFolder(false)}
+                className="px-3.5 py-2 text-xs font-semibold text-[#8E8E93] hover:text-[#0F172A] dark:hover:text-white"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 rounded-xl text-xs font-bold bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210] active:scale-95"
+              >
+                Crear carpeta
+              </button>
+            </div>
+          </form>
+        )}
+
+        {/* SECCIÓN: CARPETAS / CATEGORÍAS */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#8E8E93]">
+              Carpetas · {topics.length}
+            </h2>
+            {selectedFolder !== 'all' && (
+              <button
+                type="button"
+                onClick={() => setSelectedFolder('all')}
+                className="text-xs font-bold text-[#1ea952] dark:text-[#a5ec6d] hover:underline"
+              >
+                Ver todas
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+            {/* Tarjeta: Todas las carpetas */}
+            <button
+              type="button"
+              onClick={() => setSelectedFolder('all')}
+              className={`p-4 rounded-2xl border text-left transition-all active:scale-[0.98] flex flex-col justify-between gap-3 ${
+                selectedFolder === 'all'
+                  ? 'bg-[#163a1c] text-white border-[#163a1c] dark:bg-[#a5ec6d] dark:text-[#0d2210] dark:border-[#a5ec6d]'
+                  : 'bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border-black/[0.05] dark:border-white/[0.07] hover:border-[#1ea952]/40'
+              }`}
+            >
+              <span
+                className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                  selectedFolder === 'all'
+                    ? 'bg-white/18 dark:bg-black/12'
+                    : 'bg-[#F2F4F7] dark:bg-[#1E1E22] text-[#1ea952] dark:text-[#a5ec6d]'
+                }`}
+              >
+                <BookOpen size={17} />
+              </span>
+              <div>
+                <div className="text-sm font-bold truncate">Todas</div>
+                <div className={`text-[11px] mt-0.5 ${selectedFolder === 'all' ? 'opacity-80' : 'text-[#8E8E93]'}`}>
+                  {allEntries.length} {allEntries.length === 1 ? 'prédica' : 'prédicas'}
+                </div>
+              </div>
+            </button>
+
+            {topics.map(t => {
+              const count = (studiesMap[t.id] || []).length;
+              const isSelected = selectedFolder === t.id;
+              return (
+                <div
+                  key={t.id}
+                  onClick={() => {
+                    setSelectedFolder(t.id);
+                    onSelectTopic(t.id);
+                  }}
+                  className={`group relative p-4 rounded-2xl border text-left cursor-pointer transition-all active:scale-[0.98] flex flex-col justify-between gap-3 ${
+                    isSelected
+                      ? 'bg-[#163a1c] text-white border-[#163a1c] dark:bg-[#a5ec6d] dark:text-[#0d2210] dark:border-[#a5ec6d]'
+                      : 'bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border-black/[0.05] dark:border-white/[0.07] hover:border-[#1ea952]/40'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                        isSelected
+                          ? 'bg-white/18 dark:bg-black/12'
+                          : 'bg-[#F2F4F7] dark:bg-[#1E1E22] text-[#1ea952] dark:text-[#a5ec6d]'
+                      }`}
+                    >
+                      <FolderOpen size={17} />
+                    </span>
+                    <button
+                      type="button"
+                      onClick={e => {
+                        e.stopPropagation();
+                        if (window.confirm(`¿Eliminar la carpeta "${t.name}" y todas sus prédicas?`)) {
+                          onDeleteTopic(t.id);
+                          if (selectedFolder === t.id) setSelectedFolder('all');
+                        }
+                      }}
+                      className={`p-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity ${
+                        isSelected
+                          ? 'hover:bg-white/15 dark:hover:bg-black/10'
+                          : 'text-[#8E8E93] hover:text-red-500 hover:bg-red-500/10'
+                      }`}
+                      title="Eliminar carpeta"
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold truncate">{t.name}</div>
+                    <div className={`text-[11px] mt-0.5 ${isSelected ? 'opacity-80' : 'text-[#8E8E93]'}`}>
+                      {count} {count === 1 ? 'prédica' : 'prédicas'}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* SECCIÓN: PRÉDICAS / PROYECTOS */}
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#8E8E93]">
+              {selectedFolder === 'all'
+                ? 'Todas las Prédicas'
+                : `Prédicas en «${topics.find(t => t.id === selectedFolder)?.name || ''}»`}{' '}
+              · {filteredEntries.length}
+            </h2>
+
+            <div className="inline-flex bg-white dark:bg-[#141417] border border-black/[0.05] dark:border-white/[0.07] p-1 rounded-xl text-[11px] font-bold self-start sm:self-auto">
+              {([
+                { key: 'activos', label: 'Activos', count: activeTotal },
+                { key: 'archivados', label: 'Archivo', count: archivedTotal },
+                { key: 'todos', label: 'Todos', count: allEntries.length },
+              ] as const).map(tab => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setFilterTab(tab.key)}
+                  className={`px-3 py-1.5 rounded-lg transition-all ${
+                    filterTab === tab.key
+                      ? 'bg-[#F2F4F7] dark:bg-[#222227] text-[#0F172A] dark:text-white shadow-xs'
+                      : 'text-[#8E8E93] hover:text-[#0F172A] dark:hover:text-white'
+                  }`}
+                >
+                  {tab.label} <span className="opacity-60">{tab.count}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {filteredEntries.length === 0 ? (
+            <div className="p-10 rounded-3xl bg-white dark:bg-[#111113] border border-black/[0.05] dark:border-white/[0.07] text-center space-y-4">
+              <div className="w-12 h-12 mx-auto rounded-2xl bg-[#F2F4F7] dark:bg-[#1C1C20] flex items-center justify-center text-[#1ea952] dark:text-[#a5ec6d]">
+                <Sparkles size={20} />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base font-bold text-[#0F172A] dark:text-white">
+                  No hay prédicas en esta vista
+                </h3>
+                <p className="text-xs text-[#8E8E93] max-w-sm mx-auto">
+                  {query
+                    ? 'Prueba con otra búsqueda o limpia el filtro.'
+                    : 'Crea tu primera prédica o carga un ejemplo para explorar todas las herramientas.'}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={onCreateStudy}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-bold bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210] active:scale-95"
+                >
+                  <Plus size={14} />
+                  <span>Nueva Prédica</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onLoadSample}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-bold bg-[#F2F4F7] dark:bg-[#1C1C20] text-[#0F172A] dark:text-white active:scale-95"
+                >
+                  <Sparkles size={14} />
+                  <span>Cargar ejemplo</span>
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              {filteredEntries.map(({ study, topicId, topicName }) => {
+                const info = getDateInfo(study.date);
+                const isCurrent = topicId === activeTopicId && study.id === activeStudyId;
+                const soon = info.tone === 'hoy' || info.tone === 'proxima';
+
+                return (
+                  <div
+                    key={study.id}
+                    onClick={() => onOpenStudy(topicId, study.id)}
+                    className={`group p-5 rounded-3xl bg-white dark:bg-[#111113] border transition-all cursor-pointer flex flex-col justify-between gap-4 hover:border-[#1ea952]/50 dark:hover:border-[#a5ec6d]/40 ${
+                      isCurrent
+                        ? 'border-[#1ea952]/55 dark:border-[#a5ec6d]/45 shadow-sm'
+                        : 'border-black/[0.05] dark:border-white/[0.07]'
+                    }`}
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#F2F4F7] dark:bg-[#1B1B1F] text-[#64748B] dark:text-[#A1A1AA] truncate">
+                          <FolderOpen size={10} />
+                          <span className="truncate">{topicName}</span>
+                        </span>
+
+                        <div className="flex items-center gap-0.5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <button
+                            type="button"
+                            onClick={e => {
+                              e.stopPropagation();
+                              onToggleArchiveStudy(topicId, study.id);
+                            }}
+                            className="p-1.5 rounded-lg text-[#8E8E93] hover:text-[#0F172A] dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
+                            title={study.isArchived ? 'Restaurar' : 'Archivar'}
+                          >
+                            {study.isArchived ? <ArchiveRestore size={13} /> : <Archive size={13} />}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={e => {
+                              e.stopPropagation();
+                              if (window.confirm(`¿Eliminar definitivamente "${study.title}"?`)) {
+                                onDeleteStudy(topicId, study.id);
+                              }
+                            }}
+                            className="p-1.5 rounded-lg text-[#8E8E93] hover:text-red-500 hover:bg-red-500/10"
+                            title="Eliminar"
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
+                      </div>
+
+                      <h3 className="text-base font-bold text-[#0F172A] dark:text-white leading-snug line-clamp-2 group-hover:text-[#1ea952] dark:group-hover:text-[#a5ec6d] transition-colors">
+                        {study.title}
+                      </h3>
+
+                      {study.subtitle && (
+                        <p className="text-xs text-[#8E8E93] line-clamp-1">{study.subtitle}</p>
+                      )}
+
+                      <div className="flex items-center gap-2 flex-wrap pt-1 text-xs text-[#64748B] dark:text-[#9E9EA8]">
+                        <span className="inline-flex items-center gap-1 font-semibold">
+                          <BookOpen size={12} />
+                          {study.mainVerse?.reference || 'Sin pasaje'}
+                        </span>
+                        <span>·</span>
+                        <span className="inline-flex items-center gap-1">
+                          <ListOrdered size={12} />
+                          {study.outlinePoints.length} pts
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 pt-3 border-t border-black/[0.05] dark:border-white/[0.06]">
+                      <span
+                        className={`inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-full ${
+                          soon
+                            ? 'bg-[#a5ec6d] text-[#0d2210]'
+                            : 'bg-[#F2F4F7] dark:bg-[#1B1B1F] text-[#64748B] dark:text-[#A1A1AA]'
+                        }`}
+                      >
+                        <Calendar size={10} />
+                        {info.weekday ? `${info.weekday.slice(0, 3)} ${info.long.replace(/ de \d{4}$/, '')}` : 'Sin fecha'}
+                      </span>
+
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            onEnterPulpit(topicId, study.id);
+                          }}
+                          className="p-2 rounded-xl bg-[#F2F4F7] hover:bg-[#163a1c] hover:text-white dark:bg-[#1B1B1F] dark:hover:bg-[#a5ec6d] dark:hover:text-[#0d2210] text-[#0F172A] dark:text-neutral-300 transition-colors"
+                          title="Modo Púlpito"
+                        >
+                          <Maximize2 size={13} />
+                        </button>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#163a1c] text-white dark:bg-[#a5ec6d] dark:text-[#0d2210]">
+                          Abrir
+                          <ArrowRight size={12} />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+};
+
+export default HomeView;
