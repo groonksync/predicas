@@ -30,6 +30,7 @@ import {
   getYouTubeThumbnail,
   getVideoEmbedInfo,
   detectVideoPlatform,
+  isVerticalVideoUrl,
   VideoPlatform,
 } from '../utils/localMediaStore';
 
@@ -651,7 +652,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
               <p className="sn-eyebrow">
                 Imágenes ({images.length}) · Toca para abrir en grande
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              <div className="columns-2 sm:columns-3 lg:columns-4 gap-3 space-y-3">
                 {images.map((img, idx) => {
                   const src = resolveImageSrc(img);
                   return (
@@ -661,16 +662,16 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                         setLightboxImageIndex(idx);
                         setLightboxZoom(100);
                       }}
-                      className="group relative rounded-[16px] overflow-hidden aspect-video bg-[#111113] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] cursor-pointer transition-all"
+                      className="break-inside-avoid group relative rounded-[16px] overflow-hidden bg-[#111113] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] cursor-pointer transition-all"
                     >
                       {src ? (
                         <img
                           src={src}
                           alt={img.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          className="w-full h-auto block max-h-[380px] object-cover group-hover:scale-[1.03] transition-transform duration-300"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-white/30">
+                        <div className="w-full aspect-video flex items-center justify-center text-white/30">
                           <ImageIcon size={22} />
                         </div>
                       )}
@@ -718,18 +719,25 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
               <p className="sn-eyebrow">
                 Videos ({videos.length}) · Toca la carátula para reproducir en grande
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+              <div className="flex flex-wrap items-start gap-4">
                 {videos.map((vid) => {
                   const platform = detectVideoPlatform(vid.url, vid.isLocal);
                   const meta = PLATFORM_META[platform];
+                  const isVertical = !vid.isLocal && isVerticalVideoUrl(vid.url);
                   const cover = vid.thumbnail || (platform === 'youtube' ? getYouTubeThumbnail(vid.url) : null);
                   return (
                     <div
                       key={vid.id}
                       onClick={() => handleOpenVideo(vid)}
-                      className="group relative rounded-[18px] overflow-hidden bg-[var(--sn-surface)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] cursor-pointer transition-all hover:-translate-y-[1px] flex flex-col"
+                      className={`group relative rounded-[18px] overflow-hidden bg-[var(--sn-surface)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] cursor-pointer transition-all hover:-translate-y-[1px] flex flex-col ${
+                        isVertical
+                          ? 'w-[180px] sm:w-[210px]'
+                          : 'w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]'
+                      }`}
                     >
-                      <div className={`relative aspect-video bg-gradient-to-br ${meta.bg} overflow-hidden flex-shrink-0`}>
+                      <div className={`relative bg-gradient-to-br ${meta.bg} overflow-hidden flex-shrink-0 ${
+                        isVertical ? 'aspect-[9/16]' : 'aspect-video'
+                      }`}>
                         {cover ? (
                           <img
                             src={cover}
@@ -745,22 +753,15 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                           />
                         ) : (
                           <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-white/75 p-4 text-center">
-                            <Film size={26} className="opacity-70" />
-                            <span className="text-[11px] font-bold tracking-wider uppercase opacity-90">{meta.label}</span>
-                            <span className="text-[11px] font-medium text-white/55 line-clamp-1 max-w-[85%]">{vid.title}</span>
+                            <Film size={28} className="opacity-70" />
+                            <span className="text-[11px] font-medium text-white/60 line-clamp-2 max-w-[85%]">{vid.title}</span>
                           </div>
                         )}
 
-                        <div className="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/38 transition-colors flex items-center justify-center">
                           <div className="w-12 h-12 rounded-full bg-[#99f6e4] text-[#042f2e] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
                             <Play size={18} className="ml-0.5 fill-[#042f2e]" />
                           </div>
-                        </div>
-
-                        <div className="absolute top-2.5 left-2.5">
-                          <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md ${meta.badge}`}>
-                            {meta.label}
-                          </span>
                         </div>
 
                         <button

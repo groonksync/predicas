@@ -378,19 +378,19 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                       {study.outlinePoints.length} {study.outlinePoints.length === 1 ? 'punto' : 'puntos'}
                     </span>
                   </div>
-                  <div className="space-y-3">
+                  <div className="space-y-3.5">
                     {study.outlinePoints.map((point, idx) => (
                       <div
                         key={point.id}
-                        className="break-inside-avoid flex items-start gap-3 p-3 rounded-lg border border-neutral-200/80 bg-white"
+                        className="break-inside-avoid flex items-start gap-3 pb-3 border-b border-neutral-100 last:border-b-0"
                       >
                         <span className="w-6 h-6 rounded-md bg-neutral-900 text-white text-[0.72em] font-extrabold flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums">
                           {String(point.number || idx + 1).padStart(2, '0')}
                         </span>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-baseline justify-between gap-2">
-                            <h3 className="font-bold text-[1.0em] text-neutral-950 leading-snug">
-                              {point.title}
+                            <h3 className="font-bold text-[1.02em] text-neutral-950 leading-snug">
+                              {point.title.replace(/^\d+\.\s*/, '')}
                             </h3>
                             {point.scriptureRef && (
                               <span className="text-[0.72em] font-semibold text-[#0d9488] bg-neutral-50 border border-neutral-200 px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
@@ -399,13 +399,53 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                             )}
                           </div>
                           {point.content && (
-                            <p className="text-[0.9em] text-neutral-700 leading-[1.52] font-serif mt-1 whitespace-pre-line">
+                            <p className="text-[0.9em] text-neutral-700 leading-[1.55] font-serif mt-1 whitespace-pre-line">
                               {point.content}
                             </p>
+                          )}
+                          {(point.verses || []).length > 0 && (
+                            <div className="mt-2 pl-3 border-l-2 border-neutral-200 space-y-1">
+                              {(point.verses || []).map(pv => (
+                                <div key={pv.id} className="text-[0.83em] leading-snug">
+                                  <span className="font-bold text-neutral-900">{pv.reference}:</span>{' '}
+                                  <span className="font-serif italic text-neutral-700">{pv.text ? `“${pv.text}”` : ''}</span>
+                                </div>
+                              ))}
+                            </div>
                           )}
                         </div>
                       </div>
                     ))}
+                  </div>
+                </section>
+              )}
+
+              {/* Notas Múltiples personalizadas */}
+              {sections.notes && (study.customNotes || []).some(n => n.content?.trim()) && (
+                <section className="mb-6 print-notes font-sans">
+                  <div className="border-b border-neutral-200 pb-1.5 mb-3">
+                    <h2 className="text-[0.72em] uppercase tracking-[0.14em] font-extrabold text-neutral-800">
+                      Notas del Estudio
+                    </h2>
+                  </div>
+                  <div className="space-y-3">
+                    {(study.customNotes || [])
+                      .filter(n => n.content?.trim())
+                      .map(n => (
+                        <div key={n.id} className="break-inside-avoid p-3.5 rounded-lg border border-neutral-200 bg-neutral-50/50">
+                          <h3 className="text-[0.88em] font-extrabold text-neutral-950 mb-1.5">
+                            {n.title}
+                          </h3>
+                          <div
+                            className="text-[0.86em] text-neutral-800 leading-[1.55] [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4"
+                            dangerouslySetInnerHTML={{
+                              __html: /<\/?[a-z][\s\S]*>/i.test(n.content)
+                                ? n.content
+                                : n.content.replace(/\n/g, '<br/>'),
+                            }}
+                          />
+                        </div>
+                      ))}
                   </div>
                 </section>
               )}

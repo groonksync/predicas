@@ -17,6 +17,7 @@ export interface OutlinePoint {
   scriptureRef?: string;
   content: string;
   verses?: OutlinePointVerse[];
+  used?: boolean;
 }
 
 export interface NoteItem {

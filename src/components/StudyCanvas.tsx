@@ -196,6 +196,16 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
     onUpdateStudy({ ...study, outlinePoints: nextPoints });
   };
 
+  // Marca un punto completo del bosquejo como tachado y lo mueve al final en orden
+  const handleTogglePointUsed = (pointId: string) => {
+    const updated = study.outlinePoints.map(p =>
+      p.id === pointId ? { ...p, used: !p.used } : p
+    );
+    const pending = updated.filter(p => !p.used);
+    const done = updated.filter(p => p.used);
+    onUpdateStudy({ ...study, outlinePoints: [...pending, ...done] });
+  };
+
   // Item proyectado a pantalla completa gigante
   const [projectedItem, setProjectedItem] = useState<PreviewItem | null>(null);
 
@@ -941,7 +951,11 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               return (
                 <div
                   key={point.id}
-                  className="sn-tile group p-4 sm:p-5 hover:border-[var(--sn-border-strong)] transition-all duration-150 space-y-2"
+                  className={`group p-4 sm:p-5 rounded-[14px] border transition-all duration-300 space-y-2 ${
+                    point.used
+                      ? 'bg-[#0d9488]/[0.06] dark:bg-[#99f6e4]/[0.07] border-[#0d9488]/22 dark:border-[#99f6e4]/20 opacity-80'
+                      : 'sn-tile hover:border-[var(--sn-border-strong)]'
+                  }`}
                 >
               {isEditing ? (
                 <div className="space-y-3 animate-fadeIn">
@@ -987,14 +1001,25 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               ) : (
                 <>
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-2.5">
-                    <div
-                      onClick={() => setEditingPointId(point.id)}
-                      className="flex items-start gap-3 cursor-pointer flex-1 min-w-0"
-                    >
-                      <span className="w-7 h-7 rounded-[10px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] text-xs font-bold flex items-center justify-center flex-shrink-0 tabular-nums mt-0.5">
-                        {point.number}
-                      </span>
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0 pt-0.5">
+                    <div className="flex items-start gap-3 flex-1 min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => handleTogglePointUsed(point.id)}
+                        className={`w-7 h-7 rounded-[10px] text-xs font-bold flex items-center justify-center flex-shrink-0 tabular-nums mt-0.5 transition-all duration-300 active:scale-90 ${
+                          point.used
+                            ? 'bg-[#0d9488] text-white dark:bg-[#99f6e4] dark:text-[#042f2e]'
+                            : 'bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] hover:opacity-85'
+                        }`}
+                        title={point.used ? 'Desmarcar punto' : 'Tachar punto y pasarlo abajo'}
+                      >
+                        {point.used ? <Check size={14} /> : point.number}
+                      </button>
+                      <div
+                        onClick={() => setEditingPointId(point.id)}
+                        className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0 pt-0.5 cursor-pointer flex-1 transition-all duration-300 ${
+                          point.used ? 'line-through opacity-75' : ''
+                        }`}
+                      >
                         <h4 className="text-[15px] sm:text-base font-bold text-[var(--sn-text-strong)] leading-snug">
                           {point.title.replace(/^\d+\.\s*/, '')}
                         </h4>
@@ -1061,7 +1086,9 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   {point.content && (
                     <p
                       onClick={() => setEditingPointId(point.id)}
-                      className="text-[var(--sn-muted)] leading-relaxed pl-0 sm:pl-10 cursor-pointer"
+                      className={`text-[var(--sn-muted)] leading-relaxed pl-0 sm:pl-10 cursor-pointer transition-all duration-300 ${
+                        point.used ? 'line-through opacity-70' : ''
+                      }`}
                       style={{ fontSize: `calc(0.9rem * ${fontScale / 100})` }}
                     >
                       {point.content}
@@ -1096,7 +1123,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                             key={pv.id}
                             className={`flex items-start gap-2.5 px-3 py-2 rounded-xl border transition-all duration-300 ${
                               pv.used
-                                ? 'bg-black/[0.02] dark:bg-white/[0.02] border-transparent opacity-50 scale-[0.99]'
+                                ? 'bg-[#0d9488]/[0.07] dark:bg-[#99f6e4]/[0.08] border-[#0d9488]/22 dark:border-[#99f6e4]/20 opacity-80'
                                 : 'bg-[var(--sn-surface)] border-[var(--sn-border)] hover:border-[#0d9488]/45'
                             }`}
                           >
@@ -1281,17 +1308,17 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 <span
                   className={`text-[11px] font-bold px-2.5 sm:px-3 py-1 rounded-full inline-flex items-center gap-1.5 sm:gap-2 ${
                     dateInfo.tone === 'hoy' || dateInfo.tone === 'proxima'
-                      ? 'bg-lime-50 text-[#0d9488] border border-lime-200 dark:bg-[#99f6e4]/12 dark:text-[#99f6e4] dark:border-[#99f6e4]/25'
-                      : 'bg-[#F2F3F5] dark:bg-[#191919] text-[#636366] dark:text-neutral-300'
+                      ? 'bg-[#115e59] text-white border border-[#0f766e] dark:bg-[#99f6e4]/18 dark:text-[#99f6e4] dark:border-[#99f6e4]/35'
+                      : 'bg-[#F2F3F5] dark:bg-[#191919] text-[#334155] dark:text-neutral-200 border border-black/[0.06] dark:border-white/[0.08]'
                   }`}
                   title={dateInfo.message}
                 >
                   {(dateInfo.tone === 'hoy' || dateInfo.tone === 'proxima') && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#99f6e4] flex-shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#fed7aa] dark:bg-[#99f6e4] flex-shrink-0" />
                   )}
-                  <Calendar size={12} className="opacity-75 flex-shrink-0" />
+                  <Calendar size={12} className="opacity-90 flex-shrink-0" />
                   <span className="truncate max-w-[205px] sm:max-w-none">{dateInfo.weekday ? `${dateInfo.weekday}, ${dateInfo.long}` : study.date}</span>
-                  <span className="hidden sm:inline opacity-70 font-medium">· {dateInfo.message}</span>
+                  <span className="hidden sm:inline opacity-90 font-semibold">· {dateInfo.message}</span>
                 </span>
 
                 <span className="text-[11px] font-semibold px-2.5 sm:px-3 py-1 rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-muted)] inline-flex items-center gap-1 tabular-nums" title="Duración estimada">

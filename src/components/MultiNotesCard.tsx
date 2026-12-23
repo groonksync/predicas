@@ -1,17 +1,18 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Plus,
   Trash2,
   Bold,
   Italic,
+  Underline,
+  Strikethrough,
   List,
   ListOrdered,
   CheckSquare,
-  Square,
   StickyNote,
   Edit3,
   Check,
-  Type,
+  Heading2,
 } from 'lucide-react';
 import { NoteItem } from '../types';
 
@@ -21,18 +22,81 @@ interface MultiNotesCardProps {
   fontScale?: number;
 }
 
+const isHtmlContent = (s: string) => /<\/?[a-z][\s\S]*>/i.test(s || '');
+
+const escapeHtml = (s: string) =>
+  s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+// Convierte contenido antiguo Markdown/texto plano a HTML visual real
+const toVisualHtml = (raw: string): string => {
+  if (!raw) return '';
+  if (isHtmlContent(raw)) return raw;
+  return raw
+    .split('\n')
+    .map(line => {
+      let l = escapeHtml(line);
+      if (/^##\s+/.test(l)) {
+        return `<h3 style="font-size:1.12em;font-weight:800;margin:0.45em 0 0.2em;">${l.replace(/^##\s+/, '')}</h3>`;
+      }
+      if (/^-\s*\[[xX]\]\s*/.test(l)) {
+        const text = l.replace(/^-\s*\[[xX]\]\s*/, '');
+        return `<div data-check="true" style="text-decoration:line-through;opacity:0.55;cursor:pointer;">☑ ${text}</div>`;
+      }
+      if (/^-\s*\[ \]\s*/.test(l)) {
+        const text = l.replace(/^-\s*\[ \]\s*/, '');
+        return `<div data-check="false" style="cursor:pointer;">☐ ${text}</div>`;
+      }
+      l = l.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      l = l.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      l = l.replace(/~~([^~]+)~~/g, '<s>$1</s>');
+      return l || '<br>';
+    })
+    .join('<br>')
+    .replace(/<\/h3><br>/g, '</h3>')
+    .replace(/<\/div><br>/g, '</div>');
+};
+
 export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
   notes,
   onChangeNotes,
   fontScale = 100,
 }) => {
   const [activeId, setActiveId] = useState<string>(() => notes[0]?.id || '');
-  const [isEditing, setIsEditing] = useState<boolean>(notes.length > 0 && !notes[0]?.content);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const editorRef = useRef<HTMLDivElement>(null);
+  const lastLoadedIdRef = useRef<string>('');
 
   const activeNote = notes.find(n => n.id === activeId) || notes[0] || null;
+
+  // Sincroniza el HTML solo cuando cambia la nota seleccionada (evita saltos del cursor)
+  useEffect(() => {
+    const el = editorRef.current;
+    if (!el || !activeNote) return;
+    if (lastLoadedIdRef.current !== activeNote.id) {
+      el.innerHTML = toVisualHtml(activeNote.content);
+      lastLoadedIdRef.current = activeNote.id;
+    }
+  }, [activeNote]);
+
+  const commitEditorHtml = () => {
+    if (!activeNote || !editorRef.current) return;
+    const html = editorRef.current.innerHTML;
+    onChangeNotes(
+      notes.map(n =>
+        n.id === activeNote.id
+          ? {
+              ...n,
+              content: html,
+              updatedAt: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
+            }
+          : n
+      )
+    );
+  };
 
   const handleCreateNote = () => {
     const idx = notes.length + 1;
@@ -44,8 +108,8 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
     };
     onChangeNotes([...notes, item]);
     setActiveId(item.id);
-    setIsEditing(true);
-    setTimeout(() => textareaRef.current?.focus(), 40);
+    lastLoadedIdRef.current = '';
+    setTimeout(() => editorRef.current?.focus(), 40);
   };
 
   const handleDeleteNote = (id: string) => {
@@ -53,22 +117,8 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
     onChangeNotes(filtered);
     if (activeId === id) {
       setActiveId(filtered[0]?.id || '');
+      lastLoadedIdRef.current = '';
     }
-  };
-
-  const handleUpdateContent = (content: string) => {
-    if (!activeNote) return;
-    onChangeNotes(
-      notes.map(n =>
-        n.id === activeNote.id
-          ? {
-              ...n,
-              content,
-              updatedAt: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
-            }
-          : n
-      )
-    );
   };
 
   const handleConfirmRename = () => {
@@ -80,160 +130,78 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
     setRenamingId(null);
   };
 
-  // Insertar formato en la posición del cursor
-  const applyFormat = (kind: 'bold' | 'italic' | 'bullet' | 'number' | 'alpha' | 'check' | 'heading') => {
-    if (!activeNote) return;
-    const ta = textareaRef.current;
-    const val = activeNote.content;
-    if (!ta) {
-      return;
-    }
-    const start = ta.selectionStart;
-    const end = ta.selectionEnd;
-    const selected = val.slice(start, end);
-
-    let insert = '';
-    if (kind === 'bold') insert = `**${selected || 'texto en negrita'}**`;
-    else if (kind === 'italic') insert = `*${selected || 'texto en cursiva'}*`;
-    else if (kind === 'heading') insert = `\n## ${selected || 'Subtítulo'}\n`;
-    else if (kind === 'bullet') {
-      const lines = (selected || 'Punto').split('\n');
-      insert = lines.map(l => `• ${l.replace(/^[•\-*]\s*/, '')}`).join('\n');
-    } else if (kind === 'number') {
-      const lines = (selected || 'Primer punto\nSegundo punto').split('\n');
-      insert = lines.map((l, i) => `${i + 1}. ${l.replace(/^\d+\.\s*/, '')}`).join('\n');
-    } else if (kind === 'alpha') {
-      const lines = (selected || 'Inciso A\nInciso B').split('\n');
-      insert = lines
-        .map((l, i) => `${String.fromCharCode(97 + (i % 26))}) ${l.replace(/^[a-z]\)\s*/, '')}`)
-        .join('\n');
-    } else if (kind === 'check') {
-      const lines = (selected || 'Apunte para tachar').split('\n');
-      insert = lines.map(l => `- [ ] ${l.replace(/^-\s*\[[ xX]\]\s*/, '')}`).join('\n');
-    }
-
-    const prefix =
-      (kind === 'bullet' || kind === 'number' || kind === 'alpha' || kind === 'check') &&
-      start > 0 &&
-      val[start - 1] !== '\n'
-        ? '\n'
-        : '';
-
-    const nextVal = val.slice(0, start) + prefix + insert + val.slice(end);
-    handleUpdateContent(nextVal);
-    setTimeout(() => {
-      ta.focus();
-      const pos = start + prefix.length + insert.length;
-      ta.setSelectionRange(pos, pos);
-    }, 10);
+  // Aplica formato real (WYSIWYG) en la selección o cursor
+  const runCmd = (command: string, value?: string) => {
+    const el = editorRef.current;
+    if (!el) return;
+    el.focus();
+    document.execCommand(command, false, value);
+    commitEditorHtml();
   };
 
-  // Alternar tachado interactivo en una línea "- [ ]" <-> "- [x]"
-  const toggleChecklistLine = (lineIndex: number) => {
-    if (!activeNote) return;
-    const lines = activeNote.content.split('\n');
-    const line = lines[lineIndex];
-    if (/^-\s*\[ \]/.test(line)) {
-      lines[lineIndex] = line.replace(/^-\s*\[ \]/, '- [x]');
-    } else if (/^-\s*\[[xX]\]/.test(line)) {
-      lines[lineIndex] = line.replace(/^-\s*\[[xX]\]/, '- [ ]');
-    } else if (line.trim()) {
-      lines[lineIndex] = line.startsWith('~~') && line.endsWith('~~')
-        ? line.slice(2, -2)
-        : `~~${line}~~`;
-    }
-    handleUpdateContent(lines.join('\n'));
-  };
-
-  const renderInline = (text: string) => {
-    const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|~~[^~]+~~)/g);
-    return parts.map((p, idx) => {
-      if (p.startsWith('**') && p.endsWith('**')) {
-        return <strong key={idx} className="font-extrabold text-[var(--sn-text-strong)]">{p.slice(2, -2)}</strong>;
-      }
-      if (p.startsWith('*') && p.endsWith('*')) {
-        return <em key={idx} className="italic">{p.slice(1, -1)}</em>;
-      }
-      if (p.startsWith('~~') && p.endsWith('~~')) {
-        return <span key={idx} className="line-through opacity-55">{p.slice(2, -2)}</span>;
-      }
-      return <React.Fragment key={idx}>{p}</React.Fragment>;
-    });
-  };
-
-  const renderNoteView = (content: string) => {
-    const lines = content.split('\n');
-    if (!content.trim()) {
-      return (
-        <button
-          type="button"
-          onClick={() => setIsEditing(true)}
-          className="w-full py-6 text-center text-xs text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] transition-colors"
-        >
-          Toca aquí o pulsa «Editar» para escribir tus apuntes con formato y tachados.
-        </button>
-      );
-    }
-
-    return (
-      <div
-        className="space-y-1.5 text-[var(--sn-text)] leading-relaxed"
-        style={{ fontSize: `calc(0.875rem * ${fontScale / 100})` }}
-      >
-        {lines.map((line, i) => {
-          const isUnchecked = /^-\s*\[ \]\s*/.test(line);
-          const isChecked = /^-\s*\[[xX]\]\s*/.test(line);
-          const isHeading = /^##\s+/.test(line);
-          const isStrike = /^~~.*~~$/.test(line.trim());
-
-          if (!line.trim()) return <div key={i} className="h-2" />;
-
-          if (isHeading) {
-            return (
-              <h5 key={i} className="text-[1.02em] font-extrabold text-[var(--sn-text-strong)] pt-1.5">
-                {line.replace(/^##\s+/, '')}
-              </h5>
-            );
-          }
-
-          if (isUnchecked || isChecked) {
-            const label = line.replace(/^-\s*\[[ xX]\]\s*/, '');
-            return (
-              <button
-                key={i}
-                type="button"
-                onClick={() => toggleChecklistLine(i)}
-                className={`w-full text-left flex items-start gap-2 px-2.5 py-1.5 rounded-xl transition-all duration-300 ${
-                  isChecked
-                    ? 'bg-black/[0.03] dark:bg-white/[0.03] opacity-55'
-                    : 'hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
-                }`}
-              >
-                {isChecked ? (
-                  <CheckSquare size={15} className="text-[#0d9488] dark:text-[#99f6e4] flex-shrink-0 mt-0.5" />
-                ) : (
-                  <Square size={15} className="text-[var(--sn-muted)] flex-shrink-0 mt-0.5" />
-                )}
-                <span className={`transition-all duration-300 ${isChecked ? 'line-through' : ''}`}>
-                  {renderInline(label)}
-                </span>
-              </button>
-            );
-          }
-
-          return (
-            <div
-              key={i}
-              onDoubleClick={() => toggleChecklistLine(i)}
-              title="Doble clic para tachar / destachar"
-              className={`px-1 cursor-pointer transition-all duration-200 ${isStrike ? 'line-through opacity-50' : ''}`}
-            >
-              {renderInline(isStrike ? line.trim().slice(2, -2) : line)}
-            </div>
-          );
-        })}
-      </div>
+  const insertHeading = () => {
+    const el = editorRef.current;
+    if (!el) return;
+    el.focus();
+    const sel = window.getSelection();
+    const text = sel && sel.toString().trim() ? sel.toString() : 'Subtítulo';
+    document.execCommand(
+      'insertHTML',
+      false,
+      `<h3 style="font-size:1.15em;font-weight:800;margin:0.4em 0 0.2em;line-height:1.3;">${escapeHtml(text)}</h3><div><br></div>`
     );
+    commitEditorHtml();
+  };
+
+  const insertAlphaList = () => {
+    const el = editorRef.current;
+    if (!el) return;
+    el.focus();
+    const sel = window.getSelection();
+    const lines = sel && sel.toString().trim()
+      ? sel.toString().split('\n')
+      : ['Inciso A', 'Inciso B'];
+    const html =
+      `<ol type="a" style="list-style-type:lower-alpha;padding-left:1.5em;margin:0.3em 0;">` +
+      lines.map(l => `<li>${escapeHtml(l)}</li>`).join('') +
+      `</ol><div><br></div>`;
+    document.execCommand('insertHTML', false, html);
+    commitEditorHtml();
+  };
+
+  const insertChecklistItem = () => {
+    const el = editorRef.current;
+    if (!el) return;
+    el.focus();
+    const sel = window.getSelection();
+    const text = sel && sel.toString().trim() ? sel.toString() : 'Apunte para tachar';
+    document.execCommand(
+      'insertHTML',
+      false,
+      `<div data-check="false" style="cursor:pointer;padding:2px 0;">☐ ${escapeHtml(text)}</div>`
+    );
+    commitEditorHtml();
+  };
+
+  // Permite hacer clic en un item ☐ / ☑ dentro del editor para tacharlo al instante
+  const handleEditorClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    const checkEl = target.closest('[data-check]') as HTMLElement | null;
+    if (!checkEl) return;
+    const isChecked = checkEl.getAttribute('data-check') === 'true';
+    const rawText = (checkEl.textContent || '').replace(/^[☐☑]\s*/, '');
+    if (isChecked) {
+      checkEl.setAttribute('data-check', 'false');
+      checkEl.style.textDecoration = 'none';
+      checkEl.style.opacity = '1';
+      checkEl.textContent = `☐ ${rawText}`;
+    } else {
+      checkEl.setAttribute('data-check', 'true');
+      checkEl.style.textDecoration = 'line-through';
+      checkEl.style.opacity = '0.5';
+      checkEl.textContent = `☑ ${rawText}`;
+    }
+    commitEditorHtml();
   };
 
   return (
@@ -339,11 +307,11 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
         </div>
       )}
 
-      {/* Cuerpo de la nota activa */}
+      {/* Cuerpo de la nota activa (Editor WYSIWYG real) */}
       {!activeNote ? (
         <div className="sn-tile p-6 text-center space-y-3">
           <p className="text-xs text-[var(--sn-muted)]">
-            Crea notas separadas con títulos propios, viñetas, numeración, negritas y tachado.
+            Crea notas separadas con títulos propios, subtítulos, negritas, cursivas, listas y tachado.
           </p>
           <button
             type="button"
@@ -356,7 +324,7 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
         </div>
       ) : (
         <div className="sn-tile p-3.5 sm:p-4 space-y-3">
-          {/* Título + alternar Editar / Vista */}
+          {/* Título editable */}
           <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--sn-border)]">
             <input
               type="text"
@@ -369,63 +337,101 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
               placeholder="Título de la nota..."
               className="flex-1 bg-transparent text-sm font-extrabold text-[var(--sn-text-strong)] outline-none min-w-0"
             />
+            {activeNote.updatedAt && (
+              <span className="text-[10px] text-[var(--sn-dim)] font-mono flex-shrink-0">
+                {activeNote.updatedAt}
+              </span>
+            )}
+          </div>
+
+          {/* Barra de herramientas WYSIWYG real */}
+          <div className="flex items-center flex-wrap gap-1 p-1 rounded-xl bg-[var(--sn-surface)] border border-[var(--sn-border)]">
             <button
               type="button"
-              onClick={() => setIsEditing(v => !v)}
-              className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all whitespace-nowrap flex-shrink-0 ${
-                isEditing
-                  ? 'bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e]'
-                  : 'bg-[var(--sn-surface)] border border-[var(--sn-border)] text-[var(--sn-text-strong)]'
-              }`}
+              onMouseDown={e => { e.preventDefault(); insertHeading(); }}
+              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              title="Subtítulo"
             >
-              {isEditing ? 'Listo' : 'Editar'}
+              <Heading2 size={14} />
+            </button>
+            <button
+              type="button"
+              onMouseDown={e => { e.preventDefault(); runCmd('bold'); }}
+              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              title="Negrita"
+            >
+              <Bold size={14} />
+            </button>
+            <button
+              type="button"
+              onMouseDown={e => { e.preventDefault(); runCmd('italic'); }}
+              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              title="Cursiva"
+            >
+              <Italic size={14} />
+            </button>
+            <button
+              type="button"
+              onMouseDown={e => { e.preventDefault(); runCmd('underline'); }}
+              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              title="Subrayado"
+            >
+              <Underline size={14} />
+            </button>
+            <button
+              type="button"
+              onMouseDown={e => { e.preventDefault(); runCmd('strikeThrough'); }}
+              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              title="Tachar texto seleccionado"
+            >
+              <Strikethrough size={14} />
+            </button>
+            <span className="w-px h-4 bg-[var(--sn-border)] mx-0.5" />
+            <button
+              type="button"
+              onMouseDown={e => { e.preventDefault(); runCmd('insertUnorderedList'); }}
+              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              title="Lista con viñetas"
+            >
+              <List size={14} />
+            </button>
+            <button
+              type="button"
+              onMouseDown={e => { e.preventDefault(); runCmd('insertOrderedList'); }}
+              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              title="Lista numerada (1. 2. 3.)"
+            >
+              <ListOrdered size={14} />
+            </button>
+            <button
+              type="button"
+              onMouseDown={e => { e.preventDefault(); insertAlphaList(); }}
+              className="px-2 py-1 rounded-lg text-[11px] font-bold text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              title="Incisos (a. b. c.)"
+            >
+              a)
+            </button>
+            <button
+              type="button"
+              onMouseDown={e => { e.preventDefault(); insertChecklistItem(); }}
+              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              title="Insertar apunte tachable (☐)"
+            >
+              <CheckSquare size={14} />
             </button>
           </div>
 
-          {/* Barra de herramientas de formato */}
-          {isEditing && (
-            <div className="flex items-center flex-wrap gap-1 p-1 rounded-xl bg-[var(--sn-surface)] border border-[var(--sn-border)]">
-              {([
-                { kind: 'heading', icon: Type, title: 'Subtítulo' },
-                { kind: 'bold', icon: Bold, title: 'Negrita' },
-                { kind: 'italic', icon: Italic, title: 'Cursiva' },
-                { kind: 'bullet', icon: List, title: 'Viñetas' },
-                { kind: 'number', icon: ListOrdered, title: 'Numeración (1. 2. 3.)' },
-                { kind: 'check', icon: CheckSquare, title: 'Checklist / Tachado' },
-              ] as const).map(btn => (
-                <button
-                  key={btn.kind}
-                  type="button"
-                  onClick={() => applyFormat(btn.kind)}
-                  className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
-                  title={btn.title}
-                >
-                  <btn.icon size={14} />
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => applyFormat('alpha')}
-                className="px-2 py-1 rounded-lg text-[11px] font-bold text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
-                title="Incisos (a) b) c))"
-              >
-                a)
-              </button>
-            </div>
-          )}
-
-          {isEditing ? (
-            <textarea
-              ref={textareaRef}
-              value={activeNote.content}
-              onChange={e => handleUpdateContent(e.target.value)}
-              rows={6}
-              placeholder="Escribe aquí tus apuntes… Usa los botones superiores para negritas, cursivas, listas o checks para tachar."
-              className="w-full bg-transparent text-sm text-[var(--sn-text)] placeholder:text-[var(--sn-dim)] outline-none resize-y leading-relaxed"
-            />
-          ) : (
-            renderNoteView(activeNote.content)
-          )}
+          {/* Área de escritura visual directa (sin ** ni ##) */}
+          <div
+            ref={editorRef}
+            contentEditable
+            suppressContentEditableWarning
+            onInput={commitEditorHtml}
+            onClick={handleEditorClick}
+            data-placeholder="Escribe aquí tus apuntes… selecciona texto y usa la barra para negritas, cursivas, subtítulos, listas o tachado."
+            className="min-h-[140px] max-h-[420px] overflow-y-auto outline-none leading-relaxed text-[var(--sn-text)] select-text [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol[type=a]]:list-[lower-alpha] [&_h3]:text-[var(--sn-text-strong)] [&_strong]:font-extrabold [&_strong]:text-[var(--sn-text-strong)] [&_em]:italic [&_s]:line-through [&_s]:opacity-60 empty:before:content-[attr(data-placeholder)] empty:before:text-[var(--sn-dim)] empty:before:pointer-events-none"
+            style={{ fontSize: `calc(0.9rem * ${fontScale / 100})` }}
+          />
         </div>
       )}
     </section>
