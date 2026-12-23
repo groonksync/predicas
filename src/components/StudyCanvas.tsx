@@ -379,7 +379,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const renderMainHero = () => {
     const v = study.mainVerse;
     return (
-      <section className="relative overflow-hidden rounded-[26px] bg-[#14161A] dark:bg-[#13161B] border border-sky-500/20 dark:border-[#bae6fd]/20 text-white p-6 sm:p-8 shadow-xl">
+      <section className="relative overflow-hidden rounded-[26px] bg-[#14161A] dark:bg-[#13161B] border border-amber-400/25 dark:border-[#fde68a]/25 text-white p-6 sm:p-8 shadow-xl">
         <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/[0.03] blur-3xl" />
 
         <div className="relative space-y-5">
@@ -387,7 +387,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-[#075985] text-white dark:bg-[#bae6fd]/15 dark:text-[#bae6fd] dark:border dark:border-[#bae6fd]/30">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-[#fde68a] text-[#451a03] dark:bg-[#fde68a]/18 dark:text-[#fde68a] dark:border dark:border-[#fde68a]/35">
                   <BookOpen size={11} />
                   Pasaje principal
                 </span>
@@ -452,7 +452,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
           {/* Texto bíblico escalable */}
           <div className="flex gap-4">
-            <span className="w-1 rounded-full bg-[#bae6fd]/80 flex-shrink-0" />
+            <span className="w-1 rounded-full bg-[#fde68a]/90 flex-shrink-0" />
             <p
               className="font-serif leading-[1.6] select-text"
               style={{ fontSize: `calc(1.3rem * ${fontScale / 100})` }}

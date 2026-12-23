@@ -410,7 +410,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       )}
 
                       <div className="flex items-center gap-2 flex-wrap pt-1 text-xs text-[#64748B] dark:text-[#9E9EA8]">
-                        <span className="inline-flex items-center gap-1 font-semibold">
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#b45309] dark:text-[#fde68a]">
                           <BookOpen size={12} />
                           {study.mainVerse?.reference || 'Sin pasaje'}
                         </span>
@@ -426,7 +426,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       <span
                         className={`inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-full ${
                           soon
-                            ? 'bg-[#bae6fd] text-[#082f49]'
+                            ? 'bg-[#fde68a] text-[#451a03]'
                             : 'bg-[#F2F4F7] dark:bg-[#1B1B1F] text-[#64748B] dark:text-[#A1A1AA]'
                         }`}
                       >

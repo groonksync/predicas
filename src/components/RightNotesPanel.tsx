@@ -489,7 +489,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
               <span className={`text-[9px] font-black px-1.5 py-0.5 rounded-full ${
                 panelMode === 'calendario'
                   ? 'bg-white/25 text-white dark:bg-black/15 dark:text-[#082f49]'
-                  : 'bg-[#0284c7]/18 text-[#0284c7] dark:bg-[#bae6fd]/20 dark:text-[#bae6fd]'
+                  : 'bg-[#fde68a]/35 text-[#b45309] dark:bg-[#fde68a]/20 dark:text-[#fde68a]'
               }`}>
                 {reminders.filter(r => !r.dismissed && r.date >= todayIso).length}
               </span>
@@ -576,7 +576,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                         isSel
                           ? 'bg-[#075985] text-white dark:bg-[#bae6fd] dark:text-[#082f49]'
                           : isStudyDay
-                          ? 'bg-[#bae6fd]/30 text-[#082f49] dark:text-[#bae6fd]'
+                          ? 'bg-[#fde68a]/40 text-[#451a03] dark:bg-[#fde68a]/20 dark:text-[#fde68a]'
                           : isToday
                           ? 'bg-[var(--sn-surface)] border border-[var(--sn-forest)]/40 text-[var(--sn-text-strong)]'
                           : 'hover:bg-[var(--sn-surface)] text-[var(--sn-text)]'
@@ -585,7 +585,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                       {c.day}
                       {hasRem && (
                         <span className={`absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${
-                          isSel ? 'bg-white dark:bg-[#082f49]' : 'bg-[#0284c7] dark:bg-[#bae6fd]'
+                          isSel ? 'bg-[#fde68a]' : 'bg-[#d97706] dark:bg-[#fde68a]'
                         }`} />
                       )}
                     </button>
@@ -612,10 +612,10 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
               <button
                 type="button"
                 onClick={requestNotifs}
-                className="w-full sn-tile p-3 flex items-center justify-between gap-2 hover:border-[#0284c7]/50 transition-colors"
+                className="w-full sn-tile p-3 flex items-center justify-between gap-2 hover:border-[#d97706]/50 transition-colors"
               >
                 <div className="flex items-center gap-2 text-xs font-bold text-[var(--sn-text-strong)]">
-                  <BellRing size={14} className="text-[#0284c7] dark:text-[#bae6fd]" />
+                  <BellRing size={14} className="text-[#d97706] dark:text-[#fde68a]" />
                   <span>Activar notificaciones del navegador</span>
                 </div>
                 <ChevronRight size={14} className="text-[var(--sn-muted)]" />
@@ -676,7 +676,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
                   <div key={rem.id} className="sn-tile p-3 flex items-start justify-between gap-2">
                     <div className={`min-w-0 ${rem.dismissed ? 'opacity-50 line-through' : ''}`}>
                       <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--sn-text-strong)] truncate">
-                        <Bell size={11} className="text-[#0284c7] dark:text-[#bae6fd] flex-shrink-0" />
+                        <Bell size={11} className="text-[#d97706] dark:text-[#fde68a] flex-shrink-0" />
                         <span className="truncate">{rem.note}</span>
                       </div>
                       <p className="text-[10px] text-[var(--sn-muted)] mt-0.5">

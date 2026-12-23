@@ -347,14 +347,14 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                     {study.subtitle}
                   </p>
                 )}
-                <div className="absolute left-0 -bottom-[1px] w-24 h-[2.5px] bg-[#0284c7]" />
+                <div className="absolute left-0 -bottom-[1px] w-24 h-[2.5px] bg-[#d97706]" />
               </div>
 
               {/* 1. Pasaje Central */}
               {sections.mainVerse && study.mainVerse?.reference && (
-                <section className="mb-6 px-5 py-4 bg-neutral-50 border border-neutral-200 border-l-[3.5px] border-l-[#0284c7] rounded-r-xl break-inside-avoid font-sans">
+                <section className="mb-6 px-5 py-4 bg-amber-50/45 border border-neutral-200 border-l-[3.5px] border-l-[#d97706] rounded-r-xl break-inside-avoid font-sans">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-[0.68em] uppercase tracking-[0.14em] font-extrabold text-[#0284c7]">
+                    <span className="text-[0.68em] uppercase tracking-[0.14em] font-extrabold text-[#b45309]">
                       Pasaje Principal
                     </span>
                     <span className="text-[0.76em] font-bold text-neutral-700">
@@ -428,7 +428,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                         className="break-inside-avoid pl-3.5 py-1 border-l-2 border-neutral-300"
                       >
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-[0.72em] font-extrabold text-[#0284c7] tabular-nums">
+                          <span className="text-[0.72em] font-extrabold text-[#b45309] tabular-nums">
                             {idx + 1}.
                           </span>
                           <span className="font-bold text-[0.9em] text-neutral-950">
