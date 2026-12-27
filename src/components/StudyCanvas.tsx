@@ -932,26 +932,27 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           <button
             type="button"
             onClick={handleAddPoint}
-            className="sn-btn-primary flex items-center gap-1.5 px-4 py-2 text-xs whitespace-nowrap"
+            className="panel-btn-compact-primary"
           >
             <Plus size={13} />
             <span>Nuevo Punto</span>
           </button>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="t-stagger space-y-2.5">
           {visiblePoints.length === 0 ? (
             <div className="sn-tile py-8 text-center text-xs text-[var(--sn-muted)]">
               {q ? `Sin puntos que coincidan con “${canvasQuery}”` : 'Aún no hay puntos en este bosquejo.'}
             </div>
           ) : (
-            visiblePoints.map((point) => {
+            visiblePoints.map((point, staggerIdx) => {
               const idx = study.outlinePoints.findIndex(p => p.id === point.id);
               const isEditing = editingPointId === point.id;
               return (
                 <div
                   key={point.id}
-                  className={`group p-4 sm:p-5 rounded-[14px] border transition-all duration-300 space-y-2 ${
+                  style={{ ['--stagger-index' as string]: staggerIdx }}
+                  className={`group p-4 sm:p-5 rounded-[14px] border transition-[border-color,background-color] duration-150 space-y-2 ${
                     point.used
                       ? 'bg-[#0d9488]/[0.06] dark:bg-[#99f6e4]/[0.07] border-[#0d9488]/22 dark:border-[#99f6e4]/20 opacity-80'
                       : 'sn-tile hover:border-[var(--sn-border-strong)]'
@@ -1108,9 +1109,9 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                           setNewPvRef('');
                           setNewPvText('');
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-[#99f6e4]/35 text-[#042f2e] dark:bg-[#99f6e4]/15 dark:text-[#99f6e4] hover:bg-[#99f6e4]/55 transition-all active:scale-95"
+                        className="panel-btn-compact"
                       >
-                        <Plus size={11} />
+                        <Plus size={12} />
                         <span>Versículo</span>
                       </button>
                     </div>
@@ -1345,21 +1346,21 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   </button>
                 )}
 
-                <div className="flex items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] rounded-full p-0.5 text-xs">
+                <div className="flex items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] rounded-[10px] p-0.5 text-xs">
                   <button
                     onClick={() => setFontScale(Math.max(85, fontScale - 10))}
-                    className="px-2 sm:px-2.5 py-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-full transition-colors"
+                    className="h-6 px-2 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-lg transition-colors active:translate-y-px"
                     title="Reducir tamaño de texto"
                   >
                     <ZoomOut size={12} className="hidden sm:inline mr-0.5" />
                     <span>A-</span>
                   </button>
-                  <span className="px-1.5 text-[11px] font-mono font-bold text-[var(--sn-text-strong)] tabular-nums">
+                  <span className="px-1.5 text-[11px] font-mono font-semibold text-[var(--sn-text-strong)] tabular-nums">
                     {fontScale}%
                   </span>
                   <button
                     onClick={() => setFontScale(Math.min(165, fontScale + 10))}
-                    className="px-2 sm:px-2.5 py-1 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-full transition-colors"
+                    className="h-6 px-2 text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] rounded-lg transition-colors active:translate-y-px"
                     title="Aumentar tamaño de texto"
                   >
                     <ZoomIn size={12} className="hidden sm:inline mr-0.5" />
@@ -1367,11 +1368,11 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   </button>
                 </div>
 
-                {/* Acciones del estudio en cápsula limpia */}
-                <div className="flex items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] rounded-full p-0.5">
+                {/* Acciones del estudio en cápsula compacta h-7 */}
+                <div className="flex items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] rounded-[10px] p-0.5">
                   <button
                     onClick={() => setIsEditingHeader(true)}
-                    className="p-2 sm:p-1.5 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface)] transition-colors"
+                    className="h-6 w-7 inline-flex items-center justify-center rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface)] transition-colors active:translate-y-px"
                     title="Editar título y subtítulo"
                   >
                     <Edit2 size={13} />
@@ -1379,7 +1380,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   {onToggleArchiveStudy && (
                     <button
                       onClick={() => onToggleArchiveStudy(study.id)}
-                      className="p-2 sm:p-1.5 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface)] transition-colors"
+                      className="h-6 w-7 inline-flex items-center justify-center rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] hover:bg-[var(--sn-surface)] transition-colors active:translate-y-px"
                       title={study.isArchived ? "Restaurar prédica" : "Archivar prédica"}
                     >
                       {study.isArchived ? <ArchiveRestore size={13} /> : <Archive size={13} />}
@@ -1388,7 +1389,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   {onDeleteStudy && (
                     <button
                       onClick={() => setShowDeleteConfirm(true)}
-                      className="p-2 sm:p-1.5 rounded-full text-[var(--sn-muted)] hover:text-[var(--sn-coral)] hover:bg-[var(--sn-coral)]/10 transition-colors"
+                      className="h-6 w-7 inline-flex items-center justify-center rounded-lg text-[var(--sn-muted)] hover:text-[var(--sn-coral)] hover:bg-[var(--sn-coral)]/10 transition-colors active:translate-y-px"
                       title="Eliminar prédica"
                     >
                       <Trash2 size={13} />
@@ -1399,11 +1400,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 {onToggleOutline && (
                   <button
                     onClick={onToggleOutline}
-                    className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 active:scale-95 whitespace-nowrap ${
-                      isOutlineOpen
-                        ? 'sn-btn-primary'
-                        : 'sn-btn-sec'
-                    }`}
+                    className={isOutlineOpen ? 'panel-btn-compact-primary rounded-full px-3' : 'panel-btn-compact rounded-full px-3'}
                     title={isOutlineOpen ? "Ocultar panel lateral de apuntes" : "Mostrar panel lateral de apuntes"}
                   >
                     <PanelRight size={13} />
@@ -1526,7 +1523,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       </div>
 
       {/* 3. ESPACIO DE TRABAJO BENTO DE ANCHO COMPLETO */}
-      <div className="transition-all duration-200 space-y-5">
+      <div className="t-stagger transition-all duration-200 space-y-5">
         {isDuoPasajeNotas ? (
           <div className={`w-full grid gap-5 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-2' : 'lg:grid-cols-2'} items-start`}>
             {renderMainHero()}

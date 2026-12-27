@@ -313,13 +313,78 @@
     border-color: var(--sn-emerald);
   }
 
-  /* Eyebrow label */
+  /* Eyebrow label (Panelo UI mono metadata) */
   .sn-eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.14em;
     color: var(--sn-muted);
+  }
+
+  /* Botón compacto de toolbar / tabla (Panelo UI h-7 / 28px) */
+  .panel-btn-compact {
+    display: inline-flex;
+    height: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    border-radius: 10px;
+    border: 1px solid var(--sn-border);
+    background-color: var(--sn-surface);
+    padding: 0 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--sn-muted);
+    white-space: nowrap;
+    box-shadow: none;
+    transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+                border-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+                color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+                transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .dark .panel-btn-compact {
+    font-weight: 460;
+    box-shadow: none;
+  }
+  .panel-btn-compact:hover:not(:disabled) {
+    background-color: var(--sn-surface-2);
+    border-color: var(--sn-border-strong);
+    color: var(--sn-text-strong);
+  }
+  .panel-btn-compact:active:not(:disabled):not([aria-haspopup]) {
+    transform: translateY(1px);
+  }
+
+  /* Botón compacto primario de toolbar / tabla (Panelo UI h-7) */
+  .panel-btn-compact-primary {
+    display: inline-flex;
+    height: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background-color: var(--sn-forest);
+    padding: 0 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--sn-forest-ink);
+    white-space: nowrap;
+    box-shadow: none;
+    transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1),
+                transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .dark .panel-btn-compact-primary {
+    font-weight: 500;
+    box-shadow: none;
+  }
+  .panel-btn-compact-primary:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+  .panel-btn-compact-primary:active:not(:disabled):not([aria-haspopup]) {
+    transform: translateY(1px);
   }
 }
 
@@ -440,10 +505,103 @@
   animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Superficie de tarjeta plana con borde limpio (Finanzas) */
+/* Superficie de tarjeta plana con borde limpio (Finanzas + Panelo UI dark rule) */
 .surface-card {
   background-color: var(--sn-surface);
   border: 1px solid var(--sn-border);
+}
+.dark .sn-card,
+.dark .sn-card-lg,
+.dark .sn-tile,
+.dark .surface-card {
+  box-shadow: none;
+}
+
+/* === Sistema de Animaciones Panelo UI (panel-system-ux) === */
+
+/* 1. Entrada escalonada suave con micro-desenfoque (.t-stagger) */
+@keyframes panelo-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--stagger-distance, 12px));
+    filter: blur(var(--stagger-blur, 3px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.t-stagger > * {
+  opacity: 0;
+  animation: panelo-stagger-in var(--stagger-dur, 0.5s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--stagger-index, 0) * var(--stagger-stagger, 40ms));
+}
+
+/* 2. Aparición de página y bloques (.arrive) */
+@keyframes panelo-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.arrive {
+  animation: panelo-arrive 0.22s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* 3. Dibujo de check SVG (.animate-check-draw) */
+@keyframes panelo-check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-check-draw {
+  stroke-dasharray: 24;
+  animation: panelo-check-draw 0.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+/* 4. Freeze durante cambio de tema + View Transitions API */
+.theme-transitioning,
+.theme-transitioning * {
+  transition: none !important;
+}
+
+html[data-look-vt]::view-transition-old(root),
+html[data-look-vt]::view-transition-new(root) {
+  animation-duration: 0.52s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: plus-lighter;
+}
+
+/* 5. Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .t-stagger > *,
+  .arrive,
+  .animate-check-draw,
+  .animate-fadeIn,
+  .animate-scaleIn,
+  .animate-slideRight,
+  .animate-slideLeft,
+  .animate-slideUp {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  html[data-look-vt]::view-transition-old(root),
+  html[data-look-vt]::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
 }
 
 @media print {

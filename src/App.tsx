@@ -76,10 +76,45 @@ export const App: React.FC = () => {
   });
   const [isSettingUpLock, setIsSettingUpLock] = useState(false);
 
+  // Cambio de tema con freeze .theme-transitioning + View Transitions API (Panelo UI)
+  const handleSetTheme = (nextTheme: 'light' | 'dark') => {
+    if (nextTheme === theme) return;
+    const root = document.documentElement;
+    const apply = () => {
+      root.classList.add('theme-transitioning');
+      setTheme(nextTheme);
+      root.classList.toggle('dark', nextTheme === 'dark');
+      document.body.style.backgroundColor = nextTheme === 'dark' ? '#080809' : '#f3f4f6';
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          root.classList.remove('theme-transitioning');
+        });
+      });
+    };
+
+    const docWithVT = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (docWithVT.startViewTransition && !prefersReduced) {
+      root.setAttribute('data-look-vt', 'true');
+      const vt = docWithVT.startViewTransition(apply);
+      vt.finished.finally(() => {
+        root.removeAttribute('data-look-vt');
+      });
+    } else {
+      apply();
+    }
+  };
+
   useEffect(() => {
     localStorage.setItem('study_theme', theme);
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    document.body.style.backgroundColor = theme === 'dark' ? '#000000' : '#FAFAFB';
+    document.body.style.backgroundColor = theme === 'dark' ? '#080809' : '#f3f4f6';
   }, [theme]);
 
   useEffect(() => {
@@ -392,7 +427,7 @@ export const App: React.FC = () => {
           mode={isSettingUpLock ? 'setup' : 'unlock'}
           savedPin={lockPin}
           theme={theme}
-          onToggleTheme={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}
+          onToggleTheme={() => handleSetTheme(theme === 'dark' ? 'light' : 'dark')}
           onUnlock={() => {
             setIsLocked(false);
             localStorage.setItem('predicas_locked', 'false');
@@ -431,7 +466,7 @@ export const App: React.FC = () => {
         onEnterPulpitMode={() => setIsPulpitMode(true)}
         onOpenPrintPreview={() => setIsPrintPreviewOpen(true)}
         theme={theme}
-        setTheme={setTheme}
+        setTheme={handleSetTheme}
         activeTopicName={currentTopic?.name}
         activeStudyTitle={currentStudy?.title}
         hasLockPin={Boolean(lockPin)}
@@ -554,7 +589,7 @@ export const App: React.FC = () => {
         <PulpitMode
           study={currentStudy}
           initialTheme={theme}
-          onThemeChange={setTheme}
+          onThemeChange={handleSetTheme}
           onExit={() => setIsPulpitMode(false)}
           onAddVerse={handleAddVerseToCurrentStudy}
         />

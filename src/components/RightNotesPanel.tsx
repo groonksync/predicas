@@ -527,7 +527,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
         const dayRems = reminders.filter(r => r.date === selectedIso);
 
         return (
-          <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4 scrollbar-none pb-28 min-h-0">
+          <div className="t-stagger flex-1 overflow-y-auto px-4 py-3 space-y-4 scrollbar-none pb-28 min-h-0">
             {/* Tarjeta del calendario compacto */}
             <div className="sn-tile p-3.5 space-y-3">
               <div className="flex items-center justify-between">
@@ -754,7 +754,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
 
       {/* 3. CONTENIDO SEGÚN PESTAÑA */}
       {panelMode === 'taller' && (
-      <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4 scrollbar-none pb-28 min-h-0">
+      <div className="t-stagger flex-1 overflow-y-auto px-4 py-3 space-y-4 scrollbar-none pb-28 min-h-0">
         
         {/* PESTAÑA 1: NOTAS EXEGÉTICAS */}
         {activeTab === 'notas' && (

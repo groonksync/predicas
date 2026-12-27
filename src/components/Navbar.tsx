@@ -138,7 +138,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span className="font-bold text-xs sm:text-sm truncate max-w-[105px] sm:max-w-[190px]">
               {activeTopicName || "Biblioteca"}
             </span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/12 text-[#0d9488] dark:bg-[#99f6e4]/15 dark:text-[#99f6e4] flex-shrink-0">
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/12 text-[#0d9488] dark:bg-[#99f6e4]/15 dark:text-[#99f6e4] flex-shrink-0 tabular-nums">
               {studies.filter(s => !s.isArchived).length}
             </span>
           </button>
@@ -146,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Botón Directo: Nueva Prédica en 1 clic */}
           <button
             onClick={onAddStudy}
-            className="flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-2xl bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border border-black/[0.04] dark:border-white/[0.06] text-xs font-bold transition-all duration-200 active:scale-95 whitespace-nowrap flex-shrink-0"
+            className="flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-8 sm:px-3 rounded-xl bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border border-black/[0.06] dark:border-white/[0.08] text-xs font-medium dark:font-[460] transition-all duration-150 active:not-aria-[haspopup]:translate-y-px whitespace-nowrap flex-shrink-0"
             title="Crear nueva prédica o estudio bíblico"
           >
             <Plus size={15} className="text-[#0d9488] dark:text-[#99f6e4]" />
@@ -156,7 +156,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Centro (Solo Escritorio): Menú de herramientas siempre centrado */}
         {activeView === 'studio' && activeStudyTitle && onQuickAction && (
-          <nav className="hidden md:flex md:absolute md:left-1/2 md:-translate-x-1/2 items-center p-1 rounded-full bg-[#F2F4F7] dark:bg-[#141417] border border-black/[0.05] dark:border-white/[0.07] gap-0.5 flex-shrink-0">
+          <nav className="hidden md:flex md:absolute md:left-1/2 md:-translate-x-1/2 items-center p-0.5 rounded-full bg-[#F2F4F7] dark:bg-[#141417] border border-black/[0.06] dark:border-white/[0.08] gap-0.5 flex-shrink-0">
             {([
               { key: 'buscar', label: 'Buscar', icon: Search },
               { key: 'pasaje', label: 'Pasaje', icon: BookOpen },
@@ -169,7 +169,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={item.key}
                 type="button"
                 onClick={() => onQuickAction(item.key)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#52525B] dark:text-[#A1A1AA] hover:text-[#115e59] dark:hover:text-[#042f2e] hover:bg-[#99f6e4]/85 transition-all active:scale-95 whitespace-nowrap"
+                className="flex h-7 items-center gap-1.5 px-3 rounded-full text-xs font-medium dark:font-[460] text-[#52525B] dark:text-[#A1A1AA] hover:text-[#115e59] dark:hover:text-[#042f2e] hover:bg-[#99f6e4]/85 transition-all duration-150 ease-out active:not-aria-[haspopup]:translate-y-px whitespace-nowrap"
                 title={item.key === 'buscar' ? 'Buscar (⌘K)' : item.label}
               >
                 <item.icon size={13} />

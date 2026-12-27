@@ -111,7 +111,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <button
               type="button"
               onClick={() => setIsAddingFolder(v => !v)}
-              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border border-black/[0.06] dark:border-white/[0.08] hover:bg-[#F2F4F7] dark:hover:bg-[#1D1D22] transition-all active:scale-95"
+              className="panel-btn-compact h-8 px-3 rounded-xl text-xs font-medium dark:font-[460]"
             >
               <FolderOpen size={14} className="text-[#0d9488] dark:text-[#99f6e4]" />
               <span>Nueva Carpeta</span>
@@ -119,9 +119,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <button
               type="button"
               onClick={onCreateStudy}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-bold bg-[#115e59] hover:bg-[#0f766e] text-white dark:bg-[#99f6e4] dark:hover:bg-[#5eead4] dark:text-[#042f2e] transition-all active:scale-95 shadow-sm"
+              className="panel-btn-compact-primary h-8 px-3.5 rounded-xl text-xs font-medium"
             >
-              <Plus size={15} />
+              <Plus size={14} />
               <span>Nueva Prédica</span>
             </button>
           </div>
@@ -191,22 +191,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedFolder('all')}
-                className="text-xs font-bold text-[#0d9488] dark:text-[#99f6e4] hover:underline"
+                className="panel-btn-compact"
               >
                 Ver todas
               </button>
             )}
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+          <div className="t-stagger grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
             {/* Tarjeta: Todas las carpetas */}
             <button
               type="button"
               onClick={() => setSelectedFolder('all')}
-              className={`p-4 rounded-2xl border text-left transition-all active:scale-[0.98] flex flex-col justify-between gap-3 ${
+              style={{ ['--stagger-index' as string]: 0 }}
+              className={`p-4 rounded-2xl border text-left transition-[border-color,background-color] duration-150 flex flex-col justify-between gap-3 ${
                 selectedFolder === 'all'
                   ? 'bg-[#115e59] text-white border-[#115e59] dark:bg-[#99f6e4] dark:text-[#042f2e] dark:border-[#99f6e4]'
-                  : 'bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border-black/[0.05] dark:border-white/[0.07] hover:border-[#0d9488]/40'
+                  : 'bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border-black/[0.05] dark:border-white/[0.07] hover:border-[#0d9488]/40 dark:shadow-none'
               }`}
             >
               <span
@@ -219,27 +220,28 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <BookOpen size={17} />
               </span>
               <div>
-                <div className="text-sm font-bold truncate">Todas</div>
-                <div className={`text-[11px] mt-0.5 ${selectedFolder === 'all' ? 'opacity-80' : 'text-[#8E8E93]'}`}>
+                <div className="text-sm font-semibold dark:font-[520] truncate">Todas</div>
+                <div className={`text-[11px] mt-0.5 tabular-nums ${selectedFolder === 'all' ? 'opacity-80' : 'text-[#8E8E93]'}`}>
                   {allEntries.length} {allEntries.length === 1 ? 'prédica' : 'prédicas'}
                 </div>
               </div>
             </button>
 
-            {topics.map(t => {
+            {topics.map((t, i) => {
               const count = (studiesMap[t.id] || []).length;
               const isSelected = selectedFolder === t.id;
               return (
                 <div
                   key={t.id}
+                  style={{ ['--stagger-index' as string]: i + 1 }}
                   onClick={() => {
                     setSelectedFolder(t.id);
                     onSelectTopic(t.id);
                   }}
-                  className={`group relative p-4 rounded-2xl border text-left cursor-pointer transition-all active:scale-[0.98] flex flex-col justify-between gap-3 ${
+                  className={`group relative p-4 rounded-2xl border text-left cursor-pointer transition-[border-color,background-color] duration-150 flex flex-col justify-between gap-3 ${
                     isSelected
                       ? 'bg-[#115e59] text-white border-[#115e59] dark:bg-[#99f6e4] dark:text-[#042f2e] dark:border-[#99f6e4]'
-                      : 'bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border-black/[0.05] dark:border-white/[0.07] hover:border-[#0d9488]/40'
+                      : 'bg-white dark:bg-[#141417] text-[#0F172A] dark:text-white border-black/[0.05] dark:border-white/[0.07] hover:border-[#0d9488]/40 dark:shadow-none'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -293,7 +295,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               · {filteredEntries.length}
             </h2>
 
-            <div className="inline-flex bg-white dark:bg-[#141417] border border-black/[0.05] dark:border-white/[0.07] p-1 rounded-xl text-[11px] font-bold self-start sm:self-auto">
+            <div role="radiogroup" className="inline-flex items-center rounded-full bg-white dark:bg-[#141417] border border-black/[0.05] dark:border-white/[0.07] p-0.5 text-xs self-start sm:self-auto">
               {([
                 { key: 'activos', label: 'Activos', count: activeTotal },
                 { key: 'archivados', label: 'Archivo', count: archivedTotal },
@@ -302,10 +304,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   key={tab.key}
                   type="button"
+                  data-pressed={filterTab === tab.key ? '' : undefined}
                   onClick={() => setFilterTab(tab.key)}
-                  className={`px-3 py-1.5 rounded-lg transition-all ${
+                  className={`h-7 px-3 rounded-full text-xs font-medium dark:font-[460] transition-all duration-150 ease-out active:scale-[0.97] tabular-nums ${
                     filterTab === tab.key
-                      ? 'bg-[#F2F4F7] dark:bg-[#222227] text-[#0F172A] dark:text-white shadow-xs'
+                      ? 'bg-[#F2F4F7] dark:bg-[#222227] text-[#0F172A] dark:text-white font-semibold shadow-xs dark:shadow-none'
                       : 'text-[#8E8E93] hover:text-[#0F172A] dark:hover:text-white'
                   }`}
                 >
@@ -350,8 +353,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-              {filteredEntries.map(({ study, topicId, topicName }) => {
+            <div className="t-stagger grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              {filteredEntries.map(({ study, topicId, topicName }, idx) => {
                 const info = getDateInfo(study.date);
                 const isCurrent = topicId === activeTopicId && study.id === activeStudyId;
                 const soon = info.tone === 'hoy' || info.tone === 'proxima';
@@ -359,8 +362,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 return (
                   <div
                     key={study.id}
+                    style={{ ['--stagger-index' as string]: idx }}
                     onClick={() => onOpenStudy(topicId, study.id)}
-                    className={`group p-5 rounded-3xl bg-white dark:bg-[#111113] border transition-all cursor-pointer flex flex-col justify-between gap-4 hover:border-[#0d9488]/50 dark:hover:border-[#99f6e4]/40 ${
+                    className={`group p-5 rounded-3xl bg-white dark:bg-[#111113] border transition-[border-color] duration-150 cursor-pointer flex flex-col justify-between gap-4 hover:border-[#0d9488]/50 dark:hover:border-[#99f6e4]/40 dark:shadow-none ${
                       isCurrent
                         ? 'border-[#0d9488]/55 dark:border-[#99f6e4]/45 shadow-sm'
                         : 'border-black/[0.05] dark:border-white/[0.07]'
