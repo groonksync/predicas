@@ -982,10 +982,10 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 <div
                   key={point.id}
                   style={{ ['--stagger-index' as string]: staggerIdx }}
-                  className={`group p-3 sm:p-4 rounded-[14px] border transition-[border-color,background-color] duration-150 space-y-2 ${
+                  className={`group p-3 sm:p-4 rounded-[16px] border transition-[border-color,background-color] duration-150 space-y-2 ${
                     point.used
-                      ? 'bg-[#0d9488]/[0.06] dark:bg-[#99f6e4]/[0.07] border-[#0d9488]/22 dark:border-[#99f6e4]/20 opacity-80'
-                      : 'sn-tile hover:border-[var(--sn-border-strong)]'
+                      ? 'bg-[#0d9488]/[0.06] dark:bg-[#99f6e4]/[0.07] border-[#0d9488]/22 dark:border-[#99f6e4]/20 opacity-75'
+                      : `outline-grad-${staggerIdx % 4} hover:border-[var(--sn-border-strong)]`
                   }`}
                 >
               {isEditing ? (
@@ -1511,7 +1511,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             value={canvasQuery}
             onChange={(e) => setCanvasQuery(e.target.value)}
             placeholder="Buscar bosquejo o versículo..."
-            className="w-full h-9 pl-9 pr-8 text-xs rounded-[10px] bg-[var(--sn-surface-2)] border border-[var(--sn-border)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] outline-none transition-colors"
+            className="w-full h-9 pl-9 pr-8 text-[12.5px] font-sans rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] placeholder:text-[12px] placeholder:font-normal outline-none transition-colors"
           />
           {canvasQuery && (
             <button

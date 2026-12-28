@@ -50,7 +50,7 @@ export const App: React.FC = () => {
     return currentList[0]?.id || '';
   });
 
-  const [isOutlineOpen, setIsOutlineOpen] = useState(true);
+  const [isOutlineOpen, setIsOutlineOpen] = useState(false);
   const [isPulpitMode, setIsPulpitMode] = useState(false);
   const [activeView, setActiveView] = useState<'home' | 'studio'>(() => {
     const saved = localStorage.getItem('predicas_view_simple');
@@ -293,6 +293,7 @@ export const App: React.FC = () => {
     }));
     setActiveTopicId(topicId);
     setActiveStudyId(newStudy.id);
+    setIsOutlineOpen(false);
     setActiveView('studio');
   };
 
@@ -503,6 +504,7 @@ export const App: React.FC = () => {
             onOpenStudy={(topicId, studyId) => {
               setActiveTopicId(topicId);
               setActiveStudyId(studyId);
+              setIsOutlineOpen(false);
               setActiveView('studio');
             }}
             onEnterPulpit={(topicId, studyId) => {
