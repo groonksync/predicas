@@ -1,0 +1,7 @@
+node_modules
+dist
+.git
+.vercel
+.github
+.DS_Store
+*.log
