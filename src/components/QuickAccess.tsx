@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { Study, BibleVerse } from '../types';
 import { MarkdownRenderer } from './MarkdownRenderer';
+import { BibleExplorerModal } from './BibleExplorerModal';
 import { searchBible, RVR1960VerseResult } from '../services/bibleService';
 
 export interface PreviewItem {
@@ -508,8 +509,6 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [preview, setPreview] = useState<{ items: PreviewItem[]; index: number } | null>(null);
-  const [bibleQuery, setBibleQuery] = useState('');
-  const { results: bibleResults, loading: bibleLoading } = useBibleSearch(bibleQuery, 30);
 
   const { verses, points, notes } = useMemo(() => buildStudyItems(study), [study]);
   const addedRefs = useMemo(
@@ -614,7 +613,17 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
 
   return createPortal(
     <>
-      {sheet && (
+      {sheet === 'biblia' && (
+        <BibleExplorerModal
+          onClose={() => setSheet(null)}
+          initialReference={study.mainVerse?.reference}
+          addedRefs={addedRefs}
+          onAddVerse={onAddVerse}
+          onOpenPreview={(items, i) => openPreview(items, i)}
+        />
+      )}
+
+      {sheet && sheet !== 'biblia' && (
         <div
           className="fixed inset-0 z-[65] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setSheet(null)}
@@ -633,38 +642,6 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
               {sheet === 'citas' && renderList(verses, 'Aún no hay versículos en este sermón.')}
               {sheet === 'bosquejo' && renderList(points, 'El bosquejo está vacío.')}
               {sheet === 'notas' && renderList(notes, 'No hay notas todavía.')}
-              {sheet === 'biblia' && (
-                <div className="space-y-2.5">
-                  <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-[#25252C]">
-                    <Search size={15} className="text-[#8E8E93]" />
-                    <input
-                      autoFocus
-                      value={bibleQuery}
-                      onChange={e => setBibleQuery(e.target.value)}
-                      placeholder="Cita (Romanos 8:28) o palabra (misericordia)…"
-                      className="flex-1 bg-transparent text-sm outline-none placeholder:text-neutral-500"
-                    />
-                    {bibleLoading && <Loader2 size={14} className="animate-spin text-neutral-400" />}
-                  </div>
-                  {bibleQuery.trim().length < 3 ? (
-                    <div className="py-6 text-center text-xs text-neutral-500">
-                      Escribe una cita o palabra. Puedes verla en grande o añadirla al sermón al instante.
-                    </div>
-                  ) : bibleResults.length === 0 && !bibleLoading ? (
-                    <div className="py-6 text-center text-xs text-neutral-500">Sin resultados.</div>
-                  ) : (
-                    bibleResults.map((r, i) => (
-                      <BibleRow
-                        key={r.reference}
-                        r={r}
-                        added={addedRefs.has(r.reference)}
-                        onPreview={() => openPreview(bibleResults.map(bibleToItem), i)}
-                        onAdd={onAddVerse ? () => handleAdd(r) : undefined}
-                      />
-                    ))
-                  )}
-                </div>
-              )}
             </div>
           </div>
         </div>
