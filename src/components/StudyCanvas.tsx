@@ -1491,7 +1491,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
         {/* Enfoques rápidos (iOS Segmented Control 4-col en móvil) + interruptores de módulos */}
         <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
-          <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-full text-[11px] font-semibold">
+          <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-0.5 rounded-xl text-[11px] font-medium">
             {([
               { key: 'todo', label: 'Todo', icon: Layers },
               { key: 'pasaje-notas', label: 'Exégesis', icon: Sparkles },
@@ -1502,7 +1502,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 key={p.key}
                 type="button"
                 onClick={() => applyPreset(p.key)}
-                className={`px-1.5 sm:px-3 py-1.5 sm:py-1 rounded-full transition-all flex items-center justify-center gap-1 whitespace-nowrap ${
+                className={`h-7 px-1.5 sm:px-3 rounded-[10px] transition-all duration-150 ease-out active:scale-[0.97] flex items-center justify-center gap-1 whitespace-nowrap ${
                   activePreset === p.key
                     ? 'sn-pill-active'
                     : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'

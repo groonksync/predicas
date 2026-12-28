@@ -437,7 +437,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                             {n.title}
                           </h3>
                           <div
-                            className="text-[0.86em] text-neutral-800 leading-[1.55] [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4"
+                            className="text-[0.86em] text-neutral-800 leading-[1.55] [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4 [&_em]:italic [&_i]:italic [&_strong]:font-extrabold [&_b]:font-extrabold [&_u]:underline [&_s]:line-through [&_strike]:line-through"
                             dangerouslySetInnerHTML={{
                               __html: /<\/?[a-z][\s\S]*>/i.test(n.content)
                                 ? n.content

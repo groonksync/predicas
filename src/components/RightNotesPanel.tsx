@@ -451,7 +451,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
 
         <button
           onClick={onToggle}
-          className="sn-btn-sec flex items-center gap-1.5 px-3 py-1.5 text-xs whitespace-nowrap flex-shrink-0"
+          className="panel-btn-compact"
           title="Ocultar panel lateral"
         >
           <span>Cerrar</span>
@@ -459,15 +459,15 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
         </button>
       </div>
 
-      {/* 1.5. DOS PESTAÑAS PRINCIPALES: Taller de Estudio y Notas | Calendario */}
+      {/* 1.5. DOS PESTAÑAS PRINCIPALES: Taller de Estudio y Notas | Calendario (radios concéntricos) */}
       <div className="px-4 pt-3 pb-1">
-        <div className="grid grid-cols-2 bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-2xl gap-1">
+        <div className="grid grid-cols-2 bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-0.5 rounded-xl gap-0.5">
           <button
             type="button"
             onClick={() => setPanelMode('taller')}
-            className={`py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+            className={`h-8 px-3 rounded-[10px] text-xs font-medium dark:font-[460] transition-all duration-150 ease-out active:scale-[0.97] flex items-center justify-center gap-1.5 whitespace-nowrap ${
               panelMode === 'taller'
-                ? 'bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e] shadow-xs'
+                ? 'bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e] font-semibold shadow-xs dark:shadow-none'
                 : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
             }`}
           >
@@ -477,9 +477,9 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
           <button
             type="button"
             onClick={() => setPanelMode('calendario')}
-            className={`py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+            className={`h-8 px-3 rounded-[10px] text-xs font-medium dark:font-[460] transition-all duration-150 ease-out active:scale-[0.97] flex items-center justify-center gap-1.5 whitespace-nowrap ${
               panelMode === 'calendario'
-                ? 'bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e] shadow-xs'
+                ? 'bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e] font-semibold shadow-xs dark:shadow-none'
                 : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
             }`}
           >

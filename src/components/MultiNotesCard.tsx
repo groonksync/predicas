@@ -67,8 +67,27 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
   const [activeId, setActiveId] = useState<string>(() => notes[0]?.id || '');
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
+  const [activeFormats, setActiveFormats] = useState({
+    bold: false,
+    italic: false,
+    underline: false,
+    strike: false,
+  });
   const editorRef = useRef<HTMLDivElement>(null);
   const lastLoadedIdRef = useRef<string>('');
+
+  const syncFormats = () => {
+    try {
+      setActiveFormats({
+        bold: document.queryCommandState('bold'),
+        italic: document.queryCommandState('italic'),
+        underline: document.queryCommandState('underline'),
+        strike: document.queryCommandState('strikeThrough'),
+      });
+    } catch {
+      // ignore if unsupported
+    }
+  };
 
   const activeNote = notes.find(n => n.id === activeId) || notes[0] || null;
 
@@ -135,7 +154,24 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
     const el = editorRef.current;
     if (!el) return;
     el.focus();
-    document.execCommand(command, false, value);
+    const ok = document.execCommand(command, false, value);
+    // Fallback explícito para cursiva cuando el navegador no aplica styleWithCSS
+    if (command === 'italic' && !ok) {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0) {
+        const range = sel.getRangeAt(0);
+        const em = document.createElement('em');
+        em.style.fontStyle = 'italic';
+        if (range.collapsed) {
+          em.textContent = 'texto';
+          range.insertNode(em);
+        } else {
+          em.appendChild(range.extractContents());
+          range.insertNode(em);
+        }
+      }
+    }
+    syncFormats();
     commitEditorHtml();
   };
 
@@ -344,44 +380,64 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
             )}
           </div>
 
-          {/* Barra de herramientas WYSIWYG real */}
+          {/* Barra de herramientas WYSIWYG real (radios concéntricos h-7) */}
           <div className="flex items-center flex-wrap gap-1 p-1 rounded-xl bg-[var(--sn-surface)] border border-[var(--sn-border)]">
             <button
               type="button"
               onMouseDown={e => { e.preventDefault(); insertHeading(); }}
-              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              className="size-7 inline-flex items-center justify-center rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors active:translate-y-px"
               title="Subtítulo"
             >
               <Heading2 size={14} />
             </button>
             <button
               type="button"
+              data-pressed={activeFormats.bold ? '' : undefined}
               onMouseDown={e => { e.preventDefault(); runCmd('bold'); }}
-              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              className={`size-7 inline-flex items-center justify-center rounded-lg transition-colors active:translate-y-px ${
+                activeFormats.bold
+                  ? 'bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e]'
+                  : 'text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4]'
+              }`}
               title="Negrita"
             >
               <Bold size={14} />
             </button>
             <button
               type="button"
+              data-pressed={activeFormats.italic ? '' : undefined}
               onMouseDown={e => { e.preventDefault(); runCmd('italic'); }}
-              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              className={`size-7 inline-flex items-center justify-center rounded-lg transition-colors active:translate-y-px ${
+                activeFormats.italic
+                  ? 'bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e]'
+                  : 'text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4]'
+              }`}
               title="Cursiva"
             >
               <Italic size={14} />
             </button>
             <button
               type="button"
+              data-pressed={activeFormats.underline ? '' : undefined}
               onMouseDown={e => { e.preventDefault(); runCmd('underline'); }}
-              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              className={`size-7 inline-flex items-center justify-center rounded-lg transition-colors active:translate-y-px ${
+                activeFormats.underline
+                  ? 'bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e]'
+                  : 'text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4]'
+              }`}
               title="Subrayado"
             >
               <Underline size={14} />
             </button>
             <button
               type="button"
+              data-pressed={activeFormats.strike ? '' : undefined}
               onMouseDown={e => { e.preventDefault(); runCmd('strikeThrough'); }}
-              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              className={`size-7 inline-flex items-center justify-center rounded-lg transition-colors active:translate-y-px ${
+                activeFormats.strike
+                  ? 'bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e]'
+                  : 'text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4]'
+              }`}
               title="Tachar texto seleccionado"
             >
               <Strikethrough size={14} />
@@ -390,7 +446,7 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
             <button
               type="button"
               onMouseDown={e => { e.preventDefault(); runCmd('insertUnorderedList'); }}
-              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              className="size-7 inline-flex items-center justify-center rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors active:translate-y-px"
               title="Lista con viñetas"
             >
               <List size={14} />
@@ -398,7 +454,7 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
             <button
               type="button"
               onMouseDown={e => { e.preventDefault(); runCmd('insertOrderedList'); }}
-              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              className="size-7 inline-flex items-center justify-center rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors active:translate-y-px"
               title="Lista numerada (1. 2. 3.)"
             >
               <ListOrdered size={14} />
@@ -406,7 +462,7 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
             <button
               type="button"
               onMouseDown={e => { e.preventDefault(); insertAlphaList(); }}
-              className="px-2 py-1 rounded-lg text-[11px] font-bold text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              className="h-7 px-2 inline-flex items-center justify-center rounded-lg text-[11px] font-bold text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors active:translate-y-px"
               title="Incisos (a. b. c.)"
             >
               a)
@@ -414,22 +470,30 @@ export const MultiNotesCard: React.FC<MultiNotesCardProps> = ({
             <button
               type="button"
               onMouseDown={e => { e.preventDefault(); insertChecklistItem(); }}
-              className="p-1.5 rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors"
+              className="size-7 inline-flex items-center justify-center rounded-lg text-[var(--sn-text)] hover:bg-[#99f6e4]/35 hover:text-[#042f2e] dark:hover:text-[#99f6e4] transition-colors active:translate-y-px"
               title="Insertar apunte tachable (☐)"
             >
               <CheckSquare size={14} />
             </button>
           </div>
 
-          {/* Área de escritura visual directa (sin ** ni ##) */}
+          {/* Área de escritura visual directa (soporta <i>/<em>, <b>/<strong>, <u>, <s>/<strike>) */}
           <div
             ref={editorRef}
             contentEditable
             suppressContentEditableWarning
-            onInput={commitEditorHtml}
-            onClick={handleEditorClick}
+            onInput={() => {
+              syncFormats();
+              commitEditorHtml();
+            }}
+            onKeyUp={syncFormats}
+            onMouseUp={syncFormats}
+            onClick={e => {
+              handleEditorClick(e);
+              syncFormats();
+            }}
             data-placeholder="Escribe aquí tus apuntes… selecciona texto y usa la barra para negritas, cursivas, subtítulos, listas o tachado."
-            className="min-h-[140px] max-h-[420px] overflow-y-auto outline-none leading-relaxed text-[var(--sn-text)] select-text [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol[type=a]]:list-[lower-alpha] [&_h3]:text-[var(--sn-text-strong)] [&_strong]:font-extrabold [&_strong]:text-[var(--sn-text-strong)] [&_em]:italic [&_s]:line-through [&_s]:opacity-60 empty:before:content-[attr(data-placeholder)] empty:before:text-[var(--sn-dim)] empty:before:pointer-events-none"
+            className="min-h-[140px] max-h-[420px] overflow-y-auto outline-none leading-relaxed text-[var(--sn-text)] select-text [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol[type=a]]:list-[lower-alpha] [&_h3]:text-[var(--sn-text-strong)] [&_strong]:font-extrabold [&_strong]:text-[var(--sn-text-strong)] [&_b]:font-extrabold [&_b]:text-[var(--sn-text-strong)] [&_em]:italic [&_i]:italic [&_u]:underline [&_s]:line-through [&_s]:opacity-60 [&_strike]:line-through [&_strike]:opacity-60 empty:before:content-[attr(data-placeholder)] empty:before:text-[var(--sn-dim)] empty:before:pointer-events-none"
             style={{ fontSize: `calc(0.9rem * ${fontScale / 100})` }}
           />
         </div>
