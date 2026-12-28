@@ -1289,10 +1289,17 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const hasRightCol = modules.citas || modules.notas;
 
   return (
-    <main className="flex-1 overflow-y-auto px-2.5 sm:px-6 lg:px-8 pt-3 sm:py-5 pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] sm:pb-24 mx-auto w-full max-w-[1720px] transition-all duration-200 font-sans select-none">
+    <main className="flex-1 overflow-y-auto px-2.5 sm:px-5 lg:px-7 pt-2.5 sm:py-4 pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] sm:pb-16 mx-auto w-full max-w-[1720px] transition-all duration-200 font-sans select-none flex flex-col gap-3 sm:gap-3.5">
       
-      {/* 1. CABECERA BENTO (iOS 27 en smartphone, intacta en escritorio) */}
-      <div className="mb-3.5 sm:mb-4">
+      {/* En smartphone (< lg): Pasaje Principal siempre primero arriba */}
+      {modules.pasaje && (
+        <div className="lg:hidden order-1">
+          {renderMainHero()}
+        </div>
+      )}
+
+      {/* 1. CABECERA BENTO (en móvil va debajo del pasaje y buscador; en escritorio arriba) */}
+      <div className="order-3 lg:order-1">
         {isEditingHeader ? (
           <div className="sn-card space-y-3 p-4 sm:p-5 animate-scaleIn">
             <input
@@ -1465,8 +1472,8 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
         )}
       </div>
 
-      {/* 2. BARRA ÚNICA DE BÚSQUEDA INSTANTÁNEA Y VISTAS (Segmented Control iOS en móvil, pills en escritorio) */}
-      <div className={`mb-4 sm:mb-5 p-2.5 rounded-[22px] sm:rounded-[20px] bg-[var(--sn-surface)] border border-[var(--sn-border)] flex flex-col ${isOutlineOpen ? '2xl:flex-row 2xl:items-center' : 'xl:flex-row xl:items-center'} items-stretch gap-2.5 w-full`}>
+      {/* 2. BARRA ÚNICA DE BÚSQUEDA INSTANTÁNEA Y VISTAS */}
+      <div className={`order-2 p-2 rounded-[18px] bg-[var(--sn-surface)] border border-[var(--sn-border)] flex flex-col ${isOutlineOpen ? '2xl:flex-row 2xl:items-center' : 'xl:flex-row xl:items-center'} items-stretch gap-2 w-full`}>
         {/* Buscador instantáneo estilo pill */}
         <div className="relative flex-1 min-w-[200px]">
           <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--sn-dim)]" />
@@ -1542,21 +1549,21 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       </div>
 
       {/* 3. ESPACIO DE TRABAJO BENTO DE ANCHO COMPLETO */}
-      <div className="t-stagger transition-all duration-200 space-y-5">
+      <div className="order-4 t-stagger transition-all duration-200 space-y-3 sm:space-y-4">
         {isDuoPasajeNotas ? (
-          <div className={`w-full grid gap-5 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-2' : 'lg:grid-cols-2'} items-start`}>
-            {renderMainHero()}
+          <div className={`w-full grid gap-3 sm:gap-4 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-2' : 'lg:grid-cols-2'} items-start`}>
+            <div className="hidden lg:block">{renderMainHero()}</div>
             {renderNotasExegeticas()}
           </div>
         ) : hasLeftCol && hasRightCol ? (
-          <div className={`w-full grid gap-5 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-12' : 'xl:grid-cols-12'} items-start`}>
+          <div className={`w-full grid gap-3 sm:gap-4 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-12' : 'xl:grid-cols-12'} items-start`}>
             {/* Columna principal (Pasaje + Bosquejo): flujo central de predicación */}
-            <div className={`${isOutlineOpen ? '2xl:col-span-7' : 'xl:col-span-7'} space-y-5 min-w-0`}>
-              {modules.pasaje && renderMainHero()}
+            <div className={`${isOutlineOpen ? '2xl:col-span-7' : 'xl:col-span-7'} space-y-3 sm:space-y-4 min-w-0`}>
+              {modules.pasaje && <div className="hidden lg:block">{renderMainHero()}</div>}
               {modules.bosquejo && renderBosquejoSection()}
             </div>
             {/* Columna de apoyo (Módulo de Notas Múltiples + Notas exegéticas) */}
-            <div className={`${isOutlineOpen ? '2xl:col-span-5' : 'xl:col-span-5'} space-y-5 min-w-0`}>
+            <div className={`${isOutlineOpen ? '2xl:col-span-5' : 'xl:col-span-5'} space-y-3 sm:space-y-4 min-w-0`}>
               {modules.citas && (
                 <MultiNotesCard
                   notes={study.customNotes || []}
@@ -1568,8 +1575,8 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             </div>
           </div>
         ) : (
-          <div className="w-full space-y-5">
-            {modules.pasaje && renderMainHero()}
+          <div className="w-full space-y-3 sm:space-y-4">
+            {modules.pasaje && <div className="hidden lg:block">{renderMainHero()}</div>}
             {modules.citas && renderCitasBiblicasSection()}
             {modules.notas && renderNotasExegeticas()}
             {modules.bosquejo && renderBosquejoSection()}

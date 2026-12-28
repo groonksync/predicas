@@ -135,97 +135,120 @@ export const BigPreview: React.FC<{
   }, [index, items.length, onClose, onIndexChange]);
 
   if (!item) return null;
-  const isLong = item.body.length > 420 || item.markdown;
   const isLight = previewTheme === 'light';
+  const charCount = (item.body || '').length;
+  const wordCount = (item.body || '').trim().split(/\s+/).filter(Boolean).length;
+
+  // Auto-ajuste para que cualquier versículo (corto o 30+ palabras) quepa completo en pantalla
+  const autoBaseRem = (() => {
+    if (item.markdown) return 1.15;
+    if (charCount > 480 || wordCount > 80) return 1.15;
+    if (charCount > 320 || wordCount > 55) return 1.38;
+    if (charCount > 210 || wordCount > 36) return 1.65;
+    if (charCount > 135 || wordCount > 24) return 2.05;
+    if (charCount > 80 || wordCount > 14) return 2.55;
+    return 3.15;
+  })();
+
+  const autoTitleRem = (() => {
+    if (charCount > 320) return 1.5;
+    if (charCount > 180) return 1.85;
+    return 2.25;
+  })();
 
   return createPortal(
-    <div className={`fixed inset-0 z-[100] w-screen h-screen min-h-screen overflow-hidden flex flex-col font-sans select-none animate-fadeIn transition-colors duration-200 ${
+    <div className={`fixed inset-0 z-[100] w-screen h-[100dvh] overflow-hidden flex flex-col font-sans select-none animate-fadeIn transition-colors duration-200 ${
       isLight ? 'bg-[#FAFAFC] text-[#121214]' : 'bg-[#000000] text-white'
     }`}>
-      <div className={`flex items-center justify-between px-4 sm:px-8 pt-[max(0.875rem,env(safe-area-inset-top,0px))] pb-3.5 flex-shrink-0 ${
-        isLight ? 'bg-white shadow-xs border-b border-black/[0.05]' : 'bg-[#0A0A0A] border-b border-white/[0.06]'
+      {/* Cabecera limpia y reorganizada para móvil y escritorio */}
+      <div className={`flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-3.5 sm:px-6 pt-[max(0.75rem,env(safe-area-inset-top,0px))] pb-2.5 flex-shrink-0 border-b ${
+        isLight ? 'bg-white border-black/[0.06]' : 'bg-[#0A0A0A] border-white/[0.08]'
       }`}>
-        <span className={`text-xs font-bold uppercase tracking-wider ${isLight ? 'text-[#636366]' : 'text-neutral-400'}`}>
-          {item.label} {items.length > 1 && <span className="ml-2 opacity-60">{index + 1} / {items.length}</span>}
-        </span>
-        <div className="flex items-center gap-2">
-          {/* Alternar tema Claro / Gris */}
-          <div className={`flex items-center p-1 rounded-xl text-xs font-bold ${
-            isLight ? 'bg-[#F2F3F6]' : 'bg-[#1A1A1A]'
-          }`}>
-            <button
-              onClick={() => setPreviewTheme('light')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all whitespace-nowrap ${
-                isLight ? 'bg-white text-[#121214] shadow-xs' : 'opacity-60 hover:opacity-100 text-white'
-              }`}
-            >
-              <Sun size={12} />
-              <span>Claro</span>
-            </button>
-            <button
-              onClick={() => setPreviewTheme('dark')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all whitespace-nowrap ${
-                !isLight ? 'bg-white text-[#121214] shadow-xs' : 'opacity-60 hover:opacity-100 text-[#121214]'
-              }`}
-            >
-              <Moon size={12} />
-              <span>Oscuro</span>
-            </button>
-          </div>
+        <div className="flex items-center gap-2 min-w-0">
+          <span className={`text-[11px] font-mono font-semibold uppercase tracking-[0.12em] truncate ${isLight ? 'text-[#52525B]' : 'text-neutral-400'}`}>
+            {item.label}
+          </span>
+          {items.length > 1 && (
+            <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full tabular-nums flex-shrink-0 ${
+              isLight ? 'bg-[#F2F3F6] text-[#18181B]' : 'bg-white/10 text-neutral-300'
+            }`}>
+              {index + 1}/{items.length}
+            </span>
+          )}
+        </div>
 
-          {/* Zoom tipográfico */}
-          <div className={`flex items-center rounded-xl p-1 gap-1 ${
-            isLight ? 'bg-[#F2F3F6]' : 'bg-[#1A1A1A]'
+        <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 ml-auto">
+          {/* Alternar tema Claro / Oscuro (solo icono en móvil) */}
+          <button
+            type="button"
+            onClick={() => setPreviewTheme(isLight ? 'dark' : 'light')}
+            className={`size-8 rounded-lg flex items-center justify-center border transition-colors ${
+              isLight
+                ? 'bg-[#F4F5F7] border-black/[0.06] text-[#18181B] hover:bg-[#E7E9ED]'
+                : 'bg-[#17171A] border-white/[0.1] text-white hover:bg-[#222227]'
+            }`}
+            title={isLight ? 'Cambiar a oscuro' : 'Cambiar a claro'}
+            aria-label="Cambiar tema"
+          >
+            {isLight ? <Moon size={14} /> : <Sun size={14} />}
+          </button>
+
+          {/* Zoom tipográfico compacto */}
+          <div className={`flex items-center rounded-lg p-0.5 gap-0.5 border ${
+            isLight ? 'bg-[#F4F5F7] border-black/[0.06]' : 'bg-[#17171A] border-white/[0.1]'
           }`}>
             <button
-              onClick={() => setScale(s => Math.max(70, s - 15))}
-              className="p-1.5 rounded-lg opacity-75 hover:opacity-100 active:scale-90 transition-all"
+              type="button"
+              onClick={() => setScale(s => Math.max(60, s - 10))}
+              className="size-7 rounded-md flex items-center justify-center opacity-80 hover:opacity-100 active:scale-95 transition-all"
               title="Reducir tamaño de letra"
             >
-              <ZoomOut size={15} />
+              <ZoomOut size={14} />
             </button>
-            <span className="px-2 text-xs font-mono font-bold min-w-[45px] text-center">{scale}%</span>
+            <span className="px-1 text-[11px] font-mono font-semibold min-w-[38px] text-center tabular-nums">{scale}%</span>
             <button
-              onClick={() => setScale(s => Math.min(250, s + 15))}
-              className="p-1.5 rounded-lg opacity-75 hover:opacity-100 active:scale-90 transition-all"
+              type="button"
+              onClick={() => setScale(s => Math.min(200, s + 10))}
+              className="size-7 rounded-md flex items-center justify-center opacity-80 hover:opacity-100 active:scale-95 transition-all"
               title="Aumentar tamaño de letra"
             >
-              <ZoomIn size={15} />
+              <ZoomIn size={14} />
             </button>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold active:scale-95 transition-all whitespace-nowrap ${
-              isLight ? 'bg-[#1C1C1E] text-white hover:bg-black' : 'bg-white text-[#141416] hover:bg-neutral-200'
+            className={`inline-flex h-8 items-center gap-1.5 px-3 rounded-lg text-xs font-semibold active:scale-95 transition-all whitespace-nowrap ${
+              isLight ? 'bg-[#115e59] text-white hover:bg-[#0f766e]' : 'bg-[#99f6e4] text-[#042f2e] hover:bg-[#5eead4]'
             }`}
           >
-            <X size={14} /> Cerrar
+            <X size={14} />
+            <span>Cerrar</span>
           </button>
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto flex items-center justify-center px-6 sm:px-14 lg:px-24 py-10" onClick={onClose}>
-        <div className="max-w-6xl w-full" onClick={e => e.stopPropagation()}>
+      <div className="flex-1 min-h-0 overflow-y-auto flex items-center justify-center px-5 sm:px-12 lg:px-20 py-4 sm:py-8" onClick={onClose}>
+        <div className="max-w-5xl w-full text-center sm:text-left" onClick={e => e.stopPropagation()}>
           <h2
-            className={`font-black tracking-tight mb-6 ${isLight ? 'text-[#121214]' : 'text-white'}`}
-            style={{ fontSize: `calc(2.75rem * ${scale / 100})`, lineHeight: 1.15 }}
+            className={`font-extrabold tracking-tight mb-3 sm:mb-5 ${isLight ? 'text-[#0f172a]' : 'text-white'}`}
+            style={{ fontSize: `clamp(1.15rem, calc(${autoTitleRem}rem * ${scale / 100}), 3.5rem)`, lineHeight: 1.15 }}
           >
             {item.title}
           </h2>
           {item.markdown ? (
             <div
-              className={`leading-relaxed font-medium ${isLight ? 'text-[#1C1C1E]' : 'text-white'}`}
-              style={{ fontSize: `calc(1.65rem * ${scale / 100})`, lineHeight: 1.55 }}
+              className={`leading-relaxed font-medium text-left ${isLight ? 'text-[#1C1C1E]' : 'text-white'}`}
+              style={{ fontSize: `clamp(0.9rem, calc(${autoBaseRem}rem * ${scale / 100}), 2rem)`, lineHeight: 1.5 }}
             >
               <MarkdownRenderer content={item.body} />
             </div>
           ) : (
             <p
-              className={`font-extrabold leading-snug whitespace-pre-line ${isLight ? 'text-[#121214]' : 'text-white'}`}
+              className={`font-bold sm:font-extrabold leading-[1.32] sm:leading-[1.28] whitespace-pre-line font-serif sm:font-sans ${isLight ? 'text-[#121214]' : 'text-white'}`}
               style={{
-                fontSize: `calc(${isLong ? '2.3rem' : '4rem'} * ${scale / 100})`,
-                lineHeight: 1.25
+                fontSize: `clamp(0.95rem, min(calc(${autoBaseRem}rem * ${scale / 100}), 6.2vw), 4.2rem)`,
               }}
             >
               {item.kind === 'verse' || item.kind === 'bible' ? `“${item.body}”` : item.body}
@@ -650,10 +673,10 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
       {/* BARRA TIPO DOCK DEL IPHONE: solo en smartphone (en escritorio va arriba en la barra superior) */}
       {!preview && (
         <nav
-          className={`md:hidden no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-[max(0.75rem,env(safe-area-inset-bottom))] w-[calc(100%-1.25rem)] max-w-[430px] grid grid-cols-6 gap-1 p-1.5 rounded-[28px] backdrop-blur-2xl border shadow-[0_12px_36px_rgba(0,0,0,0.18)] dark:shadow-[0_14px_42px_rgba(0,0,0,0.68)] font-sans transition-all ${
+          className={`md:hidden no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-[max(0.65rem,env(safe-area-inset-bottom))] w-[calc(100%-1rem)] max-w-[430px] grid grid-cols-6 gap-0.5 p-1 rounded-[26px] backdrop-blur-2xl border shadow-[0_10px_30px_rgba(0,0,0,0.22)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.72)] font-sans transition-colors ${
             variant === 'pulpit'
-              ? 'bg-[#121418]/85 border-white/[0.12]'
-              : 'bg-white/82 border-black/[0.08] dark:bg-[#121418]/85 dark:border-white/[0.12]'
+              ? 'bg-[#111114]/96 border-white/[0.12]'
+              : 'bg-white/95 border-black/[0.08] dark:bg-[#111114]/96 dark:border-white/[0.12]'
           }`}
         >
           {dockButtons.map(b => {
@@ -662,12 +685,12 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
               <button
                 key={b.key}
                 onClick={() => onDock(b.key)}
-                className={`relative flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-1.5 py-1.5 md:px-3.5 md:py-2 rounded-[20px] md:rounded-full text-[10px] md:text-xs font-bold transition-all active:scale-95 whitespace-nowrap min-h-[46px] md:min-h-0 ${
+                className={`relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-[20px] text-[10px] font-bold transition-all active:scale-95 whitespace-nowrap min-h-[46px] ${
                   active
-                    ? 'bg-[#99f6e4] text-[#042f2e] shadow-[0_4px_14px_rgba(153,246,228,0.38)]'
+                    ? 'bg-[#99f6e4] text-[#042f2e]'
                     : variant === 'pulpit'
-                    ? 'text-neutral-300 hover:bg-white/[0.09] hover:text-white'
-                    : 'text-[#52525B] dark:text-[#A1A1AA] hover:bg-teal-500/[0.08] dark:hover:bg-white/[0.08] hover:text-[#0d9488] dark:hover:text-[#5eead4]'
+                    ? 'text-neutral-200 hover:bg-white/[0.09] hover:text-white'
+                    : 'text-[#18181B] dark:text-[#E4E4E7] hover:bg-teal-500/[0.08] dark:hover:bg-white/[0.08] hover:text-[#0d9488] dark:hover:text-[#5eead4]'
                 }`}
                 title={b.key === 'buscar' ? 'Buscar (⌘K)' : b.label}
               >

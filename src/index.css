@@ -8,8 +8,8 @@
   --sn-surface: #ffffff;
   --sn-surface-2: #f4f6f8;
   --sn-ios-bar: rgba(255, 255, 255, 0.94);
-  --sn-border: #eaedf2;
-  --sn-border-strong: #dde2ea;
+  --sn-border: rgba(15, 23, 42, 0.055);
+  --sn-border-strong: rgba(15, 23, 42, 0.095);
   --sn-text-strong: #09090b;
   --sn-text: #18181b;
   --sn-muted: #6b7280;
@@ -46,8 +46,8 @@
   --sn-surface: #111113;
   --sn-surface-2: #171719;
   --sn-ios-bar: rgba(14, 14, 17, 0.94);
-  --sn-border: #202023;
-  --sn-border-strong: #2c2c31;
+  --sn-border: rgba(255, 255, 255, 0.06);
+  --sn-border-strong: rgba(255, 255, 255, 0.11);
   --sn-text-strong: #f4f4f5;
   --sn-text: #e4e4e7;
   --sn-muted: #8c8c94;
@@ -110,6 +110,14 @@
   }
   button, a, [role="button"] {
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent !important;
+    outline: none;
+  }
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible),
+  [role="button"]:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
   }
   /* Evita auto-zoom de Safari en iOS al enfocar inputs en smartphone */
   @media (max-width: 639px) {
