@@ -84,7 +84,11 @@ export const App: React.FC = () => {
       root.classList.add('theme-transitioning');
       setTheme(nextTheme);
       root.classList.toggle('dark', nextTheme === 'dark');
-      document.body.style.backgroundColor = nextTheme === 'dark' ? '#080809' : '#f3f4f6';
+      const bg = nextTheme === 'dark' ? '#080809' : '#f3f4f6';
+      document.body.style.backgroundColor = bg;
+      root.style.backgroundColor = bg;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', bg);
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
           root.classList.remove('theme-transitioning');
@@ -114,7 +118,11 @@ export const App: React.FC = () => {
   useEffect(() => {
     localStorage.setItem('study_theme', theme);
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    document.body.style.backgroundColor = theme === 'dark' ? '#080809' : '#f3f4f6';
+    const bg = theme === 'dark' ? '#080809' : '#f3f4f6';
+    document.body.style.backgroundColor = bg;
+    document.documentElement.style.backgroundColor = bg;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', bg);
   }, [theme]);
 
   useEffect(() => {
@@ -421,7 +429,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className={`h-[100dvh] w-full overflow-hidden flex flex-col ${getThemeClass()} transition-colors duration-200`}>
+    <div className={`fixed inset-0 w-full overflow-hidden flex flex-col ${getThemeClass()} transition-colors duration-200`}>
       {(isLocked || isSettingUpLock) && (
         <LockScreen
           mode={isSettingUpLock ? 'setup' : 'unlock'}
@@ -484,7 +492,7 @@ export const App: React.FC = () => {
         onQuickAction={(key) => setQuickAction({ key, seq: Date.now() })}
       />
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 min-h-0 flex overflow-hidden">
         {activeView === 'home' ? (
           <HomeView
             topics={topics}

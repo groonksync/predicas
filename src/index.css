@@ -372,14 +372,11 @@
     color: #042f2e;
   }
 
-  /* Cápsula de acciones en Pasaje Principal: sin artefacto cuadrado en iOS Safari */
+  /* Cápsula de acciones en Pasaje Principal: cero caja gris en iOS Safari / touch */
   .hero-pill-capsule {
-    isolation: isolate;
-    overflow: hidden;
     border-radius: 9999px;
     background-color: rgba(0, 0, 0, 0.34);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    background-clip: padding-box;
   }
   .hero-pill-btn {
     -webkit-appearance: none;
@@ -391,22 +388,32 @@
     align-items: center;
     justify-content: center;
     border-radius: 9999px;
-    overflow: hidden;
     background-color: transparent;
-    background-clip: padding-box;
     border: 0;
     outline: none;
     box-shadow: none;
     color: rgba(255, 255, 255, 0.92);
-    transition: background-color 140ms ease, color 140ms ease;
+    transition: color 120ms ease;
   }
   .hero-pill-btn:focus,
-  .hero-pill-btn:focus-visible {
-    outline: none;
-    box-shadow: none;
+  .hero-pill-btn:focus-visible,
+  .hero-pill-btn:active {
+    outline: none !important;
+    box-shadow: none !important;
   }
   .hero-pill-btn:active:not(.hero-pill-btn-active) {
-    background-color: rgba(255, 255, 255, 0.16);
+    color: #99f6e4;
+    background-color: transparent !important;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .hero-pill-btn:not(.hero-pill-btn-active),
+    .hero-pill-btn:not(.hero-pill-btn-active):hover,
+    .hero-pill-btn:not(.hero-pill-btn-active):active,
+    .hero-pill-btn:not(.hero-pill-btn-active):focus {
+      background-color: transparent !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
   }
   @media (hover: hover) and (pointer: fine) {
     .hero-pill-btn:hover:not(.hero-pill-btn-active) {

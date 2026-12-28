@@ -429,10 +429,13 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const renderMainHero = () => {
     const v = study.mainVerse;
     return (
-      <section className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#0f514b] via-[#162d36] to-[#6a3418] border border-white/10 text-white p-3.5 sm:p-5 shadow-lg">
-        <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#fb923c]/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#5eead4]/22 blur-3xl" />
-
+      <section
+        className="relative overflow-hidden rounded-[22px] border border-white/10 text-white p-3.5 sm:p-5 shadow-lg"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 92% 8%, rgba(251, 146, 60, 0.30), transparent 52%), radial-gradient(circle at 10% 94%, rgba(94, 234, 212, 0.25), transparent 52%), linear-gradient(135deg, #0f514b 0%, #162d36 52%, #6a3418 100%)',
+        }}
+      >
         <div className="relative space-y-3.5 sm:space-y-4">
           {/* Cabecera: etiqueta, referencia y acciones */}
           <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3.5">
@@ -454,7 +457,10 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             <div className="hero-pill-capsule flex items-center gap-0.5 flex-shrink-0 p-1 text-white">
               <button
                 type="button"
-                onClick={() => setShowChapterContext(!showChapterContext)}
+                onClick={(e) => {
+                  e.currentTarget.blur();
+                  setShowChapterContext(!showChapterContext);
+                }}
                 className={`hero-pill-btn ${showChapterContext ? 'hero-pill-btn-active' : ''}`}
                 title="Leer el capítulo completo"
                 aria-label="Leer el capítulo completo"
@@ -463,7 +469,10 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => handleCopyText(v.text, 'main')}
+                onClick={(e) => {
+                  e.currentTarget.blur();
+                  handleCopyText(v.text, 'main');
+                }}
                 className="hero-pill-btn"
                 title="Copiar texto"
                 aria-label="Copiar texto"
@@ -473,13 +482,16 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               {v.text && (
                 <button
                   type="button"
-                  onClick={() => setProjectedItem({
-                    id: 'main',
-                    kind: 'verse',
-                    label: `Pasaje Central · ${v.version}`,
-                    title: v.reference,
-                    body: v.text
-                  })}
+                  onClick={(e) => {
+                    e.currentTarget.blur();
+                    setProjectedItem({
+                      id: 'main',
+                      kind: 'verse',
+                      label: `Pasaje Central · ${v.version}`,
+                      title: v.reference,
+                      body: v.text
+                    });
+                  }}
                   className="hero-pill-btn"
                   title="Proyectar a pantalla completa"
                   aria-label="Proyectar a pantalla completa"
@@ -490,7 +502,10 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               {onOpenApplyMainVerse && (
                 <button
                   type="button"
-                  onClick={onOpenApplyMainVerse}
+                  onClick={(e) => {
+                    e.currentTarget.blur();
+                    onOpenApplyMainVerse();
+                  }}
                   className="hero-pill-btn"
                   title="Cambiar pasaje central"
                   aria-label="Cambiar pasaje central"
@@ -738,8 +753,8 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
   // 3. Render Notas Exegéticas, Léxico Bíblico y Bloques Homiléticos
   const renderNotasExegeticas = () => (
-    <section className="sn-card-lg p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-200">
-      <div>
+    <section className="sn-card-lg p-3.5 sm:p-5 flex flex-col flex-1 transition-all duration-200">
+      <div className="flex flex-col flex-1 min-h-0">
         <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
           <div className="min-w-0">
             <p className="sn-eyebrow">Estudio y trasfondo</p>
@@ -879,7 +894,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
         ) : (
           <div
             onClick={() => setIsEditingCanvasNotes(true)}
-            className="sn-tile p-4 sm:p-5 font-sans leading-relaxed text-[var(--sn-text)] cursor-text select-text min-h-[120px] hover:border-[var(--sn-border-strong)] transition-colors"
+            className="sn-tile flex-1 p-4 sm:p-5 font-sans leading-relaxed text-[var(--sn-text)] cursor-text select-text min-h-[120px] hover:border-[var(--sn-border-strong)] transition-colors"
             style={{ fontSize: `calc(0.92rem * ${fontScale / 100})` }}
           >
             {study.detailedNotes?.trim() ? (
@@ -932,7 +947,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       : study.outlinePoints;
 
     return (
-      <section className="sn-card-lg p-3.5 sm:p-5 space-y-3 transition-all duration-200">
+      <section className="sn-card-lg p-3.5 sm:p-5 space-y-3 flex-1 transition-all duration-200">
         <div className="flex items-center justify-between gap-2.5">
           <div>
             <p className="sn-eyebrow">Flujo del mensaje</p>
@@ -1303,7 +1318,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const hasRightCol = modules.citas || modules.notas;
 
   return (
-    <main className="flex-1 overflow-y-auto px-1.5 sm:px-2.5 lg:px-3.5 pt-1.5 sm:py-2.5 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-10 mx-auto w-full max-w-[1720px] transition-colors duration-200 font-sans select-none flex flex-col gap-1.5 sm:gap-2">
+    <main className="flex-1 min-h-0 overflow-y-auto px-1.5 sm:px-2.5 lg:px-3.5 pt-1.5 sm:py-2.5 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-10 mx-auto w-full max-w-[1720px] transition-colors duration-200 font-sans select-none flex flex-col gap-1.5 sm:gap-2">
       
       {/* En smartphone (< lg): Pasaje Principal siempre primero arriba */}
       {modules.pasaje && (
@@ -1565,19 +1580,19 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       {/* 3. ESPACIO DE TRABAJO BENTO DE ANCHO COMPLETO */}
       <div className="order-4 t-stagger transition-colors duration-200 space-y-1.5 sm:space-y-2">
         {isDuoPasajeNotas ? (
-          <div className={`w-full grid gap-1.5 sm:gap-2 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-2' : 'lg:grid-cols-2'} items-start`}>
-            <div className="hidden lg:block">{renderMainHero()}</div>
-            {renderNotasExegeticas()}
+          <div className={`w-full grid gap-1.5 sm:gap-2 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-2' : 'lg:grid-cols-2'} items-stretch`}>
+            <div className="hidden lg:flex flex-col">{renderMainHero()}</div>
+            <div className="flex flex-col">{renderNotasExegeticas()}</div>
           </div>
         ) : hasLeftCol && hasRightCol ? (
-          <div className={`w-full grid gap-1.5 sm:gap-2 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-12' : 'xl:grid-cols-12'} items-start`}>
+          <div className={`w-full grid gap-1.5 sm:gap-2 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-12' : 'xl:grid-cols-12'} items-stretch`}>
             {/* Columna principal (Pasaje + Bosquejo): flujo central de predicación */}
-            <div className={`${isOutlineOpen ? '2xl:col-span-7' : 'xl:col-span-7'} space-y-1.5 sm:space-y-2 min-w-0`}>
+            <div className={`${isOutlineOpen ? '2xl:col-span-7' : 'xl:col-span-7'} flex flex-col gap-1.5 sm:gap-2 min-w-0`}>
               {modules.pasaje && <div className="hidden lg:block">{renderMainHero()}</div>}
               {modules.bosquejo && renderBosquejoSection()}
             </div>
             {/* Columna de apoyo (Módulo de Notas Múltiples + Notas exegéticas) */}
-            <div className={`${isOutlineOpen ? '2xl:col-span-5' : 'xl:col-span-5'} space-y-1.5 sm:space-y-2 min-w-0`}>
+            <div className={`${isOutlineOpen ? '2xl:col-span-5' : 'xl:col-span-5'} flex flex-col gap-1.5 sm:gap-2 min-w-0`}>
               {modules.citas && (
                 <MultiNotesCard
                   notes={study.customNotes || []}

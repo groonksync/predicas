@@ -674,7 +674,7 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
       {!preview && (
         <nav
           aria-label="Herramientas rápidas"
-          className={`md:hidden no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-[max(0.65rem,env(safe-area-inset-bottom))] w-[calc(100%-1.5rem)] max-w-[356px] grid grid-cols-6 gap-1 p-1.5 rounded-full font-sans mobile-dock-surface ${
+          className={`md:hidden no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-[max(0.5rem,env(safe-area-inset-bottom,0px))] w-[calc(100%-1.5rem)] max-w-[356px] grid grid-cols-6 gap-1 p-1.5 rounded-full font-sans mobile-dock-surface ${
             variant === 'pulpit' ? 'mobile-dock-pulpit' : ''
           }`}
         >
