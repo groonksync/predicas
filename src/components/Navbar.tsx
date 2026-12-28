@@ -113,29 +113,29 @@ export const Navbar: React.FC<NavbarProps> = ({
       <header className="relative bg-white/95 dark:bg-[#0B0B0D]/95 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.07] pt-[max(0.5rem,env(safe-area-inset-top,0px))] pb-2 sm:py-3 px-3 sm:px-6 lg:px-8 min-h-[3.5rem] sm:min-h-[4rem] flex items-center justify-between gap-2 z-30 select-none font-sans flex-shrink-0 transition-colors duration-200">
         
         {/* Izquierda: Inicio, Icono limpio de Biblia, Biblioteca y Creación Directa */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           {onChangeView && (
             <button
               type="button"
               onClick={() => onChangeView(activeView === 'home' ? 'studio' : 'home')}
-              className={`w-9 h-9 rounded-2xl flex items-center justify-center border transition-all duration-200 active:scale-95 flex-shrink-0 ${
+              className={`size-9 rounded-[10px] flex items-center justify-center border transition-colors duration-150 active:not-aria-[haspopup]:translate-y-px flex-shrink-0 ${
                 activeView === 'home'
                   ? 'bg-[#115e59] text-white border-[#115e59] dark:bg-[#99f6e4] dark:text-[#042f2e] dark:border-[#99f6e4]'
-                  : 'bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border-black/[0.04] dark:border-white/[0.06]'
+                  : 'bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border-black/[0.06] dark:border-white/[0.08]'
               }`}
               title={activeView === 'home' ? 'Volver al estudio actual' : 'Ir al panel de Inicio'}
               aria-label="Inicio"
             >
-              <Home size={15} />
+              <Home size={16} />
             </button>
           )}
           <button
             onClick={() => setIsSidebarOpen(true)}
-            className="flex items-center gap-2 px-2.5 sm:px-3.5 py-2 rounded-2xl bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border border-black/[0.04] dark:border-white/[0.06] transition-all duration-200 active:scale-95 min-w-0"
+            className="flex h-9 items-center gap-2 px-2.5 sm:px-3 rounded-[10px] bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border border-black/[0.06] dark:border-white/[0.08] transition-colors duration-150 active:not-aria-[haspopup]:translate-y-px min-w-0"
             title="Abrir biblioteca de temas y prédicas"
           >
-            <BibleBrandIcon size={17} className="text-[#0d9488] dark:text-white flex-shrink-0" />
-            <span className="font-bold text-xs sm:text-sm truncate max-w-[105px] sm:max-w-[190px]">
+            <BibleBrandIcon size={16} className="text-[#0d9488] dark:text-white flex-shrink-0" />
+            <span className="font-semibold dark:font-[520] text-xs sm:text-[13px] truncate max-w-[105px] sm:max-w-[190px]">
               {activeTopicName || "Biblioteca"}
             </span>
             <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/12 text-[#0d9488] dark:bg-[#99f6e4]/15 dark:text-[#99f6e4] flex-shrink-0 tabular-nums">
@@ -146,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Botón Directo: Nueva Prédica en 1 clic */}
           <button
             onClick={onAddStudy}
-            className="flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-8 sm:px-3 rounded-xl bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border border-black/[0.06] dark:border-white/[0.08] text-xs font-medium dark:font-[460] transition-all duration-150 active:not-aria-[haspopup]:translate-y-px whitespace-nowrap flex-shrink-0"
+            className="flex items-center justify-center gap-1.5 size-9 sm:w-auto sm:h-9 sm:px-3 rounded-[10px] bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] text-[#0F172A] dark:text-white border border-black/[0.06] dark:border-white/[0.08] text-xs font-medium dark:font-[460] transition-colors duration-150 active:not-aria-[haspopup]:translate-y-px whitespace-nowrap flex-shrink-0"
             title="Crear nueva prédica o estudio bíblico"
           >
             <Plus size={15} className="text-[#0d9488] dark:text-[#99f6e4]" />
@@ -185,11 +185,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="w-9 h-9 rounded-2xl bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] border border-black/[0.04] dark:border-white/[0.06] text-[#0F172A] dark:text-white flex items-center justify-center transition-all active:scale-95"
+            className="size-9 rounded-[10px] bg-[#F2F4F7] hover:bg-[#E6EAF0] dark:bg-[#141417] dark:hover:bg-[#1D1D22] border border-black/[0.06] dark:border-white/[0.08] text-[#0F172A] dark:text-white flex items-center justify-center transition-colors duration-150 active:not-aria-[haspopup]:translate-y-px"
             title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
             aria-label={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
           >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
 
           {/* Botón de Bloqueo Privado (PIN) */}

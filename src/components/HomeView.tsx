@@ -89,64 +89,90 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   const activeTotal = allEntries.filter(e => !e.study.isArchived).length;
   const archivedTotal = allEntries.length - activeTotal;
+  const upcomingTotal = allEntries.filter(e => {
+    if (e.study.isArchived) return false;
+    const tone = getDateInfo(e.study.date).tone;
+    return tone === 'hoy' || tone === 'proxima';
+  }).length;
 
   return (
     <div className="flex-1 overflow-y-auto bg-[#F4F6F9] dark:bg-[#080809] pb-24 sm:pb-12">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7 animate-fadeIn">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 animate-fadeIn">
         {/* Cabecera */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8E8E93]">
-              Inicio
-            </p>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0F172A] dark:text-white mt-0.5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1">
+            <p className="sn-eyebrow">Inicio</p>
+            <h1 className="text-2xl sm:text-[28px] font-bold tracking-[-0.03em] text-[#0F172A] dark:text-white leading-tight">
               Mis Carpetas y Prédicas
             </h1>
-            <p className="text-xs sm:text-sm text-[#64748B] dark:text-[#8E8E93] mt-0.5">
-              {topics.length} {topics.length === 1 ? 'carpeta' : 'carpetas'} · {activeTotal} {activeTotal === 1 ? 'prédica activa' : 'prédicas activas'}
-            </p>
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
               onClick={() => setIsAddingFolder(v => !v)}
-              className="panel-btn-compact h-8 px-3 rounded-xl text-xs font-medium dark:font-[460]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#141417] px-3 text-xs font-medium dark:font-[460] text-[#0F172A] dark:text-white hover:bg-[#F2F4F7] dark:hover:bg-[#1D1D22] transition-colors active:not-aria-[haspopup]:translate-y-px"
             >
-              <FolderOpen size={14} className="text-[#0d9488] dark:text-[#99f6e4]" />
+              <FolderOpen size={15} className="text-[#0d9488] dark:text-[#99f6e4]" />
               <span>Nueva Carpeta</span>
             </button>
             <button
               type="button"
               onClick={onCreateStudy}
-              className="panel-btn-compact-primary h-8 px-3.5 rounded-xl text-xs font-medium"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-[#115e59] hover:bg-[#0f766e] text-white dark:bg-[#99f6e4] dark:hover:bg-[#5eead4] dark:text-[#042f2e] px-3.5 text-xs font-semibold transition-colors active:not-aria-[haspopup]:translate-y-px"
             >
-              <Plus size={14} />
+              <Plus size={15} />
               <span>Nueva Prédica</span>
             </button>
           </div>
         </div>
 
-        {/* Buscador */}
-        <div className="relative max-w-xl">
-          <Search size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8E8E93]" />
-          <input
-            type="text"
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            placeholder="Buscar prédica, pasaje bíblico o carpeta..."
-            className="w-full pl-11 pr-9 py-3 rounded-2xl bg-white dark:bg-[#141417] border border-black/[0.05] dark:border-white/[0.07] text-sm text-[#0F172A] dark:text-white placeholder:text-[#8E8E93] outline-none focus:border-[#0d9488]/60 dark:focus:border-[#99f6e4]/60 transition-colors"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#8E8E93] hover:text-[#0F172A] dark:hover:text-white"
-              aria-label="Limpiar búsqueda"
-            >
-              <X size={14} />
-            </button>
-          )}
+        {/* Franja KPI unificada en línea con divisores 1px (diseno-app) */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-2xl bg-white dark:bg-[#111113] border border-black/[0.06] dark:border-white/[0.08] px-5 py-3.5 dark:shadow-none">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {[
+              { label: 'Carpetas', value: topics.length },
+              { label: 'Activas', value: activeTotal },
+              { label: 'Próximas', value: upcomingTotal, accent: upcomingTotal > 0 },
+              { label: 'Archivo', value: archivedTotal },
+            ].map((kpi, idx) => (
+              <React.Fragment key={kpi.label}>
+                {idx > 0 && <span aria-hidden className="hidden sm:block w-px h-7 bg-black/[0.07] dark:bg-white/[0.08]" />}
+                <div className="flex flex-col">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6B7280] dark:text-[#8E8E93]">
+                    {kpi.label}
+                  </span>
+                  <span className={`text-xl font-semibold tracking-tight tabular-nums leading-tight mt-0.5 ${
+                    kpi.accent ? 'text-[#0d9488] dark:text-[#99f6e4]' : 'text-[#0F172A] dark:text-white'
+                  }`}>
+                    {kpi.value}
+                  </span>
+                </div>
+              </React.Fragment>
+            ))}
+          </div>
+
+          {/* Buscador integrado (h-9 rounded-xl) */}
+          <div className="relative w-full lg:w-80 flex-shrink-0">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8E8E93]" />
+            <input
+              type="text"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              placeholder="Buscar prédica, pasaje o carpeta..."
+              className="h-9 w-full pl-9 pr-8 rounded-[10px] bg-[#F4F6F9] dark:bg-[#17171A] border border-transparent focus:border-[#0d9488]/60 dark:focus:border-[#99f6e4]/50 text-xs sm:text-[13px] text-[#0F172A] dark:text-white placeholder:text-[#8E8E93] outline-none transition-colors"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#8E8E93] hover:text-[#0F172A] dark:hover:text-white"
+                aria-label="Limpiar búsqueda"
+              >
+                <X size={13} />
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Formulario inline para nueva carpeta */}
@@ -295,7 +321,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               · {filteredEntries.length}
             </h2>
 
-            <div role="radiogroup" className="inline-flex items-center rounded-full bg-white dark:bg-[#141417] border border-black/[0.05] dark:border-white/[0.07] p-0.5 text-xs self-start sm:self-auto">
+            <div role="radiogroup" className="inline-flex items-center rounded-xl bg-white dark:bg-[#141417] border border-black/[0.06] dark:border-white/[0.08] p-0.5 text-xs self-start sm:self-auto">
               {([
                 { key: 'activos', label: 'Activos', count: activeTotal },
                 { key: 'archivados', label: 'Archivo', count: archivedTotal },
@@ -306,7 +332,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   type="button"
                   data-pressed={filterTab === tab.key ? '' : undefined}
                   onClick={() => setFilterTab(tab.key)}
-                  className={`h-7 px-3 rounded-full text-xs font-medium dark:font-[460] transition-all duration-150 ease-out active:scale-[0.97] tabular-nums ${
+                  className={`h-7 px-3 rounded-[10px] text-xs font-medium dark:font-[460] transition-all duration-150 ease-out active:scale-[0.97] tabular-nums ${
                     filterTab === tab.key
                       ? 'bg-[#F2F4F7] dark:bg-[#222227] text-[#0F172A] dark:text-white font-semibold shadow-xs dark:shadow-none'
                       : 'text-[#8E8E93] hover:text-[#0F172A] dark:hover:text-white'

@@ -158,6 +158,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   // Punto del bosquejo en edición rápida
   const [editingPointId, setEditingPointId] = useState<string | null>(null);
   const [pointVersePickerId, setPointVersePickerId] = useState<string | null>(null);
+  const [collapsedVersesPoints, setCollapsedVersesPoints] = useState<Record<string, boolean>>({});
   const [newPvRef, setNewPvRef] = useState('');
   const [newPvText, setNewPvText] = useState('');
 
@@ -1099,12 +1100,28 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   {/* Versículos complementarios asignados a este punto (tachado animado + auto-orden) */}
                   <div className="pl-0 sm:pl-10 pt-2 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--sn-muted)]">
-                        Versículos de este punto {(point.verses || []).length > 0 ? `(${(point.verses || []).filter(v => !v.used).length} pendientes)` : ''}
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCollapsedVersesPoints(prev => ({
+                            ...prev,
+                            [point.id]: !prev[point.id],
+                          }))
+                        }
+                        className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)] transition-colors"
+                        title={(point.verses || []).length > 0 ? 'Mostrar u ocultar versículos de este punto' : undefined}
+                      >
+                        {(point.verses || []).length > 0 && (
+                          collapsedVersesPoints[point.id] ? <ChevronRight size={12} /> : <ChevronDown size={12} />
+                        )}
+                        <span className="tabular-nums">
+                          Versículos de este punto {(point.verses || []).length > 0 ? `(${(point.verses || []).filter(v => !v.used).length} pendientes)` : ''}
+                        </span>
+                      </button>
                       <button
                         type="button"
                         onClick={() => {
+                          setCollapsedVersesPoints(prev => ({ ...prev, [point.id]: false }));
                           setPointVersePickerId(prev => (prev === point.id ? null : point.id));
                           setNewPvRef('');
                           setNewPvText('');
@@ -1117,7 +1134,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                     </div>
 
                     {/* Lista de versículos del punto con check y reordenamiento automático */}
-                    {(point.verses || []).length > 0 && (
+                    {!collapsedVersesPoints[point.id] && (point.verses || []).length > 0 && (
                       <div className="space-y-1.5">
                         {(point.verses || []).map((pv) => (
                           <div
@@ -1424,20 +1441,22 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 )}
               </div>
 
-              {/* Resumen rápido en cuadros anidados (proporcionado en iPhone, flex en escritorio) */}
-              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap flex-shrink-0 text-[11px] font-semibold">
+              {/* Resumen rápido inline con divisores 1px (diseno-app: cero tarjetas dentro de tarjetas) */}
+              <div className="flex items-center gap-3 flex-wrap flex-shrink-0 text-xs font-medium text-[var(--sn-muted)] tabular-nums">
                 {study.mainVerse?.reference && (
-                  <span className="sn-tile inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[var(--sn-text-strong)] font-bold">
-                    <BookOpen size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
+                  <span className="inline-flex items-center gap-1.5 text-[var(--sn-text-strong)] font-semibold">
+                    <BookOpen size={13} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
                     <span>{study.mainVerse.reference}</span>
                   </span>
                 )}
-                <span className="sn-tile inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[var(--sn-muted)] tabular-nums">
-                  <Bookmark size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
+                {study.mainVerse?.reference && <span aria-hidden className="w-px h-3.5 bg-[var(--sn-border-strong)]" />}
+                <span className="inline-flex items-center gap-1.5">
+                  <Bookmark size={13} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
                   <span>{study.relatedVerses.length} citas</span>
                 </span>
-                <span className="sn-tile inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[var(--sn-muted)] tabular-nums">
-                  <ListOrdered size={12} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
+                <span aria-hidden className="w-px h-3.5 bg-[var(--sn-border-strong)]" />
+                <span className="inline-flex items-center gap-1.5">
+                  <ListOrdered size={13} className="text-[var(--sn-emerald)] dark:text-[var(--sn-lime)] flex-shrink-0" />
                   <span>{study.outlinePoints.length} pts</span>
                 </span>
               </div>
@@ -1456,7 +1475,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             value={canvasQuery}
             onChange={(e) => setCanvasQuery(e.target.value)}
             placeholder="Buscar bosquejo o versículo..."
-            className="w-full pl-9 pr-8 py-2.5 sm:py-2 text-xs rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] outline-none transition-colors"
+            className="w-full h-9 pl-9 pr-8 text-xs rounded-[10px] bg-[var(--sn-surface-2)] border border-[var(--sn-border)] focus:border-[var(--sn-emerald)] text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] outline-none transition-colors"
           />
           {canvasQuery && (
             <button

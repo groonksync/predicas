@@ -719,7 +719,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
               <p className="sn-eyebrow">
                 Videos ({videos.length}) · Toca la carátula para reproducir en grande
               </p>
-              <div className="flex flex-wrap items-start gap-4">
+              <div className="flex flex-wrap items-stretch gap-4">
                 {videos.map((vid) => {
                   const platform = detectVideoPlatform(vid.url, vid.isLocal);
                   const meta = PLATFORM_META[platform];
@@ -729,13 +729,9 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                     <div
                       key={vid.id}
                       onClick={() => handleOpenVideo(vid)}
-                      className={`group relative rounded-[18px] overflow-hidden bg-[var(--sn-surface)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] cursor-pointer transition-all hover:-translate-y-[1px] flex flex-col ${
-                        isVertical
-                          ? 'w-[180px] sm:w-[210px]'
-                          : 'w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]'
-                      }`}
+                      className="group relative rounded-2xl overflow-hidden bg-[var(--sn-surface)] border border-[var(--sn-border)] hover:border-[var(--sn-border-strong)] cursor-pointer transition-[border-color] duration-150 flex flex-col flex-shrink-0 max-w-full dark:shadow-none"
                     >
-                      <div className={`relative bg-gradient-to-br ${meta.bg} overflow-hidden flex-shrink-0 ${
+                      <div className={`relative bg-gradient-to-br ${meta.bg} overflow-hidden flex-shrink-0 h-[200px] sm:h-[224px] ${
                         isVertical ? 'aspect-[9/16]' : 'aspect-video'
                       }`}>
                         {cover ? (
