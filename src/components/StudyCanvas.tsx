@@ -1318,7 +1318,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const hasRightCol = modules.citas || modules.notas;
 
   return (
-    <main className="flex-1 min-h-0 overflow-y-auto px-1.5 sm:px-2.5 lg:px-3.5 pt-1.5 sm:py-2.5 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-10 mx-auto w-full max-w-[1720px] transition-colors duration-200 font-sans select-none flex flex-col gap-1.5 sm:gap-2">
+    <main className="flex-1 min-h-0 lg:overflow-y-auto px-1.5 sm:px-2.5 lg:px-3.5 pt-1.5 sm:py-2.5 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-10 mx-auto w-full max-w-[1720px] transition-colors duration-200 font-sans select-none flex flex-col gap-1.5 sm:gap-2">
       
       {/* En smartphone (< lg): Pasaje Principal siempre primero arriba */}
       {modules.pasaje && (

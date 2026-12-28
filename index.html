@@ -12,6 +12,20 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Prédicas — Estudio Bíblico y Modo Púlpito</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('study_theme') === 'light' ? 'light' : 'dark';
+          var bg = t === 'dark' ? '#080809' : '#f3f4f6';
+          var r = document.documentElement;
+          r.classList.toggle('dark', t === 'dark');
+          r.style.colorScheme = t;
+          r.style.backgroundColor = bg;
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', bg);
+        } catch (e) {}
+      })();
+    </script>
     <!-- Single Typography: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

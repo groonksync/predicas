@@ -96,7 +96,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   }).length;
 
   return (
-    <div className="flex-1 min-h-0 overflow-y-auto bg-[#F4F6F9] dark:bg-[#080809] pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-10">
+    <div className="flex-1 min-h-0 lg:overflow-y-auto bg-[#F4F6F9] dark:bg-[#080809] pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-10">
       <div className="max-w-[1440px] mx-auto px-2 sm:px-3.5 lg:px-5 py-2.5 sm:py-3.5 space-y-2.5 sm:space-y-3 animate-fadeIn">
         {/* Cabecera */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
