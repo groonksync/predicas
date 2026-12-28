@@ -429,7 +429,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const renderMainHero = () => {
     const v = study.mainVerse;
     return (
-      <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#0f514b] via-[#162d36] to-[#6a3418] border border-[#5eead4]/30 text-white p-6 sm:p-8 shadow-xl">
+      <section className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#0f514b] via-[#162d36] to-[#6a3418] border border-white/10 text-white p-4 sm:p-6 shadow-lg">
         <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#fb923c]/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#5eead4]/22 blur-3xl" />
 
@@ -451,26 +451,28 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               </h2>
             </div>
 
-            <div className="flex items-center gap-0.5 sm:gap-1 flex-shrink-0 p-1 rounded-full bg-white/[0.08] border border-white/[0.12] text-white">
+            <div className="flex items-center gap-0.5 flex-shrink-0 p-1 rounded-full bg-black/35 border border-white/15 text-white">
               <button
                 type="button"
                 onClick={() => setShowChapterContext(!showChapterContext)}
-                className={`p-2 rounded-full transition-colors ${
+                className={`size-8 rounded-full inline-flex items-center justify-center transition-opacity duration-100 active:opacity-65 ${
                   showChapterContext
-                    ? 'bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e]'
-                    : 'opacity-80 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10'
+                    ? 'bg-[#99f6e4] text-[#042f2e]'
+                    : 'text-white/90 hover:bg-white/10'
                 }`}
                 title="Leer el capítulo completo"
+                aria-label="Leer el capítulo completo"
               >
                 <BookOpen size={15} />
               </button>
               <button
                 type="button"
                 onClick={() => handleCopyText(v.text, 'main')}
-                className="p-2 rounded-full opacity-80 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                className="size-8 rounded-full inline-flex items-center justify-center text-white/90 hover:bg-white/10 transition-opacity duration-100 active:opacity-65"
                 title="Copiar texto"
+                aria-label="Copiar texto"
               >
-                {copiedVerseId === 'main' ? <Check size={15} /> : <Copy size={15} />}
+                {copiedVerseId === 'main' ? <Check size={15} className="text-[#99f6e4]" /> : <Copy size={15} />}
               </button>
               {v.text && (
                 <button
@@ -482,8 +484,9 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                     title: v.reference,
                     body: v.text
                   })}
-                  className="p-2 rounded-full opacity-80 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                  className="size-8 rounded-full inline-flex items-center justify-center text-white/90 hover:bg-white/10 transition-opacity duration-100 active:opacity-65"
                   title="Proyectar a pantalla completa"
+                  aria-label="Proyectar a pantalla completa"
                 >
                   <Maximize2 size={15} />
                 </button>
@@ -492,8 +495,9 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 <button
                   type="button"
                   onClick={onOpenApplyMainVerse}
-                  className="p-2 rounded-full opacity-80 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                  className="size-8 rounded-full inline-flex items-center justify-center text-white/90 hover:bg-white/10 transition-opacity duration-100 active:opacity-65"
                   title="Cambiar pasaje central"
+                  aria-label="Cambiar pasaje central"
                 >
                   <Edit2 size={15} />
                 </button>
@@ -520,12 +524,26 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
           {/* Contexto del capítulo */}
           {showChapterContext && (
-            <div className="sn-hero-sub rounded-[18px] p-4 space-y-3 animate-fadeIn">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider opacity-90">
-                  Contexto · {contextTitle} (RVR1960)
-                </span>
-                <span className="text-[10px] opacity-70">Toca + Cita para añadir</span>
+            <div className="rounded-2xl bg-black/35 border border-white/12 p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+                <div className="flex items-center gap-2 min-w-0">
+                  <BookOpen size={13} className="text-[#99f6e4] flex-shrink-0" />
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.1em] text-white truncate">
+                    {contextTitle} · RVR1960
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <span className="hidden sm:inline text-[10px] text-white/60">Toca + para añadir</span>
+                  <button
+                    type="button"
+                    onClick={() => setShowChapterContext(false)}
+                    className="size-6 rounded-full bg-white/10 hover:bg-white/20 text-white/80 flex items-center justify-center transition-opacity active:opacity-60"
+                    title="Ocultar capítulo"
+                    aria-label="Ocultar capítulo"
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
               </div>
               {loadingContext ? (
                 <div className="py-5 text-center text-xs opacity-70">Cargando capítulo completo...</div>
@@ -1289,7 +1307,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const hasRightCol = modules.citas || modules.notas;
 
   return (
-    <main className="flex-1 overflow-y-auto px-2.5 sm:px-5 lg:px-7 pt-2.5 sm:py-4 pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] sm:pb-16 mx-auto w-full max-w-[1720px] transition-all duration-200 font-sans select-none flex flex-col gap-3 sm:gap-3.5">
+    <main className="flex-1 overflow-y-auto px-2 sm:px-3.5 lg:px-5 pt-2 sm:py-3 pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] sm:pb-12 mx-auto w-full max-w-[1720px] transition-colors duration-200 font-sans select-none flex flex-col gap-2.5 sm:gap-3">
       
       {/* En smartphone (< lg): Pasaje Principal siempre primero arriba */}
       {modules.pasaje && (
@@ -1521,7 +1539,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             ))}
           </div>
 
-          <span className="hidden sm:block w-px h-5 bg-[var(--sn-border-strong)] flex-shrink-0" />
+          <span className="hidden 2xl:block w-px h-5 bg-[var(--sn-border-strong)] flex-shrink-0" />
 
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 text-[11px] font-semibold">
             {([
@@ -1549,21 +1567,21 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       </div>
 
       {/* 3. ESPACIO DE TRABAJO BENTO DE ANCHO COMPLETO */}
-      <div className="order-4 t-stagger transition-all duration-200 space-y-3 sm:space-y-4">
+      <div className="order-4 t-stagger transition-colors duration-200 space-y-2.5 sm:space-y-3">
         {isDuoPasajeNotas ? (
-          <div className={`w-full grid gap-3 sm:gap-4 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-2' : 'lg:grid-cols-2'} items-start`}>
+          <div className={`w-full grid gap-2.5 sm:gap-3 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-2' : 'lg:grid-cols-2'} items-start`}>
             <div className="hidden lg:block">{renderMainHero()}</div>
             {renderNotasExegeticas()}
           </div>
         ) : hasLeftCol && hasRightCol ? (
-          <div className={`w-full grid gap-3 sm:gap-4 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-12' : 'xl:grid-cols-12'} items-start`}>
+          <div className={`w-full grid gap-2.5 sm:gap-3 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-12' : 'xl:grid-cols-12'} items-start`}>
             {/* Columna principal (Pasaje + Bosquejo): flujo central de predicación */}
-            <div className={`${isOutlineOpen ? '2xl:col-span-7' : 'xl:col-span-7'} space-y-3 sm:space-y-4 min-w-0`}>
+            <div className={`${isOutlineOpen ? '2xl:col-span-7' : 'xl:col-span-7'} space-y-2.5 sm:space-y-3 min-w-0`}>
               {modules.pasaje && <div className="hidden lg:block">{renderMainHero()}</div>}
               {modules.bosquejo && renderBosquejoSection()}
             </div>
             {/* Columna de apoyo (Módulo de Notas Múltiples + Notas exegéticas) */}
-            <div className={`${isOutlineOpen ? '2xl:col-span-5' : 'xl:col-span-5'} space-y-3 sm:space-y-4 min-w-0`}>
+            <div className={`${isOutlineOpen ? '2xl:col-span-5' : 'xl:col-span-5'} space-y-2.5 sm:space-y-3 min-w-0`}>
               {modules.citas && (
                 <MultiNotesCard
                   notes={study.customNotes || []}
@@ -1575,7 +1593,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             </div>
           </div>
         ) : (
-          <div className="w-full space-y-3 sm:space-y-4">
+          <div className="w-full space-y-2.5 sm:space-y-3">
             {modules.pasaje && <div className="hidden lg:block">{renderMainHero()}</div>}
             {modules.citas && renderCitasBiblicasSection()}
             {modules.notas && renderNotasExegeticas()}

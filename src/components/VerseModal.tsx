@@ -302,12 +302,12 @@ export const VerseModal: React.FC<VerseModalProps> = ({
           </button>
         </div>
 
-        {/* Pestañas en cápsula (Lima activo estilo Finanzas) */}
-        <div className="px-6 pt-3 pb-2">
-          <div className="bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-full flex items-center gap-1">
+        {/* Pestañas con radios concéntricos */}
+        <div className="px-4 sm:px-5 pt-2.5 pb-1.5 space-y-2">
+          <div className="bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-0.5 rounded-xl flex items-center gap-0.5">
             <button
               onClick={() => setActiveTab('rvr1960')}
-              className={`flex-1 py-1.5 text-xs font-semibold rounded-full transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              className={`flex-1 h-8 text-xs font-semibold rounded-[10px] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeTab === 'rvr1960'
                   ? 'sn-pill-active'
                   : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
@@ -318,27 +318,43 @@ export const VerseModal: React.FC<VerseModalProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('catalog')}
-              className={`flex-1 py-1.5 text-xs font-semibold rounded-full transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              className={`flex-1 h-8 text-xs font-semibold rounded-[10px] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeTab === 'catalog'
                   ? 'sn-pill-active'
                   : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
               }`}
             >
               <Sparkles size={13} />
-              <span>Pasajes Sugeridos</span>
+              <span>Sugeridos</span>
             </button>
             <button
               onClick={() => setActiveTab('custom')}
-              className={`flex-1 py-1.5 text-xs font-semibold rounded-full transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              className={`flex-1 h-8 text-xs font-semibold rounded-[10px] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeTab === 'custom'
                   ? 'sn-pill-active'
                   : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
               }`}
             >
               <Plus size={13} />
-              <span>Escribir Manual</span>
+              <span>Manual</span>
             </button>
           </div>
+
+          {activeTab === 'rvr1960' && (
+            <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-[var(--sn-muted)] overflow-x-auto scrollbar-none">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-text-strong)] whitespace-nowrap">
+                <span className="font-bold text-[#0d9488] dark:text-[#99f6e4]">1</span> {selectedBook.name}
+              </span>
+              <span className="opacity-40">→</span>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-text-strong)] whitespace-nowrap">
+                <span className="font-bold text-[#0d9488] dark:text-[#99f6e4]">2</span> Cap. {selectedChapter}
+              </span>
+              <span className="opacity-40">→</span>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#99f6e4]/25 border border-[#99f6e4]/35 text-[#042f2e] dark:text-[#99f6e4] whitespace-nowrap font-bold tabular-nums">
+                <span>3</span> v.{selectedEndVerse > selectedStartVerse ? `${selectedStartVerse}-${selectedEndVerse}` : selectedStartVerse}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Bandeja de versículos encadenados de distintos libros */}

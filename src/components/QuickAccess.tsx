@@ -673,10 +673,8 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
       {/* BARRA TIPO DOCK DEL IPHONE: solo en smartphone (en escritorio va arriba en la barra superior) */}
       {!preview && (
         <nav
-          className={`md:hidden no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-[max(0.65rem,env(safe-area-inset-bottom))] w-[calc(100%-1rem)] max-w-[430px] grid grid-cols-6 gap-0.5 p-1 rounded-[26px] backdrop-blur-2xl border shadow-[0_10px_30px_rgba(0,0,0,0.22)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.72)] font-sans transition-colors ${
-            variant === 'pulpit'
-              ? 'bg-[#111114]/96 border-white/[0.12]'
-              : 'bg-white/95 border-black/[0.08] dark:bg-[#111114]/96 dark:border-white/[0.12]'
+          className={`md:hidden no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-[max(0.6rem,env(safe-area-inset-bottom))] w-[calc(100%-0.85rem)] max-w-[430px] grid grid-cols-6 gap-0.5 p-1 rounded-[24px] font-sans mobile-dock-surface ${
+            variant === 'pulpit' ? 'mobile-dock-pulpit' : ''
           }`}
         >
           {dockButtons.map(b => {
