@@ -303,54 +303,55 @@ export const VerseModal: React.FC<VerseModalProps> = ({
         </div>
 
         {/* Pestañas con radios concéntricos */}
-        <div className="px-4 sm:px-5 pt-2.5 pb-1.5 space-y-2">
-          <div className="bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-0.5 rounded-xl flex items-center gap-0.5">
+        <div className="px-4 sm:px-5 pt-2.5 pb-1.5 space-y-2.5 sm:space-y-2 flex-shrink-0">
+          <div className="bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 sm:p-0.5 rounded-2xl sm:rounded-xl flex items-center gap-1 sm:gap-0.5">
             <button
               onClick={() => setActiveTab('rvr1960')}
-              className={`flex-1 h-8 text-xs font-semibold rounded-[10px] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              className={`flex-1 h-10 sm:h-8 text-[13px] sm:text-xs font-semibold rounded-xl sm:rounded-[10px] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeTab === 'rvr1960'
                   ? 'sn-pill-active'
                   : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
               }`}
             >
-              <BookMarked size={13} />
-              <span>Biblia RVR 1960</span>
+              <BookMarked size={14} className="sm:w-[13px] sm:h-[13px]" />
+              <span>Biblia</span>
+              <span className="hidden sm:inline">RVR 1960</span>
             </button>
             <button
               onClick={() => setActiveTab('catalog')}
-              className={`flex-1 h-8 text-xs font-semibold rounded-[10px] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              className={`flex-1 h-10 sm:h-8 text-[13px] sm:text-xs font-semibold rounded-xl sm:rounded-[10px] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeTab === 'catalog'
                   ? 'sn-pill-active'
                   : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
               }`}
             >
-              <Sparkles size={13} />
+              <Sparkles size={14} className="sm:w-[13px] sm:h-[13px]" />
               <span>Sugeridos</span>
             </button>
             <button
               onClick={() => setActiveTab('custom')}
-              className={`flex-1 h-8 text-xs font-semibold rounded-[10px] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              className={`flex-1 h-10 sm:h-8 text-[13px] sm:text-xs font-semibold rounded-xl sm:rounded-[10px] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeTab === 'custom'
                   ? 'sn-pill-active'
                   : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
               }`}
             >
-              <Plus size={13} />
+              <Plus size={14} className="sm:w-[13px] sm:h-[13px]" />
               <span>Manual</span>
             </button>
           </div>
 
           {activeTab === 'rvr1960' && (
-            <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-[var(--sn-muted)] overflow-x-auto scrollbar-none">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-text-strong)] whitespace-nowrap">
+            <div className="flex items-center gap-1.5 text-[13px] sm:text-[10.5px] font-sans font-medium text-[var(--sn-muted)] overflow-x-auto scrollbar-none">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg sm:rounded-md bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-text-strong)] whitespace-nowrap">
                 <span className="font-bold text-[#0d9488] dark:text-[#99f6e4]">1</span> {selectedBook.name}
               </span>
-              <span className="opacity-40">→</span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-text-strong)] whitespace-nowrap">
+              <span className="opacity-40">›</span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg sm:rounded-md bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-[var(--sn-text-strong)] whitespace-nowrap">
                 <span className="font-bold text-[#0d9488] dark:text-[#99f6e4]">2</span> Cap. {selectedChapter}
               </span>
-              <span className="opacity-40">→</span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#99f6e4]/25 border border-[#99f6e4]/35 text-[#042f2e] dark:text-[#99f6e4] whitespace-nowrap font-bold tabular-nums">
+              <span className="opacity-40">›</span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg sm:rounded-md bg-[#99f6e4]/25 border border-[#99f6e4]/35 text-[#042f2e] dark:text-[#99f6e4] whitespace-nowrap font-bold tabular-nums">
                 <span>3</span> v.{selectedEndVerse > selectedStartVerse ? `${selectedStartVerse}-${selectedEndVerse}` : selectedStartVerse}
               </span>
             </div>
@@ -394,17 +395,17 @@ export const VerseModal: React.FC<VerseModalProps> = ({
           </div>
         )}
 
-        <div className="px-6 py-4 overflow-y-auto flex-1 space-y-4">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 overflow-y-auto flex-1 min-h-0 space-y-4">
           {activeTab === 'rvr1960' && (
             <div className="space-y-4">
               <div className="relative">
                 <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--sn-dim)]" />
                 <input
                   type="text"
-                  placeholder="Buscar cita (ej. 'Juan 3:16', 'Romanos 8:28') o palabra clave..."
+                  placeholder="Buscar cita o palabra clave..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-8 py-2.5 text-xs font-medium bg-[var(--sn-surface-2)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] rounded-full text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] outline-none transition-colors"
+                  className="w-full h-11 sm:h-10 pl-10 pr-9 text-[13px] sm:text-xs font-medium bg-[var(--sn-surface-2)] border border-[var(--sn-border-strong)] focus:border-[var(--sn-emerald)] rounded-full text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] outline-none transition-colors"
                 />
                 {searchQuery && (
                   <button
@@ -471,18 +472,18 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                   )}
                 </div>
               ) : (
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <span className="sn-eyebrow">
-                      Navegador Bíblico Canónico
+                <div className="space-y-4 sm:space-y-3.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span className="text-[13px] sm:text-[10px] sm:font-mono font-semibold sm:uppercase sm:tracking-[0.14em] text-[var(--sn-muted)]">
+                      Testamento
                     </span>
-                    <div className="flex items-center gap-1 bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-full text-[10px] font-semibold">
+                    <div className="grid grid-cols-3 sm:flex items-center gap-1 bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 rounded-2xl sm:rounded-full text-[13px] sm:text-[10px] font-semibold">
                       {(['ALL', 'AT', 'NT'] as const).map((t) => (
                         <button
                           key={t}
                           type="button"
                           onClick={() => setTestamentFilter(t)}
-                          className={`px-2.5 py-1 rounded-full transition-all whitespace-nowrap ${
+                          className={`h-10 sm:h-auto sm:px-2.5 sm:py-1 rounded-xl sm:rounded-full transition-all whitespace-nowrap flex items-center justify-center ${
                             testamentFilter === t
                               ? 'sn-pill-active'
                               : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
@@ -494,9 +495,9 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2.5">
-                    <div className="col-span-2">
-                      <label className="block sn-eyebrow mb-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-2.5">
+                    <div className="sm:col-span-2">
+                      <label className="block text-[13px] sm:text-[10px] sm:font-mono font-semibold sm:uppercase sm:tracking-[0.14em] text-[var(--sn-muted)] mb-1.5 sm:mb-1">
                         Libro de la Biblia
                       </label>
                       <select
@@ -511,7 +512,7 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                             setRangeStep('start');
                           }
                         }}
-                        className="sn-input w-full text-xs font-bold p-2.5"
+                        className="sn-input w-full h-12 sm:h-auto text-[13px] sm:text-xs font-semibold px-3.5 sm:p-2.5 rounded-2xl sm:rounded-xl"
                       >
                         {filteredBooks.map((b) => (
                           <option key={b.name} value={b.name}>
@@ -522,7 +523,7 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                     </div>
 
                     <div>
-                      <label className="block sn-eyebrow mb-1">
+                      <label className="block text-[13px] sm:text-[10px] sm:font-mono font-semibold sm:uppercase sm:tracking-[0.14em] text-[var(--sn-muted)] mb-1.5 sm:mb-1">
                         Capítulo
                       </label>
                       <select
@@ -533,7 +534,7 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                           setSelectedEndVerse(1);
                           setRangeStep('start');
                         }}
-                        className="sn-input w-full text-xs font-bold p-2.5 text-center"
+                        className="sn-input w-full h-12 sm:h-auto text-[13px] sm:text-xs font-semibold px-3.5 sm:p-2.5 sm:text-center rounded-2xl sm:rounded-xl"
                       >
                         {Array.from({ length: selectedBook.chaptersCount }, (_, i) => i + 1).map((c) => (
                           <option key={c} value={c}>
@@ -544,14 +545,14 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                      <div className="flex items-center gap-2">
-                        <span className="sn-eyebrow">
-                          Selección:
+                  <div className="space-y-2.5 sm:space-y-2">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 text-[13px] sm:text-[11px]">
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                        <span className="text-[13px] sm:text-[10px] sm:font-mono font-semibold sm:uppercase sm:tracking-[0.14em] text-[var(--sn-muted)]">
+                          Versículos
                         </span>
                         {/* Modo: Un versículo vs Rango */}
-                        <div className="inline-flex items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-0.5 rounded-full text-[10px] font-semibold">
+                        <div className="grid grid-cols-2 sm:inline-flex items-center bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 sm:p-0.5 rounded-2xl sm:rounded-full text-[13px] sm:text-[10px] font-semibold">
                           <button
                             type="button"
                             onClick={() => {
@@ -559,7 +560,7 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                               setSelectedEndVerse(selectedStartVerse);
                               setRangeStep('start');
                             }}
-                            className={`px-2.5 py-0.5 rounded-full transition-all ${
+                            className={`h-10 sm:h-auto sm:px-2.5 sm:py-0.5 rounded-xl sm:rounded-full transition-all flex items-center justify-center ${
                               selectionMode === 'single'
                                 ? 'sn-pill-active'
                                 : 'text-[var(--sn-muted)]'
@@ -573,7 +574,7 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                               setSelectionMode('range');
                               setRangeStep('start');
                             }}
-                            className={`px-2.5 py-0.5 rounded-full transition-all ${
+                            className={`h-10 sm:h-auto sm:px-2.5 sm:py-0.5 rounded-xl sm:rounded-full transition-all flex items-center justify-center ${
                               selectionMode === 'range'
                                 ? 'sn-pill-active'
                                 : 'text-[var(--sn-muted)]'
@@ -584,22 +585,22 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center justify-between sm:justify-end gap-2">
                         {selectionMode === 'range' && rangeStep === 'end' && (
-                          <span className="text-[10px] font-semibold text-emerald-600 dark:text-[#99f6e4]">
+                          <span className="text-[13px] sm:text-[10px] font-semibold text-emerald-600 dark:text-[#99f6e4]">
                             Toca el versículo final
                           </span>
                         )}
-                        <span className="font-bold text-[var(--sn-text-strong)] text-xs">
+                        <span className="font-bold text-[var(--sn-text-strong)] text-[13px] sm:text-xs tabular-nums">
                           {currentRefString}
                         </span>
                       </div>
                     </div>
 
                     {isLoadingChapter ? (
-                      <div className="p-4 text-center text-xs text-[var(--sn-muted)]">Cargando versículos...</div>
+                      <div className="p-5 text-center text-[13px] sm:text-xs text-[var(--sn-muted)]">Cargando versículos...</div>
                     ) : (
-                      <div className="sn-tile flex flex-wrap gap-1.5 max-h-28 overflow-y-auto p-2.5">
+                      <div className="sn-tile grid grid-cols-6 sm:flex sm:flex-wrap gap-2 sm:gap-1.5 max-h-52 sm:max-h-28 overflow-y-auto p-3 sm:p-2.5">
                         {chapterVerses.map(({ verse }) => {
                           const isSelected = verse >= selectedStartVerse && verse <= selectedEndVerse;
                           const isBoundary = verse === selectedStartVerse || verse === selectedEndVerse;
@@ -608,9 +609,9 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                               key={verse}
                               type="button"
                               onClick={() => handleVerseClick(verse)}
-                              className={`w-7 h-7 rounded-[9px] text-xs font-bold transition-all flex items-center justify-center tabular-nums ${
+                              className={`h-11 sm:w-7 sm:h-7 rounded-xl sm:rounded-[9px] text-[13px] sm:text-xs font-bold transition-all flex items-center justify-center tabular-nums ${
                                 isBoundary
-                                  ? 'bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] scale-105'
+                                  ? 'bg-[var(--sn-forest)] text-[var(--sn-forest-ink)]'
                                   : isSelected
                                     ? 'bg-[var(--sn-lime)]/40 text-[var(--sn-text-strong)] font-extrabold'
                                     : 'bg-[var(--sn-surface)] border border-[var(--sn-border)] text-[var(--sn-text)] hover:border-[var(--sn-forest)]'
@@ -625,39 +626,40 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                   </div>
 
                   <div className="sn-tile p-4 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[var(--sn-text-strong)] uppercase tracking-wider">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[13px] sm:text-xs font-bold text-[var(--sn-text-strong)] tracking-tight">
                         {selectedBook.name} {selectedChapter}:{selectedStartVerse}
                         {selectedEndVerse > selectedStartVerse ? `-${selectedEndVerse}` : ''}
                       </span>
-                      <span className="sn-live-chip text-[10px] px-2.5 py-0.5 font-bold">
+                      <span className="sn-live-chip text-[13px] sm:text-[10px] px-2.5 py-0.5 font-semibold">
                         RVR1960
                       </span>
                     </div>
 
-                    <p className="text-xs sm:text-sm font-serif italic text-[var(--sn-text)] leading-relaxed max-h-32 overflow-y-auto pr-1">
+                    <p className="text-[13px] sm:text-sm font-serif italic text-[var(--sn-text)] leading-relaxed max-h-36 sm:max-h-32 overflow-y-auto pr-1">
                       {previewText ? `“${previewText}”` : 'Cargando texto bíblico...'}
                     </p>
                   </div>
 
                   <div>
-                    <label className="block sn-eyebrow mb-1">
-                      Nota o comentario de estudio (opcional)
+                    <label className="block text-[13px] sm:text-[10px] sm:font-mono font-semibold sm:uppercase sm:tracking-[0.14em] text-[var(--sn-muted)] mb-1.5 sm:mb-1">
+                      Nota o comentario (opcional)
                     </label>
                     <input
                       type="text"
                       placeholder="Nota teológica para este pasaje..."
                       value={verseNotes}
                       onChange={(e) => setVerseNotes(e.target.value)}
-                      className="sn-input w-full text-xs p-3"
+                      className="sn-input w-full h-11 sm:h-auto text-[13px] sm:text-xs px-3.5 sm:p-3 rounded-2xl sm:rounded-xl"
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+                  {/* Botones grandes táctiles en smartphone; fila compacta en escritorio */}
+                  <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-end gap-2 pt-2">
                     <button
                       type="button"
                       onClick={onClose}
-                      className="sn-btn-sec px-4 py-2 text-xs"
+                      className="sn-btn-sec h-12 sm:h-auto px-4 py-2 text-[13px] sm:text-xs rounded-2xl sm:rounded-full"
                     >
                       Cancelar
                     </button>
@@ -666,10 +668,10 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                         type="button"
                         onClick={handleQueueCurrentRVR1960}
                         disabled={!previewText || isCurrentAlreadyQueued}
-                        className="px-4 py-2.5 text-xs bg-[#F2F3F6] hover:bg-[#E5E6EB] dark:bg-[#1E1E1E] dark:hover:bg-[#282828] text-[#1C1C1E] dark:text-[#99f6e4] font-bold rounded-xl border border-black/[0.06] dark:border-[#99f6e4]/25 active:scale-95 transition-all disabled:opacity-40 whitespace-nowrap flex items-center gap-1.5"
+                        className="h-12 sm:h-auto px-4 py-2.5 text-[13px] sm:text-xs bg-[#F2F3F6] hover:bg-[#E5E6EB] dark:bg-[#1E1E1E] dark:hover:bg-[#282828] text-[#1C1C1E] dark:text-[#99f6e4] font-bold rounded-2xl sm:rounded-xl border border-black/[0.06] dark:border-[#99f6e4]/25 active:scale-95 transition-all disabled:opacity-40 whitespace-nowrap flex items-center justify-center gap-1.5"
                         title="Agrega este versículo y te permite seguir eligiendo de otros libros"
                       >
-                        <Plus size={13} />
+                        <Plus size={14} />
                         <span>{isCurrentAlreadyQueued ? 'Ya en lista' : 'Añadir y elegir otro'}</span>
                       </button>
                     )}
@@ -677,7 +679,7 @@ export const VerseModal: React.FC<VerseModalProps> = ({
                       type="button"
                       onClick={handleApplyRVR1960}
                       disabled={!previewText && queuedVerses.length === 0}
-                      className="px-5 py-2.5 text-xs bg-[#115e59] hover:bg-[#0f766e] text-white dark:bg-[#99f6e4] dark:hover:bg-[#5eead4] dark:text-[#042f2e] font-bold rounded-xl shadow-xs active:scale-95 transition-all disabled:opacity-40 whitespace-nowrap"
+                      className="h-12 sm:h-auto px-5 py-2.5 text-[13px] sm:text-xs bg-[#115e59] hover:bg-[#0f766e] text-white dark:bg-[#99f6e4] dark:hover:bg-[#5eead4] dark:text-[#042f2e] font-bold rounded-2xl sm:rounded-xl shadow-xs active:scale-95 transition-all disabled:opacity-40 whitespace-nowrap"
                     >
                       {isMainVerse
                         ? 'Aplicar como Pasaje Central'

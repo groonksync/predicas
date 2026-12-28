@@ -20,7 +20,8 @@ import {
   Bookmark,
   ListOrdered,
   StickyNote,
-  BookMarked
+  BookMarked,
+  X
 } from 'lucide-react';
 import { Topic, Study } from '../types';
 import { getDateInfo } from '../utils/dateInfo';
@@ -248,41 +249,43 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setIsSidebarOpen(false)}
           />
 
-          <aside className="fixed top-0 left-0 bottom-0 w-[88vw] max-w-[400px] bg-[#F6F7F9] dark:bg-[#060606] border-r border-black/[0.05] dark:border-white/[0.06] z-50 shadow-2xl flex flex-col font-sans select-none animate-slideRight">
+          <aside className="fixed inset-0 sm:right-auto w-full sm:w-[400px] sm:max-w-[400px] bg-[#F6F7F9] dark:bg-[#060606] sm:border-r border-black/[0.05] dark:border-white/[0.06] z-50 sm:shadow-2xl flex flex-col font-sans select-none animate-fadeIn sm:animate-slideRight">
             
             {/* Cabecera */}
-            <div className="px-6 pt-[max(1.5rem,calc(env(safe-area-inset-top,0px)+0.75rem))] pb-4 flex items-start justify-between gap-3">
+            <div className="px-4 sm:px-6 pt-[max(1rem,calc(env(safe-area-inset-top,0px)+0.65rem))] pb-3.5 sm:pb-4 flex items-center justify-between gap-3 border-b border-black/[0.05] dark:border-white/[0.06] sm:border-b-0">
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8E8E93]">Biblioteca</p>
-                <h3 className="font-black text-xl tracking-tight text-[#1C1C1E] dark:text-white leading-tight mt-0.5">
+                <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#8E8E93]">Biblioteca</p>
+                <h3 className="font-bold text-lg sm:text-xl tracking-tight text-[#0F172A] dark:text-white leading-tight">
                   Mis Estudios
                 </h3>
               </div>
               <button
                 onClick={() => setIsSidebarOpen(false)}
-                className="w-9 h-9 rounded-xl bg-white dark:bg-[#141414] text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white flex items-center justify-center transition-colors active:scale-95"
+                className="w-10 h-10 sm:w-9 sm:h-9 rounded-full sm:rounded-xl bg-white dark:bg-[#141414] border border-black/[0.06] dark:border-white/[0.08] text-[#0F172A] dark:text-white flex items-center justify-center transition-colors active:scale-95 flex-shrink-0"
                 title="Cerrar biblioteca"
+                aria-label="Cerrar biblioteca"
               >
-                <PanelLeftClose size={16} />
+                <PanelLeftClose size={17} className="hidden sm:block" />
+                <X size={18} className="sm:hidden" />
               </button>
             </div>
 
             {/* Buscador global */}
-            <div className="px-6 pb-4">
+            <div className="px-4 sm:px-6 pt-3 sm:pt-0 pb-3 sm:pb-4">
               <div className="relative">
-                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8E8E93]" />
+                <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8E8E93]" />
                 <input
                   type="text"
                   value={studySearch}
                   onChange={(e) => setStudySearch(e.target.value)}
                   placeholder="Buscar por título o pasaje..."
-                  className="w-full pl-10 pr-3 py-2.5 text-xs rounded-xl bg-white dark:bg-[#141414] text-[#1C1C1E] dark:text-white placeholder:text-[#8E8E93] outline-none transition-colors"
+                  className="w-full h-11 sm:h-10 pl-10 pr-3 text-[13px] sm:text-xs rounded-full sm:rounded-xl bg-white dark:bg-[#141414] border border-black/[0.06] dark:border-white/[0.08] text-[#1C1C1E] dark:text-white placeholder:text-[#8E8E93] outline-none transition-colors"
                 />
               </div>
             </div>
 
             {/* Contenido */}
-            <div className="flex-1 overflow-y-auto px-6 pb-6 space-y-7 scrollbar-none">
+            <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 pb-6 space-y-6 sm:space-y-7 scrollbar-none">
 
               {/* CATEGORÍAS */}
               <section className="space-y-3">
@@ -388,7 +391,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   Prédicas · {currentTopic?.name || 'Tema'}
                 </h4>
 
-                <div className="flex bg-[#E9EAEE] dark:bg-[#141414] p-1 rounded-xl text-[11px] font-bold">
+                <div className="flex bg-[#E9EAEE] dark:bg-[#141414] p-1 rounded-2xl sm:rounded-xl text-[13px] sm:text-[11px] font-semibold">
                   {([
                     { key: 'activos', label: 'Activos', count: studies.filter(s => !s.isArchived).length },
                     { key: 'archivados', label: 'Archivo', count: studies.filter(s => s.isArchived).length },
@@ -398,13 +401,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                       key={tab.key}
                       type="button"
                       onClick={() => setStudyFilter(tab.key)}
-                      className={`flex-1 py-2 rounded-lg transition-all ${
+                      className={`flex-1 h-10 sm:h-auto sm:py-2 rounded-xl sm:rounded-lg transition-all flex items-center justify-center gap-1 ${
                         studyFilter === tab.key
                           ? 'bg-white dark:bg-[#222222] text-[#1C1C1E] dark:text-white shadow-xs'
                           : 'text-[#8E8E93] hover:text-[#1C1C1E] dark:hover:text-white'
                       }`}
                     >
-                      {tab.label} <span className="opacity-60">{tab.count}</span>
+                      <span>{tab.label}</span>
+                      <span className="opacity-60 tabular-nums">{tab.count}</span>
                     </button>
                   ))}
                 </div>
@@ -500,15 +504,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Acción principal fija */}
-            <div className="px-6 py-4 bg-[#F6F7F9] dark:bg-[#060606]">
+            <div className="px-4 sm:px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom,0px))] sm:py-4 bg-[#F6F7F9] dark:bg-[#060606] border-t border-black/[0.05] dark:border-white/[0.06] sm:border-t-0">
               <button
                 onClick={() => {
                   setIsSidebarOpen(false);
                   onAddStudy();
                 }}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-bold bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e] hover:opacity-90 active:scale-[0.98] transition-all shadow-sm"
+                className="w-full h-12 sm:h-auto flex items-center justify-center gap-2 sm:py-3 rounded-2xl text-sm font-bold bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e] hover:opacity-90 active:scale-[0.98] transition-all shadow-sm"
               >
-                <Plus size={16} />
+                <Plus size={17} />
                 <span>Nueva Prédica</span>
               </button>
             </div>

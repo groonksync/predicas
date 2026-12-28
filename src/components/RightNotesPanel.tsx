@@ -426,24 +426,19 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
   };
 
   return (
-    <aside className="fixed inset-x-0 bottom-0 top-[max(1rem,env(safe-area-inset-top,0px))] lg:inset-auto lg:static z-[70] lg:z-40 w-full lg:w-[400px] xl:w-[430px] flex-shrink-0 bg-[var(--sn-surface)] rounded-t-[28px] lg:rounded-none border-t lg:border-t-0 lg:border-l border-[var(--sn-border)] flex flex-col lg:h-full min-h-0 select-none font-sans shadow-2xl lg:shadow-none animate-slideUp lg:animate-none overflow-hidden pb-[env(safe-area-inset-bottom,0px)] lg:pb-0">
+    <aside className="fixed inset-0 lg:inset-auto lg:static z-[70] lg:z-40 w-full lg:w-[400px] xl:w-[430px] flex-shrink-0 bg-[var(--sn-surface)] lg:border-l border-[var(--sn-border)] flex flex-col h-full min-h-0 select-none font-sans lg:shadow-none animate-fadeIn lg:animate-none overflow-hidden pb-[env(safe-area-inset-bottom,0px)] lg:pb-0">
       
-      {/* Indicador iOS Bottom Sheet en móvil */}
-      <div className="pt-2.5 pb-1 lg:hidden flex-shrink-0">
-        <div className="ios-sheet-handle" />
-      </div>
-
       {/* 1. CABECERA PRINCIPAL */}
-      <div className="px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 border-b border-[var(--sn-border)]">
+      <div className="px-4 sm:px-5 pt-[max(0.85rem,calc(env(safe-area-inset-top,0px)+0.5rem))] lg:pt-4 pb-3 lg:pb-4 flex items-center justify-between gap-3 border-b border-[var(--sn-border)]">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-[11px] bg-[var(--sn-forest)] text-[var(--sn-forest-ink)] flex items-center justify-center font-bold text-xs flex-shrink-0">
             <FileText size={15} />
           </div>
           <div className="min-w-0">
-            <h3 className="font-bold text-sm text-[var(--sn-text-strong)] leading-tight tracking-[-0.01em] truncate">
+            <h3 className="font-bold text-[15px] sm:text-sm text-[var(--sn-text-strong)] leading-tight tracking-[-0.01em] truncate">
               Taller de Estudio y Notas
             </h3>
-            <span className="text-[11px] text-[var(--sn-muted)] font-medium block truncate">
+            <span className="text-[12px] sm:text-[11px] text-[var(--sn-muted)] font-medium block truncate">
               Exégesis, bosquejo y avisos de púlpito
             </span>
           </div>
@@ -451,39 +446,39 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
 
         <button
           onClick={onToggle}
-          className="panel-btn-compact"
+          className="h-9 px-3 rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] text-xs font-semibold text-[var(--sn-text-strong)] inline-flex items-center gap-1 flex-shrink-0"
           title="Ocultar panel lateral"
         >
-          <span>Cerrar</span>
-          <X size={13} />
+          <span className="hidden sm:inline">Cerrar</span>
+          <X size={15} />
         </button>
       </div>
 
       {/* 1.5. DOS PESTAÑAS PRINCIPALES: Taller de Estudio y Notas | Calendario (radios concéntricos) */}
-      <div className="px-4 pt-3 pb-1">
-        <div className="grid grid-cols-2 bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-0.5 rounded-xl gap-0.5">
+      <div className="px-4 pt-3 pb-1.5">
+        <div className="grid grid-cols-2 bg-[var(--sn-surface-2)] border border-[var(--sn-border)] p-1 sm:p-0.5 rounded-2xl sm:rounded-xl gap-1 sm:gap-0.5">
           <button
             type="button"
             onClick={() => setPanelMode('taller')}
-            className={`h-8 px-3 rounded-[10px] text-xs font-medium dark:font-[460] transition-all duration-150 ease-out active:scale-[0.97] flex items-center justify-center gap-1.5 whitespace-nowrap ${
+            className={`h-10 sm:h-8 px-3 rounded-xl sm:rounded-[10px] text-[13px] sm:text-xs font-medium dark:font-[460] transition-all duration-150 ease-out active:scale-[0.97] flex items-center justify-center gap-1.5 whitespace-nowrap ${
               panelMode === 'taller'
                 ? 'bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e] font-semibold shadow-xs dark:shadow-none'
                 : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
             }`}
           >
-            <FileText size={13} />
+            <FileText size={14} className="sm:w-[13px] sm:h-[13px]" />
             <span>Taller y Notas</span>
           </button>
           <button
             type="button"
             onClick={() => setPanelMode('calendario')}
-            className={`h-8 px-3 rounded-[10px] text-xs font-medium dark:font-[460] transition-all duration-150 ease-out active:scale-[0.97] flex items-center justify-center gap-1.5 whitespace-nowrap ${
+            className={`h-10 sm:h-8 px-3 rounded-xl sm:rounded-[10px] text-[13px] sm:text-xs font-medium dark:font-[460] transition-all duration-150 ease-out active:scale-[0.97] flex items-center justify-center gap-1.5 whitespace-nowrap ${
               panelMode === 'calendario'
                 ? 'bg-[#115e59] text-white dark:bg-[#99f6e4] dark:text-[#042f2e] font-semibold shadow-xs dark:shadow-none'
                 : 'text-[var(--sn-muted)] hover:text-[var(--sn-text-strong)]'
             }`}
           >
-            <CalendarIcon size={13} />
+            <CalendarIcon size={14} className="sm:w-[13px] sm:h-[13px]" />
             <span>Calendario</span>
             {reminders.filter(r => !r.dismissed && r.date >= todayIso).length > 0 && (
               <span className={`text-[9px] font-black px-1.5 py-0.5 rounded-full ${
