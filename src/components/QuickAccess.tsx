@@ -602,27 +602,34 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
     items.length === 0 ? (
       <div className="py-10 text-center text-[13px] text-[var(--sn-muted)]">{emptyText}</div>
     ) : (
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-2">
         {items.map((it, i) => (
           <button
             key={it.id}
             type="button"
             onClick={() => openPreview(items, i)}
-            className="text-left p-4 rounded-2xl bg-[var(--sn-surface-2)] border border-[var(--sn-border)] hover:border-[#0d9488]/45 dark:hover:border-[#99f6e4]/35 transition-colors group space-y-1.5"
+            className="text-left p-3 sm:p-3.5 rounded-2xl bg-[var(--sn-surface-2)] border border-[var(--sn-border)] hover:border-[#0d9488]/50 dark:hover:border-[#99f6e4]/40 transition-colors active:scale-[0.98] group flex flex-col justify-between gap-2 min-h-[116px]"
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-[#115e59]/10 text-[#115e59] dark:bg-[#99f6e4]/14 dark:text-[#99f6e4] truncate">
-                {it.label}
-              </span>
-              <span className="w-7 h-7 rounded-full bg-[var(--sn-surface)] border border-[var(--sn-border)] flex items-center justify-center text-[var(--sn-muted)] group-hover:text-[#0d9488] dark:group-hover:text-[#99f6e4] flex-shrink-0">
-                <Maximize2 size={12} />
-              </span>
-            </div>
-            <div className="text-sm font-bold text-[var(--sn-text-strong)] tracking-tight truncate">
-              {it.title}
-            </div>
-            <div className="text-[13px] font-serif text-[var(--sn-muted)] line-clamp-3 leading-relaxed">
-              {it.body}
+            <div className="space-y-1.5 min-w-0">
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#115e59]/10 text-[#115e59] dark:bg-[#99f6e4]/15 dark:text-[#99f6e4] truncate max-w-[82%]">
+                  {it.kind === 'verse' || it.kind === 'bible' ? (
+                    <BookOpen size={10} className="flex-shrink-0" />
+                  ) : it.kind === 'point' ? (
+                    <ListOrdered size={10} className="flex-shrink-0" />
+                  ) : (
+                    <StickyNote size={10} className="flex-shrink-0" />
+                  )}
+                  <span className="truncate">{it.label}</span>
+                </span>
+                <Maximize2 size={11} className="text-[var(--sn-dim)] group-hover:text-[#0d9488] dark:group-hover:text-[#99f6e4] flex-shrink-0" />
+              </div>
+              <div className="text-[13px] font-bold text-[var(--sn-text-strong)] tracking-tight truncate">
+                {it.title}
+              </div>
+              <div className="text-[11.5px] font-serif text-[var(--sn-muted)] line-clamp-3 leading-snug">
+                {it.body}
+              </div>
             </div>
           </button>
         ))}
@@ -643,11 +650,11 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
 
       {sheet && sheet !== 'biblia' && (
         <div
-          className="fixed inset-0 z-[72] bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-[72] bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn"
           onClick={() => setSheet(null)}
         >
           <div
-            className="w-full sm:max-w-3xl bg-[var(--sn-surface)] border-t sm:border border-[var(--sn-border-strong)] rounded-t-[28px] sm:rounded-[24px] shadow-2xl text-[var(--sn-text-strong)] font-sans animate-slideUp sm:animate-scaleIn overflow-hidden pb-[env(safe-area-inset-bottom,0px)] sm:pb-0"
+            className="w-full sm:max-w-3xl bg-[var(--sn-surface)] border-t sm:border border-[var(--sn-border-strong)] rounded-t-[28px] sm:rounded-[24px] shadow-2xl text-[var(--sn-text-strong)] font-sans animate-sheetUp sm:animate-scaleIn overflow-hidden pb-[env(safe-area-inset-bottom,0px)] sm:pb-0"
             onClick={e => e.stopPropagation()}
           >
             <div className="pt-2.5 pb-1 sm:hidden flex justify-center">

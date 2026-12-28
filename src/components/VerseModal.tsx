@@ -272,7 +272,7 @@ export const VerseModal: React.FC<VerseModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-[80] bg-[#0f172a]/50 dark:bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-5 font-sans select-none">
-      <div className="sn-dialog w-full max-w-2xl overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh] rounded-t-[28px] rounded-b-none sm:rounded-[24px] pb-[env(safe-area-inset-bottom,0px)] sm:pb-0 animate-slideUp sm:animate-scaleIn">
+      <div className="sn-dialog w-full max-w-2xl overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh] rounded-t-[28px] rounded-b-none sm:rounded-[24px] pb-[env(safe-area-inset-bottom,0px)] sm:pb-0 animate-sheetUp sm:animate-scaleIn">
         
         {/* Grabber iOS en móvil */}
         <div className="pt-2.5 pb-1 sm:hidden flex-shrink-0">

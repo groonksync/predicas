@@ -426,7 +426,7 @@ export const RightNotesPanel: React.FC<RightNotesPanelProps> = ({
   };
 
   return (
-    <aside className="fixed inset-0 lg:inset-auto lg:static z-[70] lg:z-40 w-full lg:w-[400px] xl:w-[430px] flex-shrink-0 bg-[var(--sn-surface)] lg:border-l border-[var(--sn-border)] flex flex-col h-full min-h-0 select-none font-sans lg:shadow-none animate-fadeIn lg:animate-none overflow-hidden pb-[env(safe-area-inset-bottom,0px)] lg:pb-0">
+    <aside className="fixed inset-0 lg:inset-auto lg:static z-[70] lg:z-40 w-full lg:w-[400px] xl:w-[430px] flex-shrink-0 bg-[var(--sn-surface)] lg:border-l border-[var(--sn-border)] flex flex-col h-full min-h-0 select-none font-sans lg:shadow-none animate-sheetUp lg:animate-none overflow-hidden pb-[env(safe-area-inset-bottom,0px)] lg:pb-0">
       
       {/* 1. CABECERA PRINCIPAL */}
       <div className="px-4 sm:px-5 pt-[max(0.85rem,calc(env(safe-area-inset-top,0px)+0.5rem))] lg:pt-4 pb-3 lg:pb-4 flex items-center justify-between gap-3 border-b border-[var(--sn-border)]">

@@ -50,26 +50,26 @@ interface SavedHighlight {
   color: HighlightColor;
 }
 
-const HIGHLIGHT_STYLES: Record<HighlightColor, { label: string; dot: string; card: string }> = {
+const HIGHLIGHT_STYLES: Record<HighlightColor, { label: string; dot: string; mark: string }> = {
   amber: {
     label: 'Amarillo',
     dot: 'bg-amber-400 border-amber-500',
-    card: 'bg-amber-300/28 dark:bg-amber-400/18 border-amber-500/45 border-l-[3px] border-l-amber-500',
+    mark: 'bg-amber-300/65 dark:bg-amber-400/38 text-[#18181b] dark:text-[#fef3c7] rounded-[6px] px-1 py-[1px] box-decoration-clone',
   },
   teal: {
     label: 'Celeste',
     dot: 'bg-[#2dd4bf] border-[#0d9488]',
-    card: 'bg-[#99f6e4]/32 dark:bg-[#99f6e4]/15 border-[#0d9488]/40 border-l-[3px] border-l-[#0d9488] dark:border-l-[#5eead4]',
+    mark: 'bg-[#99f6e4]/75 dark:bg-[#2dd4bf]/32 text-[#042f2e] dark:text-[#ccfbf1] rounded-[6px] px-1 py-[1px] box-decoration-clone',
   },
   coral: {
     label: 'Terracota',
     dot: 'bg-[#fb923c] border-[#ea580c]',
-    card: 'bg-[#fed7aa]/42 dark:bg-[#fb923c]/16 border-[#ea580c]/38 border-l-[3px] border-l-[#ea580c] dark:border-l-[#fdba74]',
+    mark: 'bg-[#fed7aa]/85 dark:bg-[#fb923c]/34 text-[#431407] dark:text-[#ffedd5] rounded-[6px] px-1 py-[1px] box-decoration-clone',
   },
   violet: {
     label: 'Lavanda',
     dot: 'bg-violet-400 border-violet-500',
-    card: 'bg-violet-300/28 dark:bg-violet-400/16 border-violet-500/40 border-l-[3px] border-l-violet-500',
+    mark: 'bg-violet-300/65 dark:bg-violet-400/34 text-[#2e1065] dark:text-[#ede9fe] rounded-[6px] px-1 py-[1px] box-decoration-clone',
   },
 };
 
@@ -147,6 +147,7 @@ export const BibleExplorerModal: React.FC<BibleExplorerModalProps> = ({
   });
   const [showHighlightsView, setShowHighlightsView] = useState(false);
   const [hlFilter, setHlFilter] = useState<'all' | HighlightColor>('all');
+  const [hlQuery, setHlQuery] = useState('');
 
   const updateHighlights = (next: Record<string, SavedHighlight>) => {
     setHighlights(next);
@@ -176,10 +177,16 @@ export const BibleExplorerModal: React.FC<BibleExplorerModalProps> = ({
   };
 
   const highlightList = useMemo(() => {
-    const arr = Object.values(highlights);
-    if (hlFilter === 'all') return arr;
-    return arr.filter(h => h.color === hlFilter);
-  }, [highlights, hlFilter]);
+    const q = hlQuery.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return Object.values(highlights).filter(h => {
+      if (hlFilter !== 'all' && h.color !== hlFilter) return false;
+      if (q) {
+        const hay = `${h.reference} ${h.text}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [highlights, hlFilter, hlQuery]);
 
   // Búsqueda global en la Biblia
   const [query, setQuery] = useState('');
@@ -612,22 +619,29 @@ export const BibleExplorerModal: React.FC<BibleExplorerModalProps> = ({
                 }}
                 onClick={() => setHighlightVerse(prev => (prev === v.verse ? null : v.verse))}
                 className={`group rounded-2xl px-3 py-2.5 border transition-colors cursor-pointer ${
-                  hl
-                    ? HIGHLIGHT_STYLES[hl.color].card
-                    : isHighlighted
-                    ? 'bg-[#99f6e4]/18 dark:bg-[#99f6e4]/12 border-[#0d9488]/40 dark:border-[#99f6e4]/35'
+                  isHighlighted
+                    ? 'bg-[var(--sn-surface-2)] border-[var(--sn-border-strong)]'
                     : 'bg-transparent border-transparent hover:bg-[var(--sn-surface-2)]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2.5">
                   <p
-                    className="font-serif leading-[1.68] text-[var(--sn-text-strong)] select-text flex-1"
+                    className="font-serif leading-[1.78] text-[var(--sn-text-strong)] select-text flex-1"
                     style={{ fontSize: `${fontSize}px` }}
                   >
                     <span className="inline-block min-w-[1.5rem] mr-1.5 text-[11px] font-sans font-bold text-[#c2410c] dark:text-[#fed7aa] tabular-nums align-baseline">
                       {v.verse}
                     </span>
-                    {v.text}
+                    {hl ? (
+                      <mark
+                        className={HIGHLIGHT_STYLES[hl.color].mark}
+                        style={{ WebkitBoxDecorationBreak: 'clone', boxDecorationBreak: 'clone' }}
+                      >
+                        {v.text}
+                      </mark>
+                    ) : (
+                      v.text
+                    )}
                   </p>
 
                   <div
@@ -963,12 +977,34 @@ export const BibleExplorerModal: React.FC<BibleExplorerModalProps> = ({
           renderSearchResults()
         ) : showHighlightsView ? (
           <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-3">
+            {/* Buscador dentro de los versículos resaltados */}
+            <div className="relative">
+              <Search size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--sn-dim)] pointer-events-none" />
+              <input
+                type="text"
+                value={hlQuery}
+                onChange={e => setHlQuery(e.target.value)}
+                placeholder="Buscar en tus resaltados…"
+                className="w-full h-9 pl-9 pr-8 rounded-full bg-[var(--sn-surface-2)] border border-[var(--sn-border)] focus:border-[var(--sn-emerald)] text-[12.5px] font-sans text-[var(--sn-text-strong)] placeholder:text-[var(--sn-dim)] outline-none transition-colors"
+              />
+              {hlQuery && (
+                <button
+                  type="button"
+                  onClick={() => setHlQuery('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-[var(--sn-muted)]"
+                  aria-label="Limpiar búsqueda"
+                >
+                  <X size={13} />
+                </button>
+              )}
+            </div>
+
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <button
                   type="button"
                   onClick={() => setHlFilter('all')}
-                  className={`h-7 px-3 rounded-full text-[11px] font-bold border ${
+                  className={`h-7 px-3 rounded-full text-[11px] font-semibold border ${
                     hlFilter === 'all'
                       ? 'bg-[#99f6e4] text-[#042f2e] border-[#5eead4]'
                       : 'bg-[var(--sn-surface-2)] text-[var(--sn-muted)] border-[var(--sn-border)]'
@@ -983,7 +1019,7 @@ export const BibleExplorerModal: React.FC<BibleExplorerModalProps> = ({
                       key={c}
                       type="button"
                       onClick={() => setHlFilter(c)}
-                      className={`h-7 px-2.5 rounded-full text-[11px] font-bold border inline-flex items-center gap-1.5 ${
+                      className={`h-7 px-2.5 rounded-full text-[11px] font-semibold border inline-flex items-center gap-1.5 ${
                         hlFilter === c
                           ? 'bg-[var(--sn-surface-2)] border-[var(--sn-text-strong)] text-[var(--sn-text-strong)]'
                           : 'bg-[var(--sn-surface-2)] border-[var(--sn-border)] text-[var(--sn-muted)]'
@@ -998,7 +1034,7 @@ export const BibleExplorerModal: React.FC<BibleExplorerModalProps> = ({
               <button
                 type="button"
                 onClick={() => setShowHighlightsView(false)}
-                className="text-xs font-bold text-[#0d9488] dark:text-[#99f6e4]"
+                className="text-xs font-semibold text-[#0d9488] dark:text-[#99f6e4]"
               >
                 Volver a lectura
               </button>
@@ -1007,22 +1043,36 @@ export const BibleExplorerModal: React.FC<BibleExplorerModalProps> = ({
             {highlightList.length === 0 ? (
               <div className="py-14 text-center space-y-2 text-xs text-[var(--sn-muted)]">
                 <Highlighter size={24} className="mx-auto opacity-45" />
-                <p>Aún no tienes versículos resaltados.</p>
-                <p className="opacity-80">Toca cualquier versículo al leer para marcarlo con color.</p>
+                <p>{hlQuery.trim() ? 'Sin resaltados que coincidan con tu búsqueda.' : 'Aún no tienes versículos resaltados.'}</p>
+                <p className="opacity-80">Toca cualquier versículo al leer para marcar el texto con color.</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 {highlightList.map(h => (
                   <div
                     key={h.reference}
-                    className={`rounded-2xl p-3 border space-y-2 flex flex-col justify-between ${HIGHLIGHT_STYLES[h.color].card}`}
+                    onClick={() => {
+                      const found = findBook(h.book);
+                      if (!found) return;
+                      setSelectedBook(found);
+                      setTestament(found.testament);
+                      setSelectedChapter(h.chapter);
+                      setHighlightVerse(h.verse);
+                      setShowHighlightsView(false);
+                      setMobilePane('read');
+                    }}
+                    className="rounded-2xl p-3.5 bg-[var(--sn-surface-2)] border border-[var(--sn-border)] hover:border-[var(--sn-emerald)] cursor-pointer space-y-2 flex flex-col justify-between transition-colors"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-extrabold text-[var(--sn-text-strong)]">{h.reference}</span>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--sn-text-strong)]">
+                          <span className={`w-2 h-2 rounded-full border ${HIGHLIGHT_STYLES[h.color].dot}`} />
+                          {h.reference}
+                        </span>
                         <button
                           type="button"
-                          onClick={() => {
+                          onClick={e => {
+                            e.stopPropagation();
                             const next = { ...highlights };
                             delete next[h.reference];
                             updateHighlights(next);
@@ -1033,28 +1083,20 @@ export const BibleExplorerModal: React.FC<BibleExplorerModalProps> = ({
                           <Trash2 size={12} />
                         </button>
                       </div>
-                      <p className="font-serif text-xs sm:text-[13px] text-[var(--sn-text-strong)] leading-relaxed mt-1">
-                        “{h.text}”
+                      <p className="font-serif text-xs sm:text-[13px] leading-[1.72] mt-1.5">
+                        <mark
+                          className={HIGHLIGHT_STYLES[h.color].mark}
+                          style={{ WebkitBoxDecorationBreak: 'clone', boxDecorationBreak: 'clone' }}
+                        >
+                          {h.text}
+                        </mark>
                       </p>
                     </div>
-                    <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-black/[0.06] dark:border-white/[0.08]">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const found = findBook(h.book);
-                          if (!found) return;
-                          setSelectedBook(found);
-                          setTestament(found.testament);
-                          setSelectedChapter(h.chapter);
-                          setHighlightVerse(h.verse);
-                          setShowHighlightsView(false);
-                          setMobilePane('read');
-                        }}
-                        className="h-7 px-2.5 rounded-full bg-[var(--sn-surface)] border border-[var(--sn-border)] text-[11px] font-semibold text-[var(--sn-text-strong)] inline-flex items-center gap-1"
-                      >
+                    <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-[var(--sn-border)]">
+                      <span className="h-7 px-2.5 rounded-full bg-[var(--sn-surface)] border border-[var(--sn-border)] text-[11px] font-semibold text-[var(--sn-text-strong)] inline-flex items-center gap-1">
                         <BookOpen size={11} />
-                        <span>Ir al pasaje</span>
-                      </button>
+                        <span>Abrir en Biblia</span>
+                      </span>
                     </div>
                   </div>
                 ))}
