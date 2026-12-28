@@ -429,13 +429,13 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const renderMainHero = () => {
     const v = study.mainVerse;
     return (
-      <section className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#0f514b] via-[#162d36] to-[#6a3418] border border-white/10 text-white p-4 sm:p-6 shadow-lg">
+      <section className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#0f514b] via-[#162d36] to-[#6a3418] border border-white/10 text-white p-3.5 sm:p-5 shadow-lg">
         <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#fb923c]/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#5eead4]/22 blur-3xl" />
 
-        <div className="relative space-y-5">
+        <div className="relative space-y-3.5 sm:space-y-4">
           {/* Cabecera: etiqueta, referencia y acciones */}
-          <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3.5">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-[#fed7aa] text-[#431407] shadow-xs">
@@ -451,15 +451,11 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               </h2>
             </div>
 
-            <div className="flex items-center gap-0.5 flex-shrink-0 p-1 rounded-full bg-black/35 border border-white/15 text-white">
+            <div className="hero-pill-capsule flex items-center gap-0.5 flex-shrink-0 p-1 text-white">
               <button
                 type="button"
                 onClick={() => setShowChapterContext(!showChapterContext)}
-                className={`size-8 rounded-full inline-flex items-center justify-center transition-opacity duration-100 active:opacity-65 ${
-                  showChapterContext
-                    ? 'bg-[#99f6e4] text-[#042f2e]'
-                    : 'text-white/90 hover:bg-white/10'
-                }`}
+                className={`hero-pill-btn ${showChapterContext ? 'hero-pill-btn-active' : ''}`}
                 title="Leer el capítulo completo"
                 aria-label="Leer el capítulo completo"
               >
@@ -468,7 +464,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopyText(v.text, 'main')}
-                className="size-8 rounded-full inline-flex items-center justify-center text-white/90 hover:bg-white/10 transition-opacity duration-100 active:opacity-65"
+                className="hero-pill-btn"
                 title="Copiar texto"
                 aria-label="Copiar texto"
               >
@@ -484,7 +480,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                     title: v.reference,
                     body: v.text
                   })}
-                  className="size-8 rounded-full inline-flex items-center justify-center text-white/90 hover:bg-white/10 transition-opacity duration-100 active:opacity-65"
+                  className="hero-pill-btn"
                   title="Proyectar a pantalla completa"
                   aria-label="Proyectar a pantalla completa"
                 >
@@ -495,7 +491,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 <button
                   type="button"
                   onClick={onOpenApplyMainVerse}
-                  className="size-8 rounded-full inline-flex items-center justify-center text-white/90 hover:bg-white/10 transition-opacity duration-100 active:opacity-65"
+                  className="hero-pill-btn"
                   title="Cambiar pasaje central"
                   aria-label="Cambiar pasaje central"
                 >
@@ -537,11 +533,11 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowChapterContext(false)}
-                    className="size-6 rounded-full bg-white/10 hover:bg-white/20 text-white/80 flex items-center justify-center transition-opacity active:opacity-60"
+                    className="hero-pill-btn !w-7 !h-7 bg-white/10 text-white/85"
                     title="Ocultar capítulo"
                     aria-label="Ocultar capítulo"
                   >
-                    <X size={12} />
+                    <X size={13} />
                   </button>
                 </div>
               </div>
@@ -584,7 +580,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
   // 2. Render Citas Bíblicas de Referencia (Estilo Finanzas)
   const renderCitasBiblicasSection = () => (
-    <section className="sn-card-lg p-6 space-y-4 transition-all duration-200">
+    <section className="sn-card-lg p-3.5 sm:p-5 space-y-3 transition-all duration-200">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="sn-icon-tile w-9 h-9">
@@ -742,7 +738,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
 
   // 3. Render Notas Exegéticas, Léxico Bíblico y Bloques Homiléticos
   const renderNotasExegeticas = () => (
-    <section className="sn-card-lg p-5 sm:p-6 flex flex-col justify-between transition-all duration-200">
+    <section className="sn-card-lg p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-200">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
           <div className="min-w-0">
@@ -936,8 +932,8 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       : study.outlinePoints;
 
     return (
-      <section className="sn-card-lg p-5 sm:p-7 space-y-4 transition-all duration-200">
-        <div className="flex items-center justify-between gap-3">
+      <section className="sn-card-lg p-3.5 sm:p-5 space-y-3 transition-all duration-200">
+        <div className="flex items-center justify-between gap-2.5">
           <div>
             <p className="sn-eyebrow">Flujo del mensaje</p>
             <h3 className="text-[16.5px] sm:text-lg font-bold tracking-[-0.025em] text-[var(--sn-text-strong)] mt-0.5 flex items-center gap-2">
@@ -958,7 +954,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
           </button>
         </div>
 
-        <div className="t-stagger space-y-2.5">
+        <div className="t-stagger space-y-1.5 sm:space-y-2">
           {visiblePoints.length === 0 ? (
             <div className="sn-tile py-8 text-center text-xs text-[var(--sn-muted)]">
               {q ? `Sin puntos que coincidan con “${canvasQuery}”` : 'Aún no hay puntos en este bosquejo.'}
@@ -971,7 +967,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
                 <div
                   key={point.id}
                   style={{ ['--stagger-index' as string]: staggerIdx }}
-                  className={`group p-4 sm:p-5 rounded-[14px] border transition-[border-color,background-color] duration-150 space-y-2 ${
+                  className={`group p-3 sm:p-4 rounded-[14px] border transition-[border-color,background-color] duration-150 space-y-2 ${
                     point.used
                       ? 'bg-[#0d9488]/[0.06] dark:bg-[#99f6e4]/[0.07] border-[#0d9488]/22 dark:border-[#99f6e4]/20 opacity-80'
                       : 'sn-tile hover:border-[var(--sn-border-strong)]'
@@ -1307,7 +1303,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
   const hasRightCol = modules.citas || modules.notas;
 
   return (
-    <main className="flex-1 overflow-y-auto px-2 sm:px-3.5 lg:px-5 pt-2 sm:py-3 pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] sm:pb-12 mx-auto w-full max-w-[1720px] transition-colors duration-200 font-sans select-none flex flex-col gap-2.5 sm:gap-3">
+    <main className="flex-1 overflow-y-auto px-1.5 sm:px-2.5 lg:px-3.5 pt-1.5 sm:py-2.5 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-10 mx-auto w-full max-w-[1720px] transition-colors duration-200 font-sans select-none flex flex-col gap-1.5 sm:gap-2">
       
       {/* En smartphone (< lg): Pasaje Principal siempre primero arriba */}
       {modules.pasaje && (
@@ -1344,9 +1340,9 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             </div>
           </div>
         ) : (
-          <header className="sn-card p-4 sm:px-6 sm:py-5 space-y-3.5 sm:space-y-4 transition-colors duration-200">
+          <header className="sn-card p-3 sm:px-4 sm:py-3.5 space-y-2.5 sm:space-y-3 transition-colors duration-200">
             {/* Fila superior: Estado de fecha + Controles agrupados */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 sm:pb-3.5 border-b border-[var(--sn-border)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--sn-border)]">
               <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <span
                   className={`text-[11px] font-bold px-2.5 sm:px-3 py-1 rounded-full inline-flex items-center gap-1.5 sm:gap-2 ${
@@ -1491,7 +1487,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       </div>
 
       {/* 2. BARRA ÚNICA DE BÚSQUEDA INSTANTÁNEA Y VISTAS */}
-      <div className={`order-2 p-2 rounded-[18px] bg-[var(--sn-surface)] border border-[var(--sn-border)] flex flex-col ${isOutlineOpen ? '2xl:flex-row 2xl:items-center' : 'xl:flex-row xl:items-center'} items-stretch gap-2 w-full`}>
+      <div className={`order-2 p-1.5 rounded-[18px] bg-[var(--sn-surface)] border border-[var(--sn-border)] flex flex-col ${isOutlineOpen ? '2xl:flex-row 2xl:items-center' : 'xl:flex-row xl:items-center'} items-stretch gap-1.5 w-full`}>
         {/* Buscador instantáneo estilo pill */}
         <div className="relative flex-1 min-w-[200px]">
           <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--sn-dim)]" />
@@ -1567,21 +1563,21 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
       </div>
 
       {/* 3. ESPACIO DE TRABAJO BENTO DE ANCHO COMPLETO */}
-      <div className="order-4 t-stagger transition-colors duration-200 space-y-2.5 sm:space-y-3">
+      <div className="order-4 t-stagger transition-colors duration-200 space-y-1.5 sm:space-y-2">
         {isDuoPasajeNotas ? (
-          <div className={`w-full grid gap-2.5 sm:gap-3 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-2' : 'lg:grid-cols-2'} items-start`}>
+          <div className={`w-full grid gap-1.5 sm:gap-2 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-2' : 'lg:grid-cols-2'} items-start`}>
             <div className="hidden lg:block">{renderMainHero()}</div>
             {renderNotasExegeticas()}
           </div>
         ) : hasLeftCol && hasRightCol ? (
-          <div className={`w-full grid gap-2.5 sm:gap-3 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-12' : 'xl:grid-cols-12'} items-start`}>
+          <div className={`w-full grid gap-1.5 sm:gap-2 grid-cols-1 ${isOutlineOpen ? '2xl:grid-cols-12' : 'xl:grid-cols-12'} items-start`}>
             {/* Columna principal (Pasaje + Bosquejo): flujo central de predicación */}
-            <div className={`${isOutlineOpen ? '2xl:col-span-7' : 'xl:col-span-7'} space-y-2.5 sm:space-y-3 min-w-0`}>
+            <div className={`${isOutlineOpen ? '2xl:col-span-7' : 'xl:col-span-7'} space-y-1.5 sm:space-y-2 min-w-0`}>
               {modules.pasaje && <div className="hidden lg:block">{renderMainHero()}</div>}
               {modules.bosquejo && renderBosquejoSection()}
             </div>
             {/* Columna de apoyo (Módulo de Notas Múltiples + Notas exegéticas) */}
-            <div className={`${isOutlineOpen ? '2xl:col-span-5' : 'xl:col-span-5'} space-y-2.5 sm:space-y-3 min-w-0`}>
+            <div className={`${isOutlineOpen ? '2xl:col-span-5' : 'xl:col-span-5'} space-y-1.5 sm:space-y-2 min-w-0`}>
               {modules.citas && (
                 <MultiNotesCard
                   notes={study.customNotes || []}
@@ -1593,7 +1589,7 @@ export const StudyCanvas: React.FC<StudyCanvasProps> = ({
             </div>
           </div>
         ) : (
-          <div className="w-full space-y-2.5 sm:space-y-3">
+          <div className="w-full space-y-1.5 sm:space-y-2">
             {modules.pasaje && <div className="hidden lg:block">{renderMainHero()}</div>}
             {modules.citas && renderCitasBiblicasSection()}
             {modules.notas && renderNotasExegeticas()}

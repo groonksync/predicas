@@ -670,10 +670,11 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
         </div>
       )}
 
-      {/* BARRA TIPO DOCK DEL IPHONE: solo en smartphone (en escritorio va arriba en la barra superior) */}
+      {/* BARRA TIPO DOCK DEL IPHONE ESTILO FINANZAS: solo iconos, sin texto */}
       {!preview && (
         <nav
-          className={`md:hidden no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-[max(0.6rem,env(safe-area-inset-bottom))] w-[calc(100%-0.85rem)] max-w-[430px] grid grid-cols-6 gap-0.5 p-1 rounded-[24px] font-sans mobile-dock-surface ${
+          aria-label="Herramientas rápidas"
+          className={`md:hidden no-print fixed z-[66] left-1/2 -translate-x-1/2 bottom-[max(0.65rem,env(safe-area-inset-bottom))] w-[calc(100%-1.5rem)] max-w-[356px] grid grid-cols-6 gap-1 p-1.5 rounded-full font-sans mobile-dock-surface ${
             variant === 'pulpit' ? 'mobile-dock-pulpit' : ''
           }`}
         >
@@ -682,23 +683,20 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ study, onAddVerse, var
             return (
               <button
                 key={b.key}
+                type="button"
                 onClick={() => onDock(b.key)}
-                className={`relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-[20px] text-[10px] font-bold transition-all active:scale-95 whitespace-nowrap min-h-[46px] ${
+                className={`mobile-dock-btn relative flex items-center justify-center h-11 w-full whitespace-nowrap ${
                   active
-                    ? 'bg-[#99f6e4] text-[#042f2e]'
+                    ? 'mobile-dock-btn-active'
                     : variant === 'pulpit'
-                    ? 'text-neutral-200 hover:bg-white/[0.09] hover:text-white'
-                    : 'text-[#18181B] dark:text-[#E4E4E7] hover:bg-teal-500/[0.08] dark:hover:bg-white/[0.08] hover:text-[#0d9488] dark:hover:text-[#5eead4]'
+                    ? 'text-neutral-200'
+                    : 'text-[#18181B] dark:text-[#E4E4E7]'
                 }`}
                 title={b.key === 'buscar' ? 'Buscar (⌘K)' : b.label}
+                aria-label={b.key === 'buscar' ? 'Buscar' : b.label}
               >
-                <b.icon size={17} className="md:w-[15px] md:h-[15px]" />
-                <span className="truncate max-w-full leading-tight">{b.label}</span>
-                {!!b.count && (
-                  <span className={`hidden md:inline text-[10px] font-bold ${active ? 'opacity-80' : 'text-[#0d9488] dark:text-[#5eead4]'}`}>
-                    {b.count}
-                  </span>
-                )}
+                <b.icon size={20} strokeWidth={active ? 2.25 : 1.85} />
+                <span className="sr-only">{b.label}</span>
               </button>
             );
           })}

@@ -335,7 +335,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
   return (
     <section className="sn-card-lg overflow-hidden transition-all duration-200">
       {/* Cabecera interactiva con acciones directas */}
-      <div className="px-5 sm:px-7 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-3.5 sm:px-5 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-2.5">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
@@ -402,7 +402,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
       </div>
 
       {isOpen && (
-        <div className="px-5 sm:px-6 pb-6 pt-1 space-y-5 animate-fadeIn">
+        <div className="px-3.5 sm:px-5 pb-4 pt-1 space-y-4 animate-fadeIn">
           {/* FORMULARIO: AÑADIR IMAGEN */}
           {addMode === 'image' && (
             <div className="sn-tile p-4 space-y-3 animate-fadeIn">

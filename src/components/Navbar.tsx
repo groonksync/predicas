@@ -110,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="relative bg-white/95 dark:bg-[#0B0B0D]/95 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.07] pt-[max(0.5rem,env(safe-area-inset-top,0px))] pb-2 sm:py-3 px-3 sm:px-6 lg:px-8 min-h-[3.5rem] sm:min-h-[4rem] flex items-center justify-between gap-2 z-30 select-none font-sans flex-shrink-0 transition-colors duration-200">
+      <header className="relative bg-white/95 dark:bg-[#0B0B0D]/95 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.07] pt-[max(0.5rem,env(safe-area-inset-top,0px))] pb-2 sm:py-2.5 px-2 sm:px-3.5 lg:px-5 min-h-[3.5rem] sm:min-h-[3.75rem] flex items-center justify-between gap-2 z-30 select-none font-sans flex-shrink-0 transition-colors duration-200">
         
         {/* Izquierda: Inicio, Icono limpio de Biblia, Biblioteca y Creación Directa */}
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">

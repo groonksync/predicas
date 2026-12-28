@@ -96,8 +96,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   }).length;
 
   return (
-    <div className="flex-1 overflow-y-auto bg-[#F4F6F9] dark:bg-[#080809] pb-24 sm:pb-12">
-      <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-5 animate-fadeIn">
+    <div className="flex-1 overflow-y-auto bg-[#F4F6F9] dark:bg-[#080809] pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-10">
+      <div className="max-w-[1440px] mx-auto px-2 sm:px-3.5 lg:px-5 py-2.5 sm:py-3.5 space-y-2.5 sm:space-y-3 animate-fadeIn">
         {/* Cabecera */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
@@ -224,7 +224,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             )}
           </div>
 
-          <div className="t-stagger grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+          <div className="t-stagger grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-2.5">
             {/* Tarjeta: Todas las carpetas */}
             <button
               type="button"
@@ -379,7 +379,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
             </div>
           ) : (
-            <div className="t-stagger grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div className="t-stagger grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 sm:gap-2.5">
               {filteredEntries.map(({ study, topicId, topicName }, idx) => {
                 const info = getDateInfo(study.date);
                 const isCurrent = topicId === activeTopicId && study.id === activeStudyId;
